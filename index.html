@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Crystal Shard Portrait</title>
+  <title>1. 3D Depth Hologram Portrait</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,7 +13,7 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #12131c 0%, #050508 100%);
+      background: radial-gradient(circle at center, #0d1322 0%, #030508 100%);
       color: #ffffff;
       height: 100vh;
       overflow: hidden;
@@ -22,12 +22,12 @@
       align-items: center;
     }
 
-    /* Glassmorphism Upload Screen */
+    /* Upload Screen */
     #upload-screen {
-      background: rgba(20, 22, 34, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       backdrop-filter: blur(20px);
-      padding: 38px 30px;
+      padding: 36px 28px;
       border-radius: 24px;
       text-align: center;
       max-width: 410px;
@@ -37,34 +37,34 @@
     }
 
     h1 {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       margin-bottom: 8px;
-      background: linear-gradient(90deg, #a855f7, #ec4899, #38bdf8);
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     p.subtitle {
       font-size: 0.88rem;
-      color: #9ca3af;
-      margin-bottom: 24px;
+      color: #94a3b8;
+      margin-bottom: 22px;
       line-height: 1.5;
     }
 
     .file-drop-area {
-      border: 2px dashed rgba(168, 85, 247, 0.45);
+      border: 2px dashed rgba(56, 189, 248, 0.45);
       border-radius: 16px;
-      padding: 26px 18px;
+      padding: 24px 16px;
       cursor: pointer;
       transition: all 0.3s ease;
-      background: rgba(168, 85, 247, 0.04);
+      background: rgba(56, 189, 248, 0.04);
       margin-bottom: 20px;
       display: block;
     }
 
     .file-drop-area:hover {
-      border-color: #ec4899;
-      background: rgba(236, 72, 153, 0.08);
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
     }
 
     #preview-thumb {
@@ -74,15 +74,13 @@
       margin: 12px auto 0;
       display: none;
       object-fit: cover;
-      border: 2px solid #ec4899;
+      border: 2px solid #38bdf8;
     }
 
-    input[type="file"] {
-      display: none;
-    }
+    input[type="file"] { display: none; }
 
     .btn {
-      background: linear-gradient(135deg, #9333ea, #ec4899);
+      background: linear-gradient(135deg, #0284c7, #6366f1);
       color: #ffffff;
       border: none;
       padding: 14px 28px;
@@ -91,126 +89,107 @@
       border-radius: 14px;
       cursor: pointer;
       width: 100%;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 6px 25px rgba(236, 72, 153, 0.35);
+      box-shadow: 0 6px 25px rgba(56, 189, 248, 0.35);
     }
 
     .btn:disabled {
-      background: #27272a;
-      color: #52525b;
+      background: #1e293b;
+      color: #475569;
       box-shadow: none;
       cursor: not-allowed;
     }
 
-    .btn:not(:disabled):hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.55);
-    }
-
     .privacy-badge {
-      margin-top: 16px;
+      margin-top: 14px;
       font-size: 0.78rem;
       color: #34d399;
     }
 
-    /* Interactive Stage */
-    #canvas-container {
+    /* 3D Hologram Stage */
+    #stage {
       display: none;
       position: relative;
       width: 100vw;
       height: 100vh;
       justify-content: center;
       align-items: center;
+      flex-direction: column;
     }
 
     canvas {
-      display: block;
-      border-radius: 16px;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
+      border-radius: 18px;
+      box-shadow: 0 0 60px rgba(56, 189, 248, 0.25);
+      max-width: 92vw;
+      max-height: 76vh;
     }
 
     .hint-pill {
       position: fixed;
       top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(20, 22, 34, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       padding: 6px 16px;
       border-radius: 20px;
       font-size: 0.78rem;
-      color: #d1d5db;
-      backdrop-filter: blur(8px);
+      color: #cbd5e1;
       pointer-events: none;
     }
 
     .controls {
       position: fixed;
       bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      background: rgba(20, 22, 34, 0.88);
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.88);
       padding: 10px 16px;
       border-radius: 50px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(12px);
-      z-index: 20;
-      max-width: 95vw;
     }
 
     .ctrl-btn {
       background: rgba(255, 255, 255, 0.08);
-      color: #f4f4f5;
+      color: #f8fafc;
       border: none;
       padding: 8px 14px;
       border-radius: 20px;
       font-size: 0.82rem;
-      font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
-    .ctrl-btn:hover, .ctrl-btn.active {
-      background: linear-gradient(135deg, #9333ea, #ec4899);
-      color: #ffffff;
+    .ctrl-btn.active, .ctrl-btn:hover {
+      background: #38bdf8;
+      color: #030508;
       font-weight: 700;
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Upload Screen -->
+  <!-- Upload Card -->
   <div id="upload-screen">
-    <h1>3D Crystal Shard Art</h1>
-    <p class="subtitle">Bina dots ya lines ke—aapki asli photo 3D kaanch ke tukdon (Prism Shards) mein badal kar zinda ho jayegi.</p>
+    <h1>1. 3D Depth Hologram</h1>
+    <p class="subtitle">Aapki 2D photo se real-time 3D Depth Map banega—mouse hilane par poora chehra 3D statue ki tarah ghumega.</p>
 
     <label class="file-drop-area" for="imageInput">
-      <div style="font-size: 2.2rem;">💎</div>
-      <span id="file-label" style="display:block; margin-top:6px; color:#e5e7eb;">Apni Photo Select Karein</span>
+      <div style="font-size: 2.2rem;">🧊</div>
+      <span id="file-label" style="display:block; margin-top:6px; color:#e2e8f0;">Photo Select Karein</span>
       <img id="preview-thumb" alt="Preview">
     </label>
     <input type="file" id="imageInput" accept="image/*">
 
-    <button id="startBtn" class="btn" disabled>Create Crystal Portrait</button>
-
-    <div class="privacy-badge">
-      🔒 100% Private: Aapki photo sirf aapke device par process hoti hai.
-    </div>
+    <button id="startBtn" class="btn" disabled>Generate 3D Hologram</button>
+    <div class="privacy-badge">🔒 100% Private: Photo sirf aapke device mein rehti hai.</div>
   </div>
 
-  <!-- 2. Crystal Stage -->
-  <div id="canvas-container">
-    <div class="hint-pill">✨ Hover/Touch to flip shards • 💥 Click/Tap to shatter</div>
-    <canvas id="canvas"></canvas>
+  <!-- WebGL Stage -->
+  <div id="stage">
+    <div class="hint-pill">🖱️ Move Mouse / Drag Finger to Rotate in 3D</div>
+    <canvas id="glCanvas"></canvas>
 
     <div class="controls">
-      <button class="ctrl-btn active" data-mode="prism">💎 Crystal Prism</button>
-      <button class="ctrl-btn" data-mode="liquid">🌊 Liquid Ripple</button>
-      <button class="ctrl-btn" id="shatterBtn">💥 Shatter & Reform</button>
+      <button class="ctrl-btn active" id="scanToggle">📡 Laser Scan: ON</button>
+      <button class="ctrl-btn" id="depthBtn">🔍 Depth: High</button>
       <button class="ctrl-btn" id="newPhotoBtn">📸 New Photo</button>
     </div>
   </div>
@@ -221,269 +200,214 @@
     const fileLabel = document.getElementById('file-label');
     const startBtn = document.getElementById('startBtn');
     const uploadScreen = document.getElementById('upload-screen');
-    const canvasContainer = document.getElementById('canvas-container');
-    const shatterBtn = document.getElementById('shatterBtn');
+    const stage = document.getElementById('stage');
+    const glCanvas = document.getElementById('glCanvas');
+    const scanToggle = document.getElementById('scanToggle');
+    const depthBtn = document.getElementById('depthBtn');
     const newPhotoBtn = document.getElementById('newPhotoBtn');
-    const modeBtns = document.querySelectorAll('[data-mode]');
 
-    const canvas = document.getElementById('canvas');
-    const ctx = canvas.getContext('2d');
+    let uploadedImg = new Image();
+    let animId;
+    let scanEnabled = true;
+    let depthStrength = 0.055;
 
-    let uploadedImage = new Image();
-    let shards = [];
-    let animationId;
-    let currentMode = 'prism';
+    // Smooth target mouse tracking
+    let targetMouse = { x: 0, y: 0 };
+    let currentMouse = { x: 0, y: 0 };
 
-    const pointer = { x: -9999, y: -9999, active: false };
-
-    // Image Load
     imageInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        uploadedImage.onload = () => {
+        uploadedImg.onload = () => {
           previewThumb.src = ev.target.result;
           previewThumb.style.display = 'block';
-          fileLabel.textContent = "Photo Ready! Click below";
+          fileLabel.textContent = "Photo Loaded!";
           startBtn.disabled = false;
         };
-        uploadedImage.src = ev.target.result;
+        uploadedImg.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
 
-    // Launch
     startBtn.addEventListener('click', () => {
       uploadScreen.style.display = 'none';
-      canvasContainer.style.display = 'flex';
-      initShards();
+      stage.style.display = 'flex';
+      initWebGLHologram();
     });
 
-    // Mode Switch
-    modeBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        modeBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentMode = btn.getAttribute('data-mode');
-      });
+    scanToggle.addEventListener('click', () => {
+      scanEnabled = !scanEnabled;
+      scanToggle.textContent = scanEnabled ? "📡 Laser Scan: ON" : "📡 Laser Scan: OFF";
+      scanToggle.classList.toggle('active', scanEnabled);
     });
 
-    // Shatter Trigger
-    shatterBtn.addEventListener('click', triggerShatter);
-    canvas.addEventListener('click', triggerShatter);
+    depthBtn.addEventListener('click', () => {
+      if (depthStrength > 0.04) {
+        depthStrength = 0.025;
+        depthBtn.textContent = "🔍 Depth: Normal";
+      } else {
+        depthStrength = 0.055;
+        depthBtn.textContent = "🔍 Depth: High";
+      }
+    });
 
-    // New Photo
     newPhotoBtn.addEventListener('click', () => {
-      cancelAnimationFrame(animationId);
-      canvasContainer.style.display = 'none';
+      cancelAnimationFrame(animId);
+      stage.style.display = 'none';
       uploadScreen.style.display = 'block';
     });
 
-    // Pointer Events
     window.addEventListener('mousemove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-      pointer.active = true;
+      targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 2.0;
+      targetMouse.y = (e.clientY / window.innerHeight - 0.5) * 2.0;
     });
 
     window.addEventListener('touchmove', (e) => {
       if (e.touches.length > 0) {
-        const rect = canvas.getBoundingClientRect();
-        pointer.x = e.touches[0].clientX - rect.left;
-        pointer.y = e.touches[0].clientY - rect.top;
-        pointer.active = true;
+        targetMouse.x = (e.touches[0].clientX / window.innerWidth - 0.5) * 2.4;
+        targetMouse.y = (e.touches[0].clientY / window.innerHeight - 0.5) * 2.4;
       }
     });
 
-    window.addEventListener('mouseleave', () => { pointer.active = false; });
-    window.addEventListener('touchend', () => { pointer.active = false; });
+    function initWebGLHologram() {
+      const maxW = Math.min(window.innerWidth * 0.9, 520);
+      const maxH = Math.min(window.innerHeight * 0.75, 620);
+      const scale = Math.min(maxW / uploadedImg.width, maxH / uploadedImg.height);
 
-    function initShards() {
-      if (animationId) cancelAnimationFrame(animationId);
+      glCanvas.width = Math.floor(uploadedImg.width * scale);
+      glCanvas.height = Math.floor(uploadedImg.height * scale);
 
-      const maxW = Math.min(window.innerWidth * 0.9, 500);
-      const maxH = Math.min(window.innerHeight * 0.78, 600);
-      const scale = Math.min(maxW / uploadedImage.width, maxH / uploadedImage.height);
+      // Generate blurred luminance depth map on 2D canvas
+      const depthCanvas = document.createElement('canvas');
+      depthCanvas.width = glCanvas.width;
+      depthCanvas.height = glCanvas.height;
+      const dCtx = depthCanvas.getContext('2d');
+      dCtx.filter = 'blur(8px) contrast(130%)';
+      dCtx.drawImage(uploadedImg, 0, 0, depthCanvas.width, depthCanvas.height);
 
-      const w = Math.floor(uploadedImage.width * scale);
-      const h = Math.floor(uploadedImage.height * scale);
+      const gl = glCanvas.getContext('webgl');
 
-      canvas.width = w;
-      canvas.height = h;
-
-      // Offscreen image to extract exact triangle colors
-      const offCanvas = document.createElement('canvas');
-      const offCtx = offCanvas.getContext('2d');
-      offCanvas.width = w;
-      offCanvas.height = h;
-      offCtx.drawImage(uploadedImage, 0, 0, w, h);
-      const imgData = offCtx.getImageData(0, 0, w, h).data;
-
-      shards = [];
-      const cellSize = window.innerWidth < 600 ? 14 : 15;
-      const cols = Math.ceil(w / cellSize);
-      const rows = Math.ceil(h / cellSize);
-
-      // Generate organic jittered grid vertices
-      const grid = [];
-      for (let r = 0; r <= rows; r++) {
-        const rowPts = [];
-        for (let c = 0; c <= cols; c++) {
-          let vx = c * cellSize;
-          let vy = r * cellSize;
-          if (c > 0 && c < cols) vx += (Math.random() - 0.5) * cellSize * 0.55;
-          if (r > 0 && r < rows) vy += (Math.random() - 0.5) * cellSize * 0.55;
-          rowPts.push({ x: vx, y: vy });
+      const vsSource = `
+        attribute vec2 a_pos;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = a_pos * 0.5 + 0.5;
+          v_uv.y = 1.0 - v_uv.y;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
         }
-        grid.push(rowPts);
-      }
+      `;
 
-      // Create two crystal triangles per grid cell
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const p00 = grid[r][c];
-          const p10 = grid[r][c + 1];
-          const p01 = grid[r + 1][c];
-          const p11 = grid[r + 1][c + 1];
+      const fsSource = `
+        precision mediump float;
+        uniform sampler2D u_image;
+        uniform sampler2D u_depth;
+        uniform vec2 u_mouse;
+        uniform float u_depthScale;
+        uniform float u_time;
+        uniform float u_scan;
+        varying vec2 v_uv;
 
-          if ((r + c) % 2 === 0) {
-            shards.push(createShard(p00, p10, p11, imgData, w, h));
-            shards.push(createShard(p00, p11, p01, imgData, w, h));
-          } else {
-            shards.push(createShard(p00, p10, p01, imgData, w, h));
-            shards.push(createShard(p10, p11, p01, imgData, w, h));
+        void main() {
+          // Sample blurred depth map
+          vec4 depthColor = texture2D(u_depth, v_uv);
+          float depth = dot(depthColor.rgb, vec3(0.299, 0.587, 0.114));
+
+          // 3D Parallax Displacement
+          vec2 parallax = u_mouse * (depth - 0.45) * u_depthScale;
+          vec2 uv = clamp(v_uv + parallax, 0.002, 0.998);
+
+          // Subtle chromatic aberration on edges when tilted
+          float shift = length(u_mouse) * 0.0035 * depth;
+          float r = texture2D(u_image, clamp(uv + vec2(shift, 0.0), 0.0, 1.0)).r;
+          float g = texture2D(u_image, uv).g;
+          float b = texture2D(u_image, clamp(uv - vec2(shift, 0.0), 0.0, 1.0)).b;
+          vec3 col = vec3(r, g, b);
+
+          // 3D rim lighting based on depth gradient
+          float dRight = dot(texture2D(u_depth, uv + vec2(0.005, 0.0)).rgb, vec3(0.33));
+          float rim = clamp((depth - dRight) * 12.0, 0.0, 1.0);
+          col += vec3(0.15, 0.65, 1.0) * rim * length(u_mouse) * 0.45;
+
+          // Holographic Laser Scanner beam
+          if (u_scan > 0.5) {
+            float scanPos = fract(u_time * 0.25);
+            float distToScan = abs(uv.y - scanPos);
+            float beam = smoothstep(0.035, 0.0, distToScan);
+            // Grid lines revealed inside scanner beam
+            float grid = step(0.85, fract(uv.x * 45.0)) + step(0.85, fract(uv.y * 45.0));
+            col += vec3(0.1, 0.85, 1.0) * beam * (0.45 + grid * 0.4);
           }
+
+          gl_FragColor = vec4(col, 1.0);
         }
+      `;
+
+      function compileShader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
       }
 
-      animate();
-    }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSource));
+      gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSource));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
 
-    function createShard(v1, v2, v3, imgData, w, h) {
-      const cx = (v1.x + v2.x + v3.x) / 3;
-      const cy = (v1.y + v2.y + v3.y) / 3;
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
 
-      const sx = Math.min(w - 1, Math.max(0, Math.floor(cx)));
-      const sy = Math.min(h - 1, Math.max(0, Math.floor(cy)));
-      const idx = (sy * w + sx) * 4;
+      const posLoc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
-      const r = imgData[idx];
-      const g = imgData[idx + 1];
-      const b = imgData[idx + 2];
-
-      // Start scattered outward in 3D space
-      const angle = Math.atan2(cy - h / 2, cx - w / 2) + (Math.random() - 0.5);
-      const dist = 250 + Math.random() * 350;
-
-      return {
-        // Local vertices relative to shard centroid
-        lv1: { x: v1.x - cx, y: v1.y - cy },
-        lv2: { x: v2.x - cx, y: v2.y - cy },
-        lv3: { x: v3.x - cx, y: v3.y - cy },
-        tx: cx,
-        ty: cy,
-        x: cx + Math.cos(angle) * dist,
-        y: cy + Math.sin(angle) * dist,
-        vx: 0,
-        vy: 0,
-        rot: (Math.random() - 0.5) * Math.PI * 2,
-        vRot: 0,
-        scale: 0.2,
-        r, g, b,
-        ease: 0.055 + Math.random() * 0.035
-      };
-    }
-
-    function triggerShatter() {
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      shards.forEach(s => {
-        const dx = s.tx - cx;
-        const dy = s.ty - cy;
-        const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.6;
-        const force = 12 + Math.random() * 22;
-        s.vx = Math.cos(angle) * force;
-        s.vy = Math.sin(angle) * force;
-        s.vRot = (Math.random() - 0.5) * 0.45;
-      });
-    }
-
-    function animate() {
-      ctx.fillStyle = '#07080c';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      const time = Date.now() * 0.003;
-
-      for (let i = 0; i < shards.length; i++) {
-        const s = shards[i];
-
-        // Pointer interaction
-        let hoverLift = 0;
-        if (pointer.active) {
-          const dx = s.tx - pointer.x;
-          const dy = s.ty - pointer.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 80) {
-            hoverLift = (80 - dist) / 80;
-            if (currentMode === 'prism') {
-              s.vRot += hoverLift * 0.04;
-              s.vx += (dx / (dist || 1)) * hoverLift * 1.4;
-              s.vy += (dy / (dist || 1)) * hoverLift * 1.4;
-            } else if (currentMode === 'liquid') {
-              const wave = Math.sin(dist * 0.18 - time * 4) * hoverLift * 8;
-              s.vx += (dx / (dist || 1)) * wave * 0.25;
-              s.vy += (dy / (dist || 1)) * wave * 0.25;
-            }
-          }
-        }
-
-        // Spring back to original photo position
-        s.vx += (s.tx - s.x) * s.ease;
-        s.vy += (s.ty - s.y) * s.ease;
-        s.vRot += (0 - s.rot) * 0.08;
-
-        s.vx *= 0.80;
-        s.vy *= 0.80;
-        s.vRot *= 0.82;
-
-        s.x += s.vx;
-        s.y += s.vy;
-        s.rot += s.vRot;
-        s.scale += (1 + hoverLift * 0.25 - s.scale) * 0.15;
-
-        // Draw transformed crystal shard
-        ctx.save();
-        ctx.translate(s.x, s.y);
-        ctx.rotate(s.rot);
-        ctx.scale(s.scale, s.scale);
-
-        ctx.beginPath();
-        ctx.moveTo(s.lv1.x, s.lv1.y);
-        ctx.lineTo(s.lv2.x, s.lv2.y);
-        ctx.lineTo(s.lv3.x, s.lv3.y);
-        ctx.closePath();
-
-        // Subtle crystal shimmer highlight when tilted or hovered
-        const shimmer = Math.min(65, Math.abs(s.rot) * 45 + hoverLift * 55);
-        const r = Math.min(255, s.r + shimmer);
-        const g = Math.min(255, s.g + shimmer);
-        const b = Math.min(255, s.b + shimmer);
-
-        ctx.fillStyle = `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
-        ctx.fill();
-
-        if (currentMode === 'prism') {
-          ctx.strokeStyle = `rgba(255, 255, 255, ${0.08 + hoverLift * 0.45})`;
-          ctx.lineWidth = 0.6;
-          ctx.stroke();
-        }
-
-        ctx.restore();
+      function createTex(source, unit) {
+        const tex = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+        return tex;
       }
 
-      animationId = requestAnimationFrame(animate);
+      createTex(uploadedImg, 0);
+      createTex(depthCanvas, 1);
+
+      gl.uniform1i(gl.getUniformLocation(prog, 'u_image'), 0);
+      gl.uniform1i(gl.getUniformLocation(prog, 'u_depth'), 1);
+
+      const uMouseLoc = gl.getUniformLocation(prog, 'u_mouse');
+      const uDepthLoc = gl.getUniformLocation(prog, 'u_depthScale');
+      const uTimeLoc = gl.getUniformLocation(prog, 'u_time');
+      const uScanLoc = gl.getUniformLocation(prog, 'u_scan');
+
+      const startTime = performance.now();
+
+      function render(now) {
+        // Gentle auto-orbit + smooth mouse follow
+        const autoX = Math.sin(now * 0.0015) * 0.25;
+        const autoY = Math.cos(now * 0.0012) * 0.18;
+
+        currentMouse.x += ((targetMouse.x + autoX) - currentMouse.x) * 0.08;
+        currentMouse.y += ((targetMouse.y + autoY) - currentMouse.y) * 0.08;
+
+        gl.uniform2f(uMouseLoc, currentMouse.x, currentMouse.y);
+        gl.uniform1f(uDepthLoc, depthStrength);
+        gl.uniform1f(uTimeLoc, (now - startTime) * 0.001);
+        gl.uniform1f(uScanLoc, scanEnabled ? 1.0 : 0.0);
+
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        animId = requestAnimationFrame(render);
+      }
+
+      animId = requestAnimationFrame(render);
     }
   </script>
 </body>
