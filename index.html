@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Interactive  surajprocreater</title>
+  <title>3D Cyber-Vortex Portrait Studio</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Segoe UI', Roboto, sans-serif;
     }
 
     body {
-      background-color: #060609;
+      background-color: #030407;
       color: #ffffff;
       height: 100vh;
       overflow: hidden;
@@ -22,66 +22,73 @@
       align-items: center;
     }
 
-    /* Upload Card (Glassmorphism Dark Theme) */
+    /* Animated Grid Background */
+    .bg-glow {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle at center, rgba(0, 240, 255, 0.08) 0%, rgba(3, 4, 7, 1) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glassmorphism Upload Card */
     #upload-screen {
-      background: rgba(20, 20, 28, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(16px);
-      padding: 40px 32px;
-      border-radius: 20px;
+      position: relative;
+      z-index: 10;
+      background: rgba(12, 16, 26, 0.8);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      backdrop-filter: blur(20px);
+      padding: 38px 30px;
+      border-radius: 24px;
       text-align: center;
       max-width: 420px;
       width: 90%;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
-      z-index: 10;
-      transition: opacity 0.4s ease;
+      box-shadow: 0 0 50px rgba(0, 240, 255, 0.15);
     }
 
     h1 {
-      font-size: 1.6rem;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, #ff4b4b, #ff9068);
+      font-size: 1.7rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #00f0ff, #ff0055);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     p.subtitle {
-      font-size: 0.9rem;
-      color: #a0a0b0;
+      font-size: 0.88rem;
+      color: #94a3b8;
       margin-bottom: 24px;
-      line-height: 1.4;
+      line-height: 1.5;
     }
 
     .file-drop-area {
-      border: 2px dashed rgba(255, 75, 75, 0.5);
-      border-radius: 14px;
-      padding: 28px 20px;
+      border: 2px dashed rgba(0, 240, 255, 0.45);
+      border-radius: 16px;
+      padding: 26px 18px;
       cursor: pointer;
       transition: all 0.3s ease;
-      background: rgba(255, 75, 75, 0.04);
+      background: rgba(0, 240, 255, 0.03);
       margin-bottom: 20px;
+      display: block;
     }
 
     .file-drop-area:hover {
-      border-color: #ff4b4b;
-      background: rgba(255, 75, 75, 0.1);
-    }
-
-    .file-drop-area span {
-      display: block;
-      font-size: 0.95rem;
-      color: #e0e0e0;
-      margin-top: 8px;
+      border-color: #00f0ff;
+      background: rgba(0, 240, 255, 0.09);
+      transform: scale(1.01);
     }
 
     #preview-thumb {
       max-width: 110px;
       max-height: 110px;
-      border-radius: 10px;
+      border-radius: 12px;
       margin: 12px auto 0;
       display: none;
       object-fit: cover;
-      border: 2px solid rgba(255, 255, 255, 0.2);
+      border: 2px solid #00f0ff;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
     }
 
     input[type="file"] {
@@ -89,112 +96,139 @@
     }
 
     .btn {
-      background: linear-gradient(135deg, #ff3b3b, #d91e36);
-      color: white;
+      background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+      color: #030407;
       border: none;
       padding: 14px 28px;
       font-size: 1rem;
-      font-weight: 600;
-      border-radius: 12px;
+      font-weight: 700;
+      border-radius: 14px;
       cursor: pointer;
       width: 100%;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 6px 20px rgba(255, 59, 59, 0.35);
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 25px rgba(0, 210, 255, 0.35);
     }
 
     .btn:disabled {
-      background: #2a2a35;
-      color: #666;
+      background: #1e293b;
+      color: #475569;
       box-shadow: none;
       cursor: not-allowed;
     }
 
     .btn:not(:disabled):hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(255, 59, 59, 0.5);
+      box-shadow: 0 10px 30px rgba(0, 210, 255, 0.55);
     }
 
     .privacy-badge {
       margin-top: 16px;
       font-size: 0.78rem;
-      color: #6ee7b7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      color: #34d399;
     }
 
-    /* Canvas & Floating Controls */
+    /* Canvas & Floating HUD Controls */
     #canvas-container {
       display: none;
       position: relative;
       width: 100vw;
       height: 100vh;
-      justify-content: center;
-      align-items: center;
+      z-index: 5;
     }
 
     canvas {
       display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hint-badge {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(12, 16, 26, 0.7);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
     }
 
     .controls {
       position: fixed;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 12px;
-      background: rgba(20, 20, 28, 0.8);
-      padding: 10px 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(12, 16, 26, 0.85);
+      padding: 10px 16px;
       border-radius: 50px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      backdrop-filter: blur(12px);
       z-index: 20;
+      width: max-content;
+      max-width: 95vw;
     }
 
     .ctrl-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 14px;
       border-radius: 20px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: all 0.2s;
     }
 
-    .ctrl-btn:hover {
-      background: rgba(255, 75, 75, 0.8);
+    .ctrl-btn:hover, .ctrl-btn.active {
+      background: #00f0ff;
+      color: #030407;
+      font-weight: 700;
+      border-color: #00f0ff;
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Upload & Start Screen -->
+  <div class="bg-glow"></div>
+
+  <!-- 1. Upload Screen -->
   <div id="upload-screen">
-    <h1>ASCII Portrait Art</h1>
-    <p class="subtitle">Apni photo upload karein aur dekhein kaise hazaron characters milkar aapka chehra banate hain.</p>
+    <h1>3D Cyber-Vortex FX</h1>
+    <p class="subtitle">Apni photo upload karein—3D spiral vortex, neon particles aur shockwave blast ke saath portrait banega.</p>
 
     <label class="file-drop-area" for="imageInput">
-      <div style="font-size: 2rem;">📸</div>
-      <span id="file-label">Photo chunein (Clear Face Photo)</span>
+      <div style="font-size: 2.2rem;">⚡</div>
+      <span id="file-label" style="display:block; margin-top:6px; color:#e2e8f0;">Photo Select Karein</span>
       <img id="preview-thumb" alt="Preview">
     </label>
     <input type="file" id="imageInput" accept="image/*">
 
-    <button id="startBtn" class="btn" disabled>Start Animation</button>
+    <button id="startBtn" class="btn" disabled>Launch 3D Vortex</button>
 
     <div class="privacy-badge">
-      🔒 100% Safe: Aapki photo kisi server par save nahi hoti.
+      🛡️ 100% Private: Photo sirf aapke device mein process hoti hai.
     </div>
   </div>
 
-  <!-- 2. Animation Screen -->
+  <!-- 2. 3D Interactive Stage -->
   <div id="canvas-container">
+    <div class="hint-badge">🖱️ Move mouse for 3D Tilt • 💥 Click/Tap for Shockwave</div>
     <canvas id="canvas"></canvas>
+
     <div class="controls">
-      <button class="ctrl-btn" id="scatterBtn">✨ Re-assemble</button>
+      <button class="ctrl-btn active" data-theme="original">🎨 Real Neon</button>
+      <button class="ctrl-btn" data-theme="cyber">🌆 Cyberpunk</button>
+      <button class="ctrl-btn" data-theme="matrix">💻 Matrix</button>
+      <button class="ctrl-btn" id="vortexBtn">🌀 Vortex Spin</button>
       <button class="ctrl-btn" id="newPhotoBtn">🔄 New Photo</button>
     </div>
   </div>
@@ -206,52 +240,28 @@
     const startBtn = document.getElementById('startBtn');
     const uploadScreen = document.getElementById('upload-screen');
     const canvasContainer = document.getElementById('canvas-container');
-    const scatterBtn = document.getElementById('scatterBtn');
+    const vortexBtn = document.getElementById('vortexBtn');
     const newPhotoBtn = document.getElementById('newPhotoBtn');
+    const themeBtns = document.querySelectorAll('[data-theme]');
 
     const canvas = document.getElementById('canvas');
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const ctx = canvas.getContext('2d');
 
     let uploadedImage = new Image();
     let particles = [];
+    let matrixDrops = [];
     let animationId;
+    let currentTheme = 'original';
 
-    // Face ko saaf dikhane ke liye dense character ramp
-    const chars = " .,:;i1tfLCG08@#";
-
-    // Mouse / Touch Interaction Object
-    const mouse = {
-      x: -9999,
-      y: -9999,
-      radius: 85 // Mouse ke kitne area mein characters hatenge
+    // Mouse & 3D Tilt State
+    const pointer = {
+      x: window.innerWidth / 2,
+      y: window.innerHeight / 2,
+      tiltX: 0,
+      tiltY: 0
     };
 
-    // Mouse & Touch Events
-    window.addEventListener('mousemove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-    });
-
-    window.addEventListener('mouseleave', () => {
-      mouse.x = -9999;
-      mouse.y = -9999;
-    });
-
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) {
-        const rect = canvas.getBoundingClientRect();
-        mouse.x = e.touches[0].clientX - rect.left;
-        mouse.y = e.touches[0].clientY - rect.top;
-      }
-    });
-
-    window.addEventListener('touchend', () => {
-      mouse.x = -9999;
-      mouse.y = -9999;
-    });
-
-    // File Upload Handling (Local Browser Memory Only)
+    // File Selection
     imageInput.addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -261,7 +271,7 @@
         uploadedImage.onload = function() {
           previewThumb.src = event.target.result;
           previewThumb.style.display = 'block';
-          fileLabel.textContent = "Photo ready hai!";
+          fileLabel.textContent = "Image Loaded! Ready to Launch";
           startBtn.disabled = false;
         };
         uploadedImage.src = event.target.result;
@@ -269,80 +279,138 @@
       reader.readAsDataURL(file);
     });
 
-    // Start Button Click
+    // Launch Animation
     startBtn.addEventListener('click', () => {
       uploadScreen.style.display = 'none';
-      canvasContainer.style.display = 'flex';
-      initParticles();
+      canvasContainer.style.display = 'block';
+      setupScene();
     });
 
-    // Re-assemble Button
-    scatterBtn.addEventListener('click', () => {
-      particles.forEach(p => {
-        p.x = canvas.width / 2 + (Math.random() - 0.5) * canvas.width * 1.2;
-        p.y = canvas.height / 2 + (Math.random() - 0.5) * canvas.height * 1.2;
+    // Theme Switcher
+    themeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        themeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTheme = btn.getAttribute('data-theme');
       });
     });
 
-    // New Photo Button
+    // Re-trigger Vortex Spin
+    vortexBtn.addEventListener('click', () => {
+      triggerVortexScatter();
+    });
+
+    // Upload New Photo
     newPhotoBtn.addEventListener('click', () => {
       cancelAnimationFrame(animationId);
       canvasContainer.style.display = 'none';
       uploadScreen.style.display = 'block';
     });
 
-    function initParticles() {
+    // Mouse & Touch Move for 3D Tilt
+    window.addEventListener('mousemove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.tiltY = ((e.clientX / window.innerWidth) - 0.5) * 0.55;
+      pointer.tiltX = ((e.clientY / window.innerHeight) - 0.5) * -0.55;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        pointer.x = e.touches[0].clientX;
+        pointer.y = e.touches[0].clientY;
+        pointer.tiltY = ((pointer.x / window.innerWidth) - 0.5) * 0.65;
+        pointer.tiltX = ((pointer.y / window.innerHeight) - 0.5) * -0.65;
+      }
+    });
+
+    // Click / Tap Shockwave Blast
+    canvas.addEventListener('click', (e) => {
+      const clickX = e.clientX;
+      const clickY = e.clientY;
+
+      particles.forEach(p => {
+        const dx = p.screenX - clickX;
+        const dy = p.screenY - clickY;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        if (dist < 260) {
+          const force = (260 - dist) / 260;
+          p.vx += (dx / dist) * force * 35;
+          p.vy += (dy / dist) * force * 35;
+          p.vz += (Math.random() - 0.5) * force * 80;
+        }
+      });
+    });
+
+    function setupScene() {
       if (animationId) cancelAnimationFrame(animationId);
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      // Setup Matrix Background Rain
+      const cols = Math.floor(canvas.width / 22);
+      matrixDrops = Array(cols).fill(1).map(() => Math.random() * -50);
+
+      // Offscreen Canvas for Pixel Extraction
+      const offCanvas = document.createElement('canvas');
+      const offCtx = offCanvas.getContext('2d');
+
+      const maxW = Math.min(window.innerWidth * 0.82, 460);
+      const maxH = Math.min(window.innerHeight * 0.72, 540);
+      const scale = Math.min(maxW / uploadedImage.width, maxH / uploadedImage.height);
+
+      const imgW = Math.floor(uploadedImage.width * scale);
+      const imgH = Math.floor(uploadedImage.height * scale);
+
+      offCanvas.width = imgW;
+      offCanvas.height = imgH;
+      offCtx.drawImage(uploadedImage, 0, 0, imgW, imgH);
+
+      const imgData = offCtx.getImageData(0, 0, imgW, imgH).data;
       particles = [];
 
-      // Screen size ke hisaab se canvas fit karna
-      const maxWidth = window.innerWidth * 0.92;
-      const maxHeight = window.innerHeight * 0.85;
-      const scale = Math.min(maxWidth / uploadedImage.width, maxHeight / uploadedImage.height);
-
-      canvas.width = Math.floor(uploadedImage.width * scale);
-      canvas.height = Math.floor(uploadedImage.height * scale);
-
-      // Offscreen canvas par image draw karke pixel data nikalna
-      ctx.drawImage(uploadedImage, 0, 0, canvas.width, canvas.height);
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const data = imageData.data;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Mobile par performance aur desktop par high clarity ke liye gap
       const gap = window.innerWidth < 600 ? 4 : 4;
+      const glyphs = "01アイウエオカキクケコ⚡✦•";
 
-      for (let y = 0; y < canvas.height; y += gap) {
-        for (let x = 0; x < canvas.width; x += gap) {
-          const index = (y * canvas.width + x) * 4;
-          let r = data[index];
-          let g = data[index + 1];
-          let b = data[index + 2];
-          const alpha = data[index + 3];
+      for (let y = 0; y < imgH; y += gap) {
+        for (let x = 0; x < imgW; x += gap) {
+          const idx = (y * imgW + x) * 4;
+          let r = imgData[idx];
+          let g = imgData[idx + 1];
+          let b = imgData[idx + 2];
+          const a = imgData[idx + 3];
 
-          // Face details saaf karne ke liye halka contrast & brightness boost
-          const contrast = 1.25;
-          r = Math.min(255, Math.max(0, (r - 128) * contrast + 135));
-          g = Math.min(255, Math.max(0, (g - 128) * contrast + 135));
-          b = Math.min(255, Math.max(0, (b - 128) * contrast + 135));
+          // Contrast Boost for Crisp Facial Features
+          r = Math.min(255, Math.max(0, (r - 128) * 1.25 + 135));
+          g = Math.min(255, Math.max(0, (g - 128) * 1.25 + 135));
+          b = Math.min(255, Math.max(0, (b - 128) * 1.25 + 135));
 
           const brightness = (r * 0.299 + g * 0.587 + b * 0.114);
 
-          if (alpha > 128 && brightness > 22) {
-            const charIndex = Math.floor((brightness / 255) * (chars.length - 1));
-            const char = chars[charIndex];
+          if (a > 128 && brightness > 22) {
+            // 3D Coordinates centered around (0,0,0)
+            const tx = x - imgW / 2;
+            const ty = y - imgH / 2;
+            // Brighter parts of face pop forward in 3D Z-space!
+            const tz = (brightness / 255) * 55 - 25;
+
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 350 + Math.random() * 450;
 
             particles.push({
-              targetX: x,
-              targetY: y,
-              x: canvas.width / 2 + (Math.random() - 0.5) * 600,
-              y: canvas.height / 2 + (Math.random() - 0.5) * 600,
-              vx: 0,
-              vy: 0,
-              color: `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`,
-              char: char,
-              ease: 0.045 + Math.random() * 0.035
+              tx, ty, tz,
+              x: Math.cos(angle) * radius,
+              y: Math.sin(angle) * radius,
+              z: (Math.random() - 0.5) * 900,
+              vx: 0, vy: 0, vz: 0,
+              screenX: 0, screenY: 0,
+              r: Math.round(r),
+              g: Math.round(g),
+              b: Math.round(b),
+              brightness,
+              glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
+              speed: 0.04 + Math.random() * 0.03
             });
           }
         }
@@ -351,45 +419,114 @@
       animate();
     }
 
-    function animate() {
-      ctx.fillStyle = '#060609';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.font = 'bold 5.5px monospace';
+    function triggerVortexScatter() {
+      particles.forEach(p => {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 300 + Math.random() * 500;
+        p.x = Math.cos(angle) * radius;
+        p.y = Math.sin(angle) * radius;
+        p.z = (Math.random() - 0.5) * 800;
+      });
+    }
 
-      const time = Date.now() * 0.002;
+    function animate() {
+      // Motion trail effect
+      ctx.fillStyle = 'rgba(3, 4, 7, 0.35)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 1. Subtle Background Matrix Rain
+      ctx.font = '12px monospace';
+      ctx.fillStyle = currentTheme === 'cyber' ? 'rgba(255, 0, 85, 0.14)' : 'rgba(0, 240, 255, 0.12)';
+      for (let i = 0; i < matrixDrops.length; i++) {
+        const text = Math.random() > 0.5 ? '1' : '0';
+        ctx.fillText(text, i * 22, matrixDrops[i] * 22);
+        if (matrixDrops[i] * 22 > canvas.height && Math.random() > 0.975) {
+          matrixDrops[i] = 0;
+        }
+        matrixDrops[i] += 0.35;
+      }
+
+      // 2. 3D Rotation Angles from Mouse Tilt
+      const cosY = Math.cos(pointer.tiltY);
+      const sinY = Math.sin(pointer.tiltY);
+      const cosX = Math.cos(pointer.tiltX);
+      const sinX = Math.sin(pointer.tiltX);
+
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+      const fov = 550;
 
       for (let i = 0; i < particles.length; i++) {
-        let p = particles[i];
+        const p = particles[i];
 
-        // Mouse Repel Physics
-        let dx = mouse.x - p.x;
-        let dy = mouse.y - p.y;
-        let distance = Math.sqrt(dx * dx + dy * dy);
+        // Spiral Swirl while far from target
+        const dxTarget = p.tx - p.x;
+        const dyTarget = p.ty - p.y;
+        const distToTarget = Math.sqrt(dxTarget * dxTarget + dyTarget * dyTarget);
 
-        if (distance < mouse.radius) {
-          let force = (mouse.radius - distance) / mouse.radius;
-          let angle = Math.atan2(dy, dx);
-          p.vx -= Math.cos(angle) * force * 6;
-          p.vy -= Math.sin(angle) * force * 6;
+        if (distToTarget > 15) {
+          // Swirl tangential force
+          p.vx += -dyTarget * 0.008;
+          p.vy += dxTarget * 0.008;
         }
 
-        // Velocity damping (friction)
-        p.vx *= 0.85;
-        p.vy *= 0.85;
+        // Spring pull to 3D target
+        p.vx += (p.tx - p.x) * p.speed;
+        p.vy += (p.ty - p.y) * p.speed;
+        p.vz += (p.tz - p.z) * p.speed;
 
-        // Target position ki taraf wapas khinchna
-        p.x += (p.targetX - p.x) * p.ease + p.vx;
-        p.y += (p.targetY - p.y) * p.ease + p.vy;
+        // Damping
+        p.vx *= 0.82;
+        p.vy *= 0.82;
+        p.vz *= 0.82;
 
-        // Subtle breathing wave
-        let wave = Math.sin(time + p.targetY * 0.04) * 0.45;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.z += p.vz;
 
-        ctx.fillStyle = p.color;
-        ctx.fillText(p.char, p.x + wave, p.y);
+        // Apply 3D Tilt Rotation
+        let x1 = p.x * cosY - p.z * sinY;
+        let z1 = p.z * cosY + p.x * sinY;
+        let y1 = p.y * cosX - z1 * sinX;
+        let z2 = z1 * cosX + p.y * sinX;
+
+        // 3D Perspective Projection
+        const scale = fov / (fov + z2 + 120);
+        const projX = centerX + x1 * scale;
+        const projY = centerY + y1 * scale;
+
+        p.screenX = projX;
+        p.screenY = projY;
+
+        // Color Theme Styling
+        if (currentTheme === 'original') {
+          ctx.fillStyle = `rgb(${p.r}, ${p.g}, ${p.b})`;
+        } else if (currentTheme === 'cyber') {
+          ctx.fillStyle = p.brightness > 130
+            ? `rgba(0, 240, 255, ${p.brightness / 255})`
+            : `rgba(255, 0, 110, ${(p.brightness + 40) / 255})`;
+        } else if (currentTheme === 'matrix') {
+          ctx.fillStyle = `rgba(0, ${Math.min(255, p.brightness + 45)}, 90, 0.95)`;
+        }
+
+        // Draw glowing 3D node or glyph
+        const size = Math.max(1.6, (p.brightness / 255) * 3.4 * scale);
+        if (distToTarget > 25) {
+          ctx.font = `${Math.round(size * 3.5)}px monospace`;
+          ctx.fillText(p.glyph, projX, projY);
+        } else {
+          ctx.fillRect(projX, projY, size, size);
+        }
       }
 
       animationId = requestAnimationFrame(animate);
     }
+
+    window.addEventListener('resize', () => {
+      if (canvasContainer.style.display === 'block') {
+        setupScene();
+      }
+    });
   </script>
 </body>
 </html>
