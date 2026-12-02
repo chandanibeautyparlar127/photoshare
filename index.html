@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2. Liquid Paint & Smoke Dissolve</title>
+  <title>3. 3D Glass Cube & Neon Tunnel</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,7 +13,7 @@
     }
 
     body {
-      background: #050507;
+      background: #020205;
       color: #ffffff;
       height: 100vh;
       overflow: hidden;
@@ -24,8 +24,8 @@
 
     /* Upload Card */
     #upload-screen {
-      background: rgba(18, 18, 24, 0.88);
-      border: 1px solid rgba(244, 63, 94, 0.3);
+      background: rgba(12, 10, 24, 0.88);
+      border: 1px solid rgba(168, 85, 247, 0.35);
       backdrop-filter: blur(20px);
       padding: 36px 28px;
       border-radius: 24px;
@@ -39,7 +39,7 @@
     h1 {
       font-size: 1.6rem;
       margin-bottom: 8px;
-      background: linear-gradient(90deg, #fb7185, #f59e0b);
+      background: linear-gradient(90deg, #c084fc, #38bdf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -52,19 +52,19 @@
     }
 
     .file-drop-area {
-      border: 2px dashed rgba(244, 63, 94, 0.45);
+      border: 2px dashed rgba(168, 85, 247, 0.45);
       border-radius: 16px;
       padding: 24px 16px;
       cursor: pointer;
       transition: all 0.3s ease;
-      background: rgba(244, 63, 94, 0.04);
+      background: rgba(168, 85, 247, 0.05);
       margin-bottom: 20px;
       display: block;
     }
 
     .file-drop-area:hover {
-      border-color: #fb7185;
-      background: rgba(244, 63, 94, 0.1);
+      border-color: #c084fc;
+      background: rgba(168, 85, 247, 0.12);
     }
 
     #preview-thumb {
@@ -74,13 +74,13 @@
       margin: 12px auto 0;
       display: none;
       object-fit: cover;
-      border: 2px solid #fb7185;
+      border: 2px solid #c084fc;
     }
 
     input[type="file"] { display: none; }
 
     .btn {
-      background: linear-gradient(135deg, #e11d48, #d97706);
+      background: linear-gradient(135deg, #7e22ce, #0284c7);
       color: #ffffff;
       border: none;
       padding: 14px 28px;
@@ -89,12 +89,12 @@
       border-radius: 14px;
       cursor: pointer;
       width: 100%;
-      box-shadow: 0 6px 25px rgba(225, 29, 72, 0.35);
+      box-shadow: 0 6px 25px rgba(126, 34, 206, 0.4);
     }
 
     .btn:disabled {
-      background: #27272a;
-      color: #52525b;
+      background: #1e1b2e;
+      color: #4b5563;
       box-shadow: none;
       cursor: not-allowed;
     }
@@ -105,46 +105,47 @@
       color: #34d399;
     }
 
-    /* Fluid Stage */
+    /* 3D Stage */
     #stage {
       display: none;
       position: relative;
       width: 100vw;
       height: 100vh;
-      justify-content: center;
-      align-items: center;
     }
 
-    canvas {
-      border-radius: 18px;
-      box-shadow: 0 0 60px rgba(244, 63, 94, 0.25);
-      max-width: 92vw;
-      max-height: 76vh;
-      touch-action: none;
+    #three-container {
+      width: 100%;
+      height: 100%;
     }
 
     .hint-pill {
       position: fixed;
       top: 18px;
-      background: rgba(18, 18, 24, 0.8);
-      border: 1px solid rgba(244, 63, 94, 0.3);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(12, 10, 24, 0.8);
+      border: 1px solid rgba(192, 132, 252, 0.3);
       padding: 6px 16px;
       border-radius: 20px;
       font-size: 0.78rem;
       color: #e5e7eb;
       pointer-events: none;
+      z-index: 20;
     }
 
     .controls {
       position: fixed;
       bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
       gap: 10px;
-      background: rgba(18, 18, 24, 0.88);
+      background: rgba(12, 10, 24, 0.88);
       padding: 10px 16px;
       border-radius: 50px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(12px);
+      z-index: 20;
     }
 
     .ctrl-btn {
@@ -157,38 +158,41 @@
       cursor: pointer;
     }
 
-    .ctrl-btn:hover {
-      background: #fb7185;
-      color: #050507;
+    .ctrl-btn.active, .ctrl-btn:hover {
+      background: #c084fc;
+      color: #020205;
       font-weight: 700;
     }
   </style>
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 
   <!-- Upload Screen -->
   <div id="upload-screen">
-    <h1>2. Liquid Smoke & Paint</h1>
-    <p class="subtitle">Aapki photo silky liquid ink ki tarah pighal kar ghumegi aur jahan aap ungli ferenge wahan rang behenge.</p>
+    <h1>3. 3D Cube & Neon Tunnel</h1>
+    <p class="subtitle">Aapki photo ek 3D floating glass prism cube ke andar chamkegi aur peeche infinite cyberpunk tunnel chalega.</p>
 
     <label class="file-drop-area" for="imageInput">
-      <div style="font-size: 2.2rem;">🎨</div>
+      <div style="font-size: 2.2rem;">🌌</div>
       <span id="file-label" style="display:block; margin-top:6px; color:#e5e7eb;">Photo Select Karein</span>
       <img id="preview-thumb" alt="Preview">
     </label>
     <input type="file" id="imageInput" accept="image/*">
 
-    <button id="startBtn" class="btn" disabled>Liquify Portrait</button>
-    <div class="privacy-badge">🔒 100% Private: Photo aapke device se bahar nahi jati.</div>
+    <button id="startBtn" class="btn" disabled>Enter 3D Tunnel</button>
+    <div class="privacy-badge">🔒 100% Private: Photo sirf aapke device mein load hoti hai.</div>
   </div>
 
-  <!-- Stage -->
+  <!-- 3D Stage -->
   <div id="stage">
-    <div class="hint-pill">🌊 Swirl your finger or mouse across the photo</div>
-    <canvas id="fluidCanvas"></canvas>
+    <div class="hint-pill">🔄 Drag to rotate 360° • ⚡ Toggle Warp Speed</div>
+    <div id="three-container"></div>
 
     <div class="controls">
-      <button class="ctrl-btn" id="meltBtn">🔥 Melt & Reform</button>
+      <button class="ctrl-btn" id="warpBtn">🚀 Warp Speed: OFF</button>
+      <button class="ctrl-btn active" id="spinBtn">🔁 Auto-Spin: ON</button>
       <button class="ctrl-btn" id="newPhotoBtn">📸 New Photo</button>
     </div>
   </div>
@@ -200,190 +204,205 @@
     const startBtn = document.getElementById('startBtn');
     const uploadScreen = document.getElementById('upload-screen');
     const stage = document.getElementById('stage');
-    const canvas = document.getElementById('fluidCanvas');
-    const meltBtn = document.getElementById('meltBtn');
+    const container = document.getElementById('three-container');
+    const warpBtn = document.getElementById('warpBtn');
+    const spinBtn = document.getElementById('spinBtn');
     const newPhotoBtn = document.getElementById('newPhotoBtn');
 
-    let uploadedImg = new Image();
+    let imageDataURL = null;
     let animId;
-
-    // Fluid distortion state
-    let meltAmount = 1.0; // Starts melted and reforms smoothly
-    let mouse = { x: 0.5, y: 0.5, vx: 0, vy: 0, active: false };
-    let lastMouse = { x: 0.5, y: 0.5 };
+    let warpSpeed = false;
+    let autoSpin = true;
 
     imageInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        uploadedImg.onload = () => {
-          previewThumb.src = ev.target.result;
-          previewThumb.style.display = 'block';
-          fileLabel.textContent = "Photo Ready!";
-          startBtn.disabled = false;
-        };
-        uploadedImg.src = ev.target.result;
+        imageDataURL = ev.target.result;
+        previewThumb.src = imageDataURL;
+        previewThumb.style.display = 'block';
+        fileLabel.textContent = "Photo Ready!";
+        startBtn.disabled = false;
       };
       reader.readAsDataURL(file);
     });
 
     startBtn.addEventListener('click', () => {
       uploadScreen.style.display = 'none';
-      stage.style.display = 'flex';
-      meltAmount = 1.0;
-      initLiquidShader();
+      stage.style.display = 'block';
+      initThreeScene();
     });
 
-    meltBtn.addEventListener('click', () => {
-      meltAmount = 1.0;
+    warpBtn.addEventListener('click', () => {
+      warpSpeed = !warpSpeed;
+      warpBtn.textContent = warpSpeed ? "🚀 Warp Speed: ON" : "🚀 Warp Speed: OFF";
+      warpBtn.classList.toggle('active', warpSpeed);
+    });
+
+    spinBtn.addEventListener('click', () => {
+      autoSpin = !autoSpin;
+      spinBtn.textContent = autoSpin ? "🔁 Auto-Spin: ON" : "🔁 Auto-Spin: OFF";
+      spinBtn.classList.toggle('active', autoSpin);
     });
 
     newPhotoBtn.addEventListener('click', () => {
       cancelAnimationFrame(animId);
+      container.innerHTML = '';
       stage.style.display = 'none';
       uploadScreen.style.display = 'block';
     });
 
-    function updatePointer(clientX, clientY) {
-      const rect = canvas.getBoundingClientRect();
-      const nx = (clientX - rect.left) / rect.width;
-      const ny = (clientY - rect.top) / rect.height;
-      mouse.vx = (nx - lastMouse.x) * 3.5;
-      mouse.vy = (ny - lastMouse.y) * 3.5;
-      mouse.x = nx;
-      mouse.y = ny;
-      lastMouse.x = nx;
-      lastMouse.y = ny;
-      mouse.active = true;
-    }
+    function initThreeScene() {
+      container.innerHTML = '';
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x020205, 0.045);
 
-    canvas.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
-    canvas.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-    });
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 5.2;
 
-    function initLiquidShader() {
-      const maxW = Math.min(window.innerWidth * 0.9, 520);
-      const maxH = Math.min(window.innerHeight * 0.75, 620);
-      const scale = Math.min(maxW / uploadedImg.width, maxH / uploadedImg.height);
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
 
-      canvas.width = Math.floor(uploadedImg.width * scale);
-      canvas.height = Math.floor(uploadedImg.height * scale);
+      // Load User Photo Texture
+      const textureLoader = new THREE.TextureLoader();
+      const photoTex = textureLoader.load(imageDataURL);
 
-      const gl = canvas.getContext('webgl');
+      // Main 3D Photo Cube
+      const cubeGeo = new THREE.BoxGeometry(2.1, 2.1, 2.1);
+      const cubeMat = new THREE.MeshBasicMaterial({ map: photoTex });
+      const photoCube = new THREE.Mesh(cubeGeo, cubeMat);
+      scene.add(photoCube);
 
-      const vs = `
-        attribute vec2 a_pos;
-        varying vec2 v_uv;
-        void main() {
-          v_uv = a_pos * 0.5 + 0.5;
-          v_uv.y = 1.0 - v_uv.y;
-          gl_Position = vec4(a_pos, 0.0, 1.0);
-        }
-      `;
+      // Outer Glowing Neon Wireframe Cage
+      const wireGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.22, 2.22, 2.22));
+      const wireMat = new THREE.LineBasicMaterial({ color: 0x38bdf8 });
+      const wireCage = new THREE.LineSegments(wireGeo, wireMat);
+      photoCube.add(wireCage);
 
-      const fs = `
-        precision mediump float;
-        uniform sampler2D u_tex;
-        uniform float u_time;
-        uniform float u_melt;
-        uniform vec2 u_mouse;
-        uniform vec2 u_vel;
-        varying vec2 v_uv;
+      // Orbiting Gyroscope Energy Rings
+      const ringGeo1 = new THREE.TorusGeometry(1.9, 0.025, 16, 100);
+      const ringMat1 = new THREE.MeshBasicMaterial({ color: 0xc084fc });
+      const orbitRing1 = new THREE.Mesh(ringGeo1, ringMat1);
+      scene.add(orbitRing1);
 
-        // Smooth organic swirl noise
-        vec2 swirlFlow(vec2 p, float t) {
-          float x = sin(p.y * 6.0 + t * 1.8) + cos(p.x * 5.0 - t * 1.4);
-          float y = cos(p.x * 6.0 + t * 1.6) + sin(p.y * 5.0 + t * 1.5);
-          return vec2(x, y) * 0.065;
-        }
+      const ringGeo2 = new THREE.TorusGeometry(2.15, 0.02, 16, 100);
+      const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+      const orbitRing2 = new THREE.Mesh(ringGeo2, ringMat2);
+      scene.add(orbitRing2);
 
-        void main() {
-          vec2 uv = v_uv;
-
-          // Global melt & smoke curl distortion
-          vec2 flow1 = swirlFlow(uv, u_time);
-          vec2 flow2 = swirlFlow(uv * 2.2 + flow1, -u_time * 1.3) * 0.5;
-          vec2 totalFlow = (flow1 + flow2) * u_melt;
-
-          // Interactive finger/mouse liquid wake
-          float dist = distance(uv, u_mouse);
-          float brush = smoothstep(0.28, 0.0, dist);
-          vec2 pointerSwirl = vec2(
-            sin(dist * 25.0 - u_time * 6.0) * 0.03,
-            cos(dist * 25.0 - u_time * 6.0) * 0.03
-          ) * brush;
-
-          vec2 displacedUV = uv + totalFlow + pointerSwirl - u_vel * brush * 0.18;
-
-          // RGB liquid dispersion (colors separate slightly like oil on water)
-          float r = texture2D(u_tex, clamp(displacedUV + totalFlow * 0.25, 0.002, 0.998)).r;
-          float g = texture2D(u_tex, clamp(displacedUV, 0.002, 0.998)).g;
-          float b = texture2D(u_tex, clamp(displacedUV - totalFlow * 0.25, 0.002, 0.998)).b;
-
-          vec3 color = vec3(r, g, b);
-
-          // Glossy liquid sheen on swirls
-          float sheen = length(totalFlow) * 3.5;
-          color += vec3(0.18, 0.12, 0.25) * sheen;
-
-          gl_FragColor = vec4(color, 1.0);
-        }
-      `;
-
-      function compile(type, src) {
-        const s = gl.createShader(type);
-        gl.shaderSource(s, src);
-        gl.compileShader(s);
-        return s;
+      // Infinite Neon Tunnel Rings
+      const tunnelRings = [];
+      const tunnelCount = 24;
+      for (let i = 0; i < tunnelCount; i++) {
+        const tGeo = new THREE.RingGeometry(4.2, 4.32, 6); // Hexagonal neon portal
+        const tColor = i % 2 === 0 ? 0x7e22ce : 0x0284c7;
+        const tMat = new THREE.MeshBasicMaterial({ color: tColor, side: THREE.DoubleSide });
+        const mesh = new THREE.Mesh(tGeo, tMat);
+        mesh.position.z = -i * 2.2;
+        mesh.rotation.z = i * 0.2;
+        scene.add(mesh);
+        tunnelRings.push(mesh);
       }
 
-      const prog = gl.createProgram();
-      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
-      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
-      gl.linkProgram(prog);
-      gl.useProgram(prog);
+      // Starfield / Speed Particles
+      const starCount = 400;
+      const starPositions = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount * 3; i += 3) {
+        starPositions[i] = (Math.random() - 0.5) * 18;
+        starPositions[i + 1] = (Math.random() - 0.5) * 18;
+        starPositions[i + 2] = -Math.random() * 45;
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+      const starMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.08 });
+      const stars = new THREE.Points(starGeo, starMat);
+      scene.add(stars);
 
-      const buf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      // Interactive Drag Rotation
+      let isDragging = false;
+      let prevX = 0, prevY = 0;
+      let rotVelX = 0, rotVelY = 0;
 
-      const pos = gl.getAttribLocation(prog, 'a_pos');
-      gl.enableVertexAttribArray(pos);
-      gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+      const onDown = (x, y) => { isDragging = true; prevX = x; prevY = y; };
+      const onMove = (x, y) => {
+        if (!isDragging) return;
+        rotVelY = (x - prevX) * 0.008;
+        rotVelX = (y - prevY) * 0.008;
+        photoCube.rotation.y += rotVelY;
+        photoCube.rotation.x += rotVelX;
+        prevX = x;
+        prevY = y;
+      };
+      const onUp = () => { isDragging = false; };
 
-      const tex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, uploadedImg);
+      renderer.domElement.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onUp);
 
-      const uTime = gl.getUniformLocation(prog, 'u_time');
-      const uMelt = gl.getUniformLocation(prog, 'u_melt');
-      const uMouse = gl.getUniformLocation(prog, 'u_mouse');
-      const uVel = gl.getUniformLocation(prog, 'u_vel');
+      renderer.domElement.addEventListener('touchstart', (e) => onDown(e.touches[0].clientX, e.touches[0].clientY));
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      });
+      window.addEventListener('touchend', onUp);
 
-      const start = performance.now();
+      function animate() {
+        const time = performance.now() * 0.001;
+        const speed = warpSpeed ? 0.45 : 0.12;
 
-      function render(now) {
-        // Smoothly solidify back into clear portrait
-        meltAmount *= 0.985;
-        mouse.vx *= 0.9;
-        mouse.vy *= 0.9;
+        // Floating & Rotating Cube
+        photoCube.position.y = Math.sin(time * 2) * 0.14;
+        if (autoSpin && !isDragging) {
+          photoCube.rotation.y += 0.012;
+          photoCube.rotation.x = Math.sin(time * 0.8) * 0.25;
+        } else if (!isDragging) {
+          photoCube.rotation.y += rotVelY;
+          photoCube.rotation.x += rotVelX;
+          rotVelX *= 0.94;
+          rotVelY *= 0.94;
+        }
 
-        gl.uniform1f(uTime, (now - start) * 0.001);
-        gl.uniform1f(uMelt, meltAmount);
-        gl.uniform2f(uMouse, mouse.x, mouse.y);
-        gl.uniform2f(uVel, mouse.vx, mouse.vy);
+        // Orbiting Gyro Rings
+        orbitRing1.rotation.x = time * 1.1;
+        orbitRing1.rotation.y = time * 0.7;
+        orbitRing2.rotation.y = -time * 1.2;
+        orbitRing2.rotation.z = time * 0.5;
 
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        animId = requestAnimationFrame(render);
+        // Advance Tunnel Rings
+        tunnelRings.forEach((ring) => {
+          ring.position.z += speed;
+          ring.rotation.z += warpSpeed ? 0.025 : 0.006;
+          if (ring.position.z > 4) {
+            ring.position.z = -tunnelCount * 2.2 + 4;
+          }
+        });
+
+        // Advance Speed Stars
+        const posArr = stars.geometry.attributes.position.array;
+        for (let i = 2; i < posArr.length; i += 3) {
+          posArr[i] += speed * 1.8;
+          if (posArr[i] > 5) posArr[i] = -40;
+        }
+        stars.geometry.attributes.position.needsUpdate = true;
+
+        // Dynamic FOV zoom on Warp Speed
+        const targetFov = warpSpeed ? 82 : 60;
+        camera.fov += (targetFov - camera.fov) * 0.08;
+        camera.updateProjectionMatrix();
+
+        renderer.render(scene, camera);
+        animId = requestAnimationFrame(animate);
       }
 
-      animId = requestAnimationFrame(render);
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
     }
   </script>
 </body>
