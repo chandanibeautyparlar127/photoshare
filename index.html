@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3. 3D Glass Cube & Neon Tunnel</title>
+  <title>4. Phoenix Fire & Ember Portrait</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,7 +13,7 @@
     }
 
     body {
-      background: #020205;
+      background: radial-gradient(circle at bottom, #1a0803 0%, #050202 100%);
       color: #ffffff;
       height: 100vh;
       overflow: hidden;
@@ -24,8 +24,8 @@
 
     /* Upload Card */
     #upload-screen {
-      background: rgba(12, 10, 24, 0.88);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: rgba(24, 12, 8, 0.88);
+      border: 1px solid rgba(249, 115, 22, 0.35);
       backdrop-filter: blur(20px);
       padding: 36px 28px;
       border-radius: 24px;
@@ -39,32 +39,32 @@
     h1 {
       font-size: 1.6rem;
       margin-bottom: 8px;
-      background: linear-gradient(90deg, #c084fc, #38bdf8);
+      background: linear-gradient(90deg, #fde047, #f97316, #ef4444);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     p.subtitle {
       font-size: 0.88rem;
-      color: #9ca3af;
+      color: #a8a29e;
       margin-bottom: 22px;
       line-height: 1.5;
     }
 
     .file-drop-area {
-      border: 2px dashed rgba(168, 85, 247, 0.45);
+      border: 2px dashed rgba(249, 115, 22, 0.45);
       border-radius: 16px;
       padding: 24px 16px;
       cursor: pointer;
       transition: all 0.3s ease;
-      background: rgba(168, 85, 247, 0.05);
+      background: rgba(249, 115, 22, 0.05);
       margin-bottom: 20px;
       display: block;
     }
 
     .file-drop-area:hover {
-      border-color: #c084fc;
-      background: rgba(168, 85, 247, 0.12);
+      border-color: #f97316;
+      background: rgba(249, 115, 22, 0.12);
     }
 
     #preview-thumb {
@@ -74,13 +74,13 @@
       margin: 12px auto 0;
       display: none;
       object-fit: cover;
-      border: 2px solid #c084fc;
+      border: 2px solid #f97316;
     }
 
     input[type="file"] { display: none; }
 
     .btn {
-      background: linear-gradient(135deg, #7e22ce, #0284c7);
+      background: linear-gradient(135deg, #ea580c, #dc2626);
       color: #ffffff;
       border: none;
       padding: 14px 28px;
@@ -89,12 +89,12 @@
       border-radius: 14px;
       cursor: pointer;
       width: 100%;
-      box-shadow: 0 6px 25px rgba(126, 34, 206, 0.4);
+      box-shadow: 0 6px 25px rgba(234, 88, 12, 0.4);
     }
 
     .btn:disabled {
-      background: #1e1b2e;
-      color: #4b5563;
+      background: #292524;
+      color: #57534e;
       box-shadow: none;
       cursor: not-allowed;
     }
@@ -105,30 +105,43 @@
       color: #34d399;
     }
 
-    /* 3D Stage */
+    /* Fire Stage */
     #stage {
       display: none;
       position: relative;
       width: 100vw;
       height: 100vh;
+      justify-content: center;
+      align-items: center;
     }
 
-    #three-container {
-      width: 100%;
-      height: 100%;
+    #fireCanvas {
+      border-radius: 18px;
+      box-shadow: 0 0 60px rgba(249, 115, 22, 0.28);
+      max-width: 92vw;
+      max-height: 76vh;
+      touch-action: none;
+    }
+
+    #sparkCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 15;
     }
 
     .hint-pill {
       position: fixed;
       top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(12, 10, 24, 0.8);
-      border: 1px solid rgba(192, 132, 252, 0.3);
+      background: rgba(24, 12, 8, 0.8);
+      border: 1px solid rgba(249, 115, 22, 0.35);
       padding: 6px 16px;
       border-radius: 20px;
       font-size: 0.78rem;
-      color: #e5e7eb;
+      color: #fed7aa;
       pointer-events: none;
       z-index: 20;
     }
@@ -136,21 +149,19 @@
     .controls {
       position: fixed;
       bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
       display: flex;
       gap: 10px;
-      background: rgba(12, 10, 24, 0.88);
+      background: rgba(24, 12, 8, 0.88);
       padding: 10px 16px;
       border-radius: 50px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.25);
       backdrop-filter: blur(12px);
       z-index: 20;
     }
 
     .ctrl-btn {
       background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
+      color: #fff7ed;
       border: none;
       padding: 8px 14px;
       border-radius: 20px;
@@ -158,41 +169,39 @@
       cursor: pointer;
     }
 
-    .ctrl-btn.active, .ctrl-btn:hover {
-      background: #c084fc;
-      color: #020205;
+    .ctrl-btn:hover {
+      background: #f97316;
+      color: #050202;
       font-weight: 700;
     }
   </style>
-  <!-- Three.js CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 
   <!-- Upload Screen -->
   <div id="upload-screen">
-    <h1>3. 3D Cube & Neon Tunnel</h1>
-    <p class="subtitle">Aapki photo ek 3D floating glass prism cube ke andar chamkegi aur peeche infinite cyberpunk tunnel chalega.</p>
+    <h1>4. Phoenix Fire Portrait</h1>
+    <p class="subtitle">Aapki photo jalti hui aag aur chingariyon ke beech se ubhar kar aayegi—touch karne par live aag lagegi.</p>
 
     <label class="file-drop-area" for="imageInput">
-      <div style="font-size: 2.2rem;">🌌</div>
-      <span id="file-label" style="display:block; margin-top:6px; color:#e5e7eb;">Photo Select Karein</span>
+      <div style="font-size: 2.2rem;">🔥</div>
+      <span id="file-label" style="display:block; margin-top:6px; color:#fed7aa;">Photo Select Karein</span>
       <img id="preview-thumb" alt="Preview">
     </label>
     <input type="file" id="imageInput" accept="image/*">
 
-    <button id="startBtn" class="btn" disabled>Enter 3D Tunnel</button>
-    <div class="privacy-badge">🔒 100% Private: Photo sirf aapke device mein load hoti hai.</div>
+    <button id="startBtn" class="btn" disabled>Ignite Portrait</button>
+    <div class="privacy-badge">🔒 100% Private: Photo sirf aapke device par process hoti hai.</div>
   </div>
 
-  <!-- 3D Stage -->
+  <!-- Stage -->
   <div id="stage">
-    <div class="hint-pill">🔄 Drag to rotate 360° • ⚡ Toggle Warp Speed</div>
-    <div id="three-container"></div>
+    <div class="hint-pill">🔥 Drag mouse / finger to ignite fire & sparks</div>
+    <canvas id="fireCanvas"></canvas>
+    <canvas id="sparkCanvas"></canvas>
 
     <div class="controls">
-      <button class="ctrl-btn" id="warpBtn">🚀 Warp Speed: OFF</button>
-      <button class="ctrl-btn active" id="spinBtn">🔁 Auto-Spin: ON</button>
+      <button class="ctrl-btn" id="burnBtn">🔥 Burn & Rebirth</button>
       <button class="ctrl-btn" id="newPhotoBtn">📸 New Photo</button>
     </div>
   </div>
@@ -204,205 +213,274 @@
     const startBtn = document.getElementById('startBtn');
     const uploadScreen = document.getElementById('upload-screen');
     const stage = document.getElementById('stage');
-    const container = document.getElementById('three-container');
-    const warpBtn = document.getElementById('warpBtn');
-    const spinBtn = document.getElementById('spinBtn');
+    const fireCanvas = document.getElementById('fireCanvas');
+    const sparkCanvas = document.getElementById('sparkCanvas');
+    const sparkCtx = sparkCanvas.getContext('2d');
+    const burnBtn = document.getElementById('burnBtn');
     const newPhotoBtn = document.getElementById('newPhotoBtn');
 
-    let imageDataURL = null;
+    let uploadedImg = new Image();
     let animId;
-    let warpSpeed = false;
-    let autoSpin = true;
+    let sparks = [];
+
+    // Burn cycle state: 0 = fully visible, 1.4 = fully burned
+    let burnLevel = 1.35;
+    let burnDir = -1; // -1 = reforming from ashes, 1 = burning away
+    let pointer = { x: -1, y: -1, active: 0 };
 
     imageInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
-        imageDataURL = ev.target.result;
-        previewThumb.src = imageDataURL;
-        previewThumb.style.display = 'block';
-        fileLabel.textContent = "Photo Ready!";
-        startBtn.disabled = false;
+        uploadedImg.onload = () => {
+          previewThumb.src = ev.target.result;
+          previewThumb.style.display = 'block';
+          fileLabel.textContent = "Photo Ready!";
+          startBtn.disabled = false;
+        };
+        uploadedImg.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
 
     startBtn.addEventListener('click', () => {
       uploadScreen.style.display = 'none';
-      stage.style.display = 'block';
-      initThreeScene();
+      stage.style.display = 'flex';
+      burnLevel = 1.35;
+      burnDir = -1;
+      initFireEffect();
     });
 
-    warpBtn.addEventListener('click', () => {
-      warpSpeed = !warpSpeed;
-      warpBtn.textContent = warpSpeed ? "🚀 Warp Speed: ON" : "🚀 Warp Speed: OFF";
-      warpBtn.classList.toggle('active', warpSpeed);
-    });
-
-    spinBtn.addEventListener('click', () => {
-      autoSpin = !autoSpin;
-      spinBtn.textContent = autoSpin ? "🔁 Auto-Spin: ON" : "🔁 Auto-Spin: OFF";
-      spinBtn.classList.toggle('active', autoSpin);
+    burnBtn.addEventListener('click', () => {
+      burnDir = 1; // Start burning away, then auto-rebirth
     });
 
     newPhotoBtn.addEventListener('click', () => {
       cancelAnimationFrame(animId);
-      container.innerHTML = '';
       stage.style.display = 'none';
       uploadScreen.style.display = 'block';
     });
 
-    function initThreeScene() {
-      container.innerHTML = '';
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x020205, 0.045);
-
-      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.z = 5.2;
-
-      const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      container.appendChild(renderer.domElement);
-
-      // Load User Photo Texture
-      const textureLoader = new THREE.TextureLoader();
-      const photoTex = textureLoader.load(imageDataURL);
-
-      // Main 3D Photo Cube
-      const cubeGeo = new THREE.BoxGeometry(2.1, 2.1, 2.1);
-      const cubeMat = new THREE.MeshBasicMaterial({ map: photoTex });
-      const photoCube = new THREE.Mesh(cubeGeo, cubeMat);
-      scene.add(photoCube);
-
-      // Outer Glowing Neon Wireframe Cage
-      const wireGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.22, 2.22, 2.22));
-      const wireMat = new THREE.LineBasicMaterial({ color: 0x38bdf8 });
-      const wireCage = new THREE.LineSegments(wireGeo, wireMat);
-      photoCube.add(wireCage);
-
-      // Orbiting Gyroscope Energy Rings
-      const ringGeo1 = new THREE.TorusGeometry(1.9, 0.025, 16, 100);
-      const ringMat1 = new THREE.MeshBasicMaterial({ color: 0xc084fc });
-      const orbitRing1 = new THREE.Mesh(ringGeo1, ringMat1);
-      scene.add(orbitRing1);
-
-      const ringGeo2 = new THREE.TorusGeometry(2.15, 0.02, 16, 100);
-      const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-      const orbitRing2 = new THREE.Mesh(ringGeo2, ringMat2);
-      scene.add(orbitRing2);
-
-      // Infinite Neon Tunnel Rings
-      const tunnelRings = [];
-      const tunnelCount = 24;
-      for (let i = 0; i < tunnelCount; i++) {
-        const tGeo = new THREE.RingGeometry(4.2, 4.32, 6); // Hexagonal neon portal
-        const tColor = i % 2 === 0 ? 0x7e22ce : 0x0284c7;
-        const tMat = new THREE.MeshBasicMaterial({ color: tColor, side: THREE.DoubleSide });
-        const mesh = new THREE.Mesh(tGeo, tMat);
-        mesh.position.z = -i * 2.2;
-        mesh.rotation.z = i * 0.2;
-        scene.add(mesh);
-        tunnelRings.push(mesh);
-      }
-
-      // Starfield / Speed Particles
-      const starCount = 400;
-      const starPositions = new Float32Array(starCount * 3);
-      for (let i = 0; i < starCount * 3; i += 3) {
-        starPositions[i] = (Math.random() - 0.5) * 18;
-        starPositions[i + 1] = (Math.random() - 0.5) * 18;
-        starPositions[i + 2] = -Math.random() * 45;
-      }
-      const starGeo = new THREE.BufferGeometry();
-      starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-      const starMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.08 });
-      const stars = new THREE.Points(starGeo, starMat);
-      scene.add(stars);
-
-      // Interactive Drag Rotation
-      let isDragging = false;
-      let prevX = 0, prevY = 0;
-      let rotVelX = 0, rotVelY = 0;
-
-      const onDown = (x, y) => { isDragging = true; prevX = x; prevY = y; };
-      const onMove = (x, y) => {
-        if (!isDragging) return;
-        rotVelY = (x - prevX) * 0.008;
-        rotVelX = (y - prevY) * 0.008;
-        photoCube.rotation.y += rotVelY;
-        photoCube.rotation.x += rotVelX;
-        prevX = x;
-        prevY = y;
-      };
-      const onUp = () => { isDragging = false; };
-
-      renderer.domElement.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY));
-      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
-      window.addEventListener('mouseup', onUp);
-
-      renderer.domElement.addEventListener('touchstart', (e) => onDown(e.touches[0].clientX, e.touches[0].clientY));
-      window.addEventListener('touchmove', (e) => {
-        if (e.touches.length > 0) onMove(e.touches[0].clientX, e.touches[0].clientY);
-      });
-      window.addEventListener('touchend', onUp);
-
-      function animate() {
-        const time = performance.now() * 0.001;
-        const speed = warpSpeed ? 0.45 : 0.12;
-
-        // Floating & Rotating Cube
-        photoCube.position.y = Math.sin(time * 2) * 0.14;
-        if (autoSpin && !isDragging) {
-          photoCube.rotation.y += 0.012;
-          photoCube.rotation.x = Math.sin(time * 0.8) * 0.25;
-        } else if (!isDragging) {
-          photoCube.rotation.y += rotVelY;
-          photoCube.rotation.x += rotVelX;
-          rotVelX *= 0.94;
-          rotVelY *= 0.94;
-        }
-
-        // Orbiting Gyro Rings
-        orbitRing1.rotation.x = time * 1.1;
-        orbitRing1.rotation.y = time * 0.7;
-        orbitRing2.rotation.y = -time * 1.2;
-        orbitRing2.rotation.z = time * 0.5;
-
-        // Advance Tunnel Rings
-        tunnelRings.forEach((ring) => {
-          ring.position.z += speed;
-          ring.rotation.z += warpSpeed ? 0.025 : 0.006;
-          if (ring.position.z > 4) {
-            ring.position.z = -tunnelCount * 2.2 + 4;
-          }
+    function spawnSparks(screenX, screenY, count) {
+      for (let i = 0; i < count; i++) {
+        sparks.push({
+          x: screenX + (Math.random() - 0.5) * 35,
+          y: screenY + (Math.random() - 0.5) * 25,
+          vx: (Math.random() - 0.5) * 2.2,
+          vy: -1.5 - Math.random() * 3.5,
+          size: 1.5 + Math.random() * 3,
+          life: 1.0,
+          decay: 0.015 + Math.random() * 0.025
         });
+      }
+    }
 
-        // Advance Speed Stars
-        const posArr = stars.geometry.attributes.position.array;
-        for (let i = 2; i < posArr.length; i += 3) {
-          posArr[i] += speed * 1.8;
-          if (posArr[i] > 5) posArr[i] = -40;
+    function handlePointer(clientX, clientY) {
+      const rect = fireCanvas.getBoundingClientRect();
+      pointer.x = (clientX - rect.left) / rect.width;
+      pointer.y = (clientY - rect.top) / rect.height;
+      pointer.active = 1.0;
+      spawnSparks(clientX, clientY, 4);
+    }
+
+    fireCanvas.addEventListener('mousemove', (e) => handlePointer(e.clientX, e.clientY));
+    fireCanvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+    });
+
+    function initFireEffect() {
+      const maxW = Math.min(window.innerWidth * 0.9, 520);
+      const maxH = Math.min(window.innerHeight * 0.75, 620);
+      const scale = Math.min(maxW / uploadedImg.width, maxH / uploadedImg.height);
+
+      fireCanvas.width = Math.floor(uploadedImg.width * scale);
+      fireCanvas.height = Math.floor(uploadedImg.height * scale);
+
+      sparkCanvas.width = window.innerWidth;
+      sparkCanvas.height = window.innerHeight;
+
+      const gl = fireCanvas.getContext('webgl');
+
+      const vs = `
+        attribute vec2 a_pos;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = a_pos * 0.5 + 0.5;
+          v_uv.y = 1.0 - v_uv.y;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
         }
-        stars.geometry.attributes.position.needsUpdate = true;
+      `;
 
-        // Dynamic FOV zoom on Warp Speed
-        const targetFov = warpSpeed ? 82 : 60;
-        camera.fov += (targetFov - camera.fov) * 0.08;
-        camera.updateProjectionMatrix();
+      const fs = `
+        precision mediump float;
+        uniform sampler2D u_tex;
+        uniform float u_time;
+        uniform float u_burn;
+        uniform vec2 u_mouse;
+        uniform float u_mouseActive;
+        varying vec2 v_uv;
 
-        renderer.render(scene, camera);
-        animId = requestAnimationFrame(animate);
+        // Hash & Value Noise for organic fire
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+        }
+
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          float a = hash(i);
+          float b = hash(i + vec2(1.0, 0.0));
+          float c = hash(i + vec2(0.0, 1.0));
+          float d = hash(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float amp = 0.5;
+          for (int i = 0; i < 4; i++) {
+            v += amp * noise(p);
+            p *= 2.05;
+            amp *= 0.5;
+          }
+          return v;
+        }
+
+        void main() {
+          vec2 uv = v_uv;
+          float n = fbm(uv * 5.5 + vec2(0.0, u_time * 0.7));
+
+          // Vertical burn wave from bottom to top
+          float burnMask = (1.0 - uv.y) + n * 0.45;
+          float diff = burnMask - u_burn;
+
+          // Interactive mouse fire hole
+          float mDist = distance(uv, u_mouse);
+          float mouseBurn = smoothstep(0.20, 0.0, mDist + (n - 0.5) * 0.12) * u_mouseActive;
+          diff -= mouseBurn * 0.55;
+
+          // Subtle heat-haze distortion near fire edge
+          float heat = smoothstep(0.18, 0.0, abs(diff));
+          vec2 heatUV = clamp(uv + vec2(sin(uv.y * 40.0 + u_time * 8.0) * 0.006 * heat, 0.0), 0.0, 1.0);
+          vec3 imgCol = texture2D(u_tex, heatUV).rgb;
+
+          vec3 finalCol = imgCol;
+
+          if (diff < 0.0) {
+            // Burned away into dark ember ash
+            finalCol = vec3(0.03, 0.01, 0.01);
+          } else if (diff < 0.09) {
+            // Glowing Fire Edge: White-Yellow -> Orange -> Deep Red
+            float t = diff / 0.09;
+            vec3 coreFire = mix(vec3(1.0, 0.95, 0.6), vec3(1.0, 0.35, 0.02), smoothstep(0.0, 0.5, t));
+            vec3 outerFire = mix(coreFire, vec3(0.2, 0.02, 0.0), smoothstep(0.5, 1.0, t));
+            finalCol = mix(outerFire, imgCol * 0.4, smoothstep(0.75, 1.0, t));
+          } else if (diff < 0.14) {
+            // Charred dark rim before the flame
+            float charT = (diff - 0.09) / 0.05;
+            finalCol = mix(imgCol * 0.35, imgCol, charT);
+          }
+
+          gl_FragColor = vec4(finalCol, 1.0);
+        }
+      `;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
       }
 
-      animate();
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
 
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+
+      const pos = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(pos);
+      gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, uploadedImg);
+
+      const uTime = gl.getUniformLocation(prog, 'u_time');
+      const uBurn = gl.getUniformLocation(prog, 'u_burn');
+      const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+      const uMouseActive = gl.getUniformLocation(prog, 'u_mouseActive');
+
+      const start = performance.now();
+
+      function render(now) {
+        const t = (now - start) * 0.001;
+
+        // Animate burn & automatic rebirth
+        if (burnDir === 1) {
+          burnLevel += 0.012;
+          if (burnLevel >= 1.45) burnDir = -1; // Rebirth from ashes!
+        } else if (burnDir === -1) {
+          burnLevel -= 0.012;
+          if (burnLevel <= -0.15) {
+            burnLevel = -0.15;
+            burnDir = 0;
+          }
+        }
+
+        // Spawn sparks along the active burn line
+        if (burnLevel > 0.0 && burnLevel < 1.35) {
+          const rect = fireCanvas.getBoundingClientRect();
+          const lineY = rect.bottom - (burnLevel * 0.8) * rect.height;
+          if (Math.random() > 0.35) {
+            spawnSparks(rect.left + Math.random() * rect.width, lineY, 2);
+          }
+        }
+
+        pointer.active *= 0.94;
+
+        gl.uniform1f(uTime, t);
+        gl.uniform1f(uBurn, burnLevel);
+        gl.uniform2f(uMouse, pointer.x, pointer.y);
+        gl.uniform1f(uMouseActive, pointer.active);
+
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        // Render floating 2D ember sparks
+        sparkCtx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx + Math.sin(t * 5 + i) * 0.5;
+          s.y += s.vy;
+          s.life -= s.decay;
+
+          if (s.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          sparkCtx.beginPath();
+          sparkCtx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
+          sparkCtx.fillStyle = `rgba(255, ${Math.floor(140 + s.life * 115)}, 30, ${s.life})`;
+          sparkCtx.shadowBlur = 10;
+          sparkCtx.shadowColor = '#f97316';
+          sparkCtx.fill();
+        }
+
+        animId = requestAnimationFrame(render);
+      }
+
+      animId = requestAnimationFrame(render);
     }
   </script>
 </body>
