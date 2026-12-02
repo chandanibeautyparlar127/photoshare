@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2. Live Artist Sketch & Oil Painting</title>
+  <title>3. 3D Starlight Galaxy Portrait</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * {
@@ -14,8 +14,8 @@
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: radial-gradient(circle at 50% 25%, #1c1917 0%, #0c0a09 85%);
-      color: #f5f5f4;
+      background: radial-gradient(circle at 50% 35%, #0c1228 0%, #020308 85%);
+      color: #f8fafc;
       height: 100vh;
       width: 100vw;
       overflow: hidden;
@@ -23,12 +23,6 @@
       justify-content: center;
       align-items: center;
       user-select: none;
-      transition: background 0.6s ease;
-    }
-
-    body.paper-mode {
-      background: radial-gradient(circle at 50% 25%, #e7e2d8 0%, #cfc8ba 100%);
-      color: #1c1917;
     }
 
     /* ==================== UPLOAD STUDIO ==================== */
@@ -37,19 +31,19 @@
       z-index: 10;
       width: 92%;
       max-width: 410px;
-      background: rgba(28, 25, 23, 0.86);
-      border: 1px solid rgba(214, 186, 146, 0.28);
+      background: rgba(10, 14, 30, 0.84);
+      border: 1px solid rgba(147, 197, 253, 0.25);
       backdrop-filter: blur(22px);
       border-radius: 26px;
       padding: 34px 26px 26px;
       text-align: center;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
       transition: opacity 0.5s ease, transform 0.5s ease;
     }
 
     #upload-screen.hidden {
       opacity: 0;
-      transform: scale(0.95);
+      transform: scale(0.94);
       pointer-events: none;
       position: absolute;
     }
@@ -58,7 +52,7 @@
       font-size: 0.7rem;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #d6ba92;
+      color: #93c5fd;
       margin-bottom: 6px;
     }
 
@@ -74,29 +68,29 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border: 1px dashed rgba(214, 186, 146, 0.45);
-      background: rgba(214, 186, 146, 0.04);
+      border: 1px dashed rgba(147, 197, 253, 0.42);
+      background: rgba(147, 197, 253, 0.04);
       border-radius: 18px;
       padding: 22px 16px;
       cursor: pointer;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       transition: all 0.25s ease;
     }
 
     .drop-area:hover {
-      border-color: #d6ba92;
-      background: rgba(214, 186, 146, 0.1);
+      border-color: #93c5fd;
+      background: rgba(147, 197, 253, 0.1);
     }
 
     #preview-thumb {
       width: 84px;
       height: 84px;
-      border-radius: 14px;
+      border-radius: 50%;
       object-fit: cover;
-      border: 2px solid #d6ba92;
+      border: 2px solid #93c5fd;
       display: none;
       margin-bottom: 8px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 25px rgba(147, 197, 253, 0.45);
     }
 
     input[type="file"] { display: none; }
@@ -115,7 +109,7 @@
     }
 
     .text-input:focus {
-      border-color: #d6ba92;
+      border-color: #93c5fd;
     }
 
     .btn {
@@ -123,12 +117,12 @@
       padding: 14px;
       border-radius: 14px;
       border: none;
-      background: linear-gradient(135deg, #e5c69b, #b4844e);
-      color: #1c1917;
+      background: linear-gradient(135deg, #60a5fa, #818cf8);
+      color: #030712;
       font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(180, 132, 78, 0.35);
+      box-shadow: 0 10px 30px rgba(96, 165, 250, 0.35);
       transition: transform 0.2s, opacity 0.2s;
     }
 
@@ -148,73 +142,65 @@
       color: rgba(255, 255, 255, 0.48);
     }
 
-    /* ==================== GALLERY STAGE ==================== */
+    /* ==================== 3D SPACE STAGE ==================== */
     #stage {
       display: none;
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
     }
 
-    .frame-container {
-      position: relative;
-      padding: 14px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #292524, #171514);
-      border: 1px solid rgba(214, 186, 146, 0.35);
-      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.75);
-      transition: all 0.5s ease;
-    }
-
-    body.paper-mode .frame-container {
-      background: #faf8f5;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
-    }
-
-    canvas {
-      display: block;
-      border-radius: 6px;
-      cursor: crosshair;
+    #three-container {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
       touch-action: none;
     }
 
-    .artist-sig {
-      position: absolute;
-      bottom: 22px;
-      right: 26px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 1.2rem;
-      color: rgba(214, 186, 146, 0.85);
-      pointer-events: none;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
-      opacity: 0;
-      transition: opacity 1.2s ease;
+    #three-container:active {
+      cursor: grabbing;
     }
 
-    body.paper-mode .artist-sig {
-      color: rgba(40, 35, 30, 0.75);
-      text-shadow: none;
-    }
-
-    .stage-badge {
+    .hint-pill {
       position: fixed;
       top: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(28, 25, 23, 0.82);
-      border: 1px solid rgba(214, 186, 146, 0.3);
-      color: #e7e5e4;
+      background: rgba(10, 14, 30, 0.78);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      color: #cbd5e1;
       padding: 6px 16px;
       border-radius: 20px;
-      font-size: 0.78rem;
-      backdrop-filter: blur(10px);
+      font-size: 0.76rem;
+      backdrop-filter: blur(8px);
       pointer-events: none;
+      z-index: 15;
+    }
+
+    .caption-overlay {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 12;
+      width: 90%;
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+
+    .caption-overlay.visible {
+      opacity: 1;
+    }
+
+    .caption-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+      color: #e0f2fe;
+      text-shadow: 0 0 28px rgba(147, 197, 253, 0.8);
+      letter-spacing: 1.5px;
     }
 
     .dock {
@@ -224,8 +210,8 @@
       transform: translateX(-50%);
       display: flex;
       gap: 8px;
-      background: rgba(24, 21, 19, 0.86);
-      border: 1px solid rgba(214, 186, 146, 0.25);
+      background: rgba(10, 14, 30, 0.82);
+      border: 1px solid rgba(147, 197, 253, 0.22);
       backdrop-filter: blur(14px);
       padding: 8px 14px;
       border-radius: 50px;
@@ -237,7 +223,7 @@
 
     .dock-btn {
       background: rgba(255, 255, 255, 0.08);
-      color: #f5f5f4;
+      color: #f8fafc;
       border: 1px solid transparent;
       padding: 7px 13px;
       border-radius: 20px;
@@ -246,46 +232,48 @@
       transition: all 0.2s;
     }
 
-    .dock-btn:hover, .dock-btn.active {
-      background: rgba(214, 186, 146, 0.25);
-      border-color: #d6ba92;
+    .dock-btn.active, .dock-btn:hover {
+      background: rgba(147, 197, 253, 0.25);
+      border-color: #93c5fd;
       color: #ffffff;
     }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 
   <!-- 1. Upload Studio -->
   <div id="upload-screen">
-    <div class="eyebrow">Cinematic Reveal • 02</div>
-    <h1>Live Artist Painting</h1>
+    <div class="eyebrow">Cinematic Reveal • 03</div>
+    <h1>Starlight Constellation</h1>
 
     <label class="drop-area" for="photoInput">
-      <div id="icon-placeholder" style="font-size: 2rem; margin-bottom: 6px;">🖌️</div>
+      <div id="icon-placeholder" style="font-size: 2rem; margin-bottom: 6px;">✨</div>
       <img id="preview-thumb" alt="Preview">
-      <span id="upload-label" style="font-size: 0.86rem; color: #d6d3d1;">Photo select karein (Clear Portrait)</span>
+      <span id="upload-label" style="font-size: 0.86rem; color: #cbd5e1;">Photo select karein (Clear Portrait)</span>
     </label>
     <input type="file" id="photoInput" accept="image/*">
 
-    <input type="text" id="sigInput" class="text-input" maxlength="26" placeholder="Artist Signature / Name (Optional)">
+    <input type="text" id="nameInput" class="text-input" maxlength="36" placeholder="Naam ya Message (Optional)">
 
-    <button id="startBtn" class="btn" disabled>Start Live Painting</button>
+    <button id="startBtn" class="btn" disabled>Form Starlight Portrait</button>
     <div class="privacy">🔒 100% Private — Photo sirf aapke device par process hoti hai.</div>
   </div>
 
-  <!-- 2. Painting Stage -->
+  <!-- 2. 3D Space Stage -->
   <div id="stage">
-    <div class="stage-badge" id="statusBadge">✏️ Stage 1: Sketching Outlines...</div>
+    <div class="hint-pill">🌌 Drag to orbit 360° • ✨ Watch the galaxy form</div>
+    <div id="three-container"></div>
 
-    <div class="frame-container">
-      <canvas id="artCanvas"></canvas>
-      <div class="artist-sig" id="artistSig"></div>
+    <div class="caption-overlay" id="captionOverlay">
+      <div class="caption-title" id="captionTitle"></div>
     </div>
 
     <div class="dock">
-      <button class="dock-btn" id="styleBtn">📜 Paper / Dark Canvas</button>
-      <button class="dock-btn" id="repaintBtn">🖌️ Repaint</button>
-      <button class="dock-btn" id="saveBtn">💾 Save Art</button>
+      <button class="dock-btn active" data-mode="real">🌟 Real Stars</button>
+      <button class="dock-btn" data-mode="gold">✨ Golden Nebula</button>
+      <button class="dock-btn" data-mode="blue">❄️ Moonlight</button>
+      <button class="dock-btn" id="burstBtn">💥 Supernova</button>
       <button class="dock-btn" id="newBtn">📸 New</button>
     </div>
   </div>
@@ -295,28 +283,23 @@
     const previewThumb = document.getElementById('preview-thumb');
     const iconPlaceholder = document.getElementById('icon-placeholder');
     const uploadLabel = document.getElementById('upload-label');
-    const sigInput = document.getElementById('sigInput');
+    const nameInput = document.getElementById('nameInput');
     const startBtn = document.getElementById('startBtn');
     const uploadScreen = document.getElementById('upload-screen');
     const stage = document.getElementById('stage');
-    const statusBadge = document.getElementById('statusBadge');
-    const artistSig = document.getElementById('artistSig');
-    const styleBtn = document.getElementById('styleBtn');
-    const repaintBtn = document.getElementById('repaintBtn');
-    const saveBtn = document.getElementById('saveBtn');
+    const container = document.getElementById('three-container');
+    const captionOverlay = document.getElementById('captionOverlay');
+    const captionTitle = document.getElementById('captionTitle');
+    const burstBtn = document.getElementById('burstBtn');
     const newBtn = document.getElementById('newBtn');
-
-    const canvas = document.getElementById('artCanvas');
-    const ctx = canvas.getContext('2d');
+    const modeBtns = document.querySelectorAll('[data-mode]');
 
     let uploadedImg = new Image();
-    let imgData = null;
-    let edgePoints = [];
     let animId;
-    let isPaperMode = false;
-    let paintingActive = false;
+    let currentColorMode = 'real';
+    let triggerSupernova = null;
+    let updateStarColors = null;
 
-    // Upload Photo
     photoInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -335,177 +318,276 @@
     });
 
     startBtn.addEventListener('click', () => {
-      artistSig.textContent = sigInput.value.trim();
+      captionTitle.textContent = nameInput.value.trim();
       uploadScreen.classList.add('hidden');
-      stage.style.display = 'flex';
-      startPainting();
+      stage.style.display = 'block';
+      captionOverlay.classList.remove('visible');
+      initGalaxyScene();
     });
 
-    styleBtn.addEventListener('click', () => {
-      isPaperMode = !isPaperMode;
-      document.body.classList.toggle('paper-mode', isPaperMode);
-      startPainting();
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modeBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentColorMode = btn.dataset.mode;
+        if (updateStarColors) updateStarColors();
+      });
     });
 
-    repaintBtn.addEventListener('click', startPainting);
-
-    saveBtn.addEventListener('click', () => {
-      const link = document.createElement('a');
-      link.download = 'live-artist-portrait.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+    burstBtn.addEventListener('click', () => {
+      if (triggerSupernova) triggerSupernova();
     });
 
     newBtn.addEventListener('click', () => {
       cancelAnimationFrame(animId);
-      paintingActive = false;
+      container.innerHTML = '';
       stage.style.display = 'none';
       uploadScreen.classList.remove('hidden');
     });
 
-    // Interactive Live Brush (Paint extra fine details where user moves mouse/finger)
-    function interactivePaint(clientX, clientY) {
-      if (!imgData) return;
-      const rect = canvas.getBoundingClientRect();
-      const mx = (clientX - rect.left) * (canvas.width / rect.width);
-      const my = (clientY - rect.top) * (canvas.height / rect.height);
+    // Generate soft glowing star sprite texture
+    function createStarTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      grad.addColorStop(0.25, 'rgba(255, 255, 255, 0.85)');
+      grad.addColorStop(0.55, 'rgba(180, 215, 255, 0.25)');
+      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    }
 
-      for (let i = 0; i < 14; i++) {
-        const px = Math.floor(mx + (Math.random() - 0.5) * 34);
-        const py = Math.floor(my + (Math.random() - 0.5) * 34);
-        if (px >= 0 && px < canvas.width && py >= 0 && py < canvas.height) {
-          drawBrushStroke(px, py, 3 + Math.random() * 5, 0.78);
-        }
+    function initGalaxyScene() {
+      container.innerHTML = '';
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 260;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      const starTex = createStarTexture();
+
+      // 1. Deep Space Background Starfield
+      const bgCount = 1200;
+      const bgPos = new Float32Array(bgCount * 3);
+      for (let i = 0; i < bgCount * 3; i += 3) {
+        bgPos[i] = (Math.random() - 0.5) * 900;
+        bgPos[i + 1] = (Math.random() - 0.5) * 900;
+        bgPos[i + 2] = (Math.random() - 0.5) * 600 - 100;
       }
-    }
+      const bgGeo = new THREE.BufferGeometry();
+      bgGeo.setAttribute('position', new THREE.BufferAttribute(bgPos, 3));
+      const bgMat = new THREE.PointsMaterial({
+        size: 2.2,
+        map: starTex,
+        transparent: true,
+        opacity: 0.65,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      const bgStars = new THREE.Points(bgGeo, bgMat);
+      scene.add(bgStars);
 
-    canvas.addEventListener('mousemove', (e) => {
-      if (e.buttons === 1 || paintingActive) interactivePaint(e.clientX, e.clientY);
-    });
-    canvas.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) interactivePaint(e.touches[0].clientX, e.touches[0].clientY);
-    });
-
-    function getPixel(x, y) {
-      const idx = (y * canvas.width + x) * 4;
-      return {
-        r: imgData[idx],
-        g: imgData[idx + 1],
-        b: imgData[idx + 2]
-      };
-    }
-
-    function drawBrushStroke(x, y, size, alpha) {
-      const { r, g, b } = getPixel(x, y);
-      // Slight painterly color richness
-      const angle = (r + g - b) * 0.015 + (Math.random() - 0.5) * 0.4;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, size * 1.45, size * 0.55, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function startPainting() {
-      if (animId) cancelAnimationFrame(animId);
-      artistSig.style.opacity = '0';
-
-      const maxW = Math.min(window.innerWidth * 0.86, 480);
-      const maxH = Math.min(window.innerHeight * 0.68, 560);
-      const scale = Math.min(maxW / uploadedImg.width, maxH / uploadedImg.height);
-
+      // 2. Sample User Portrait Pixels
+      const sampleMax = 150;
+      const scale = Math.min(sampleMax / uploadedImg.width, sampleMax / uploadedImg.height);
       const w = Math.floor(uploadedImg.width * scale);
       const h = Math.floor(uploadedImg.height * scale);
-      canvas.width = w;
-      canvas.height = h;
 
-      // Extract image pixel data offscreen
       const off = document.createElement('canvas');
       off.width = w;
       off.height = h;
       const offCtx = off.getContext('2d');
       offCtx.drawImage(uploadedImg, 0, 0, w, h);
-      imgData = offCtx.getImageData(0, 0, w, h).data;
+      const imgData = offCtx.getImageData(0, 0, w, h).data;
 
-      // Fill canvas base with subtle art paper / dark canvas texture
-      ctx.fillStyle = isPaperMode ? '#f5f0e6' : '#141210';
-      ctx.fillRect(0, 0, w, h);
+      const targets = [];
+      const origColors = [];
+      const brightnessArr = [];
 
-      // Subtle canvas grain
-      for (let i = 0; i < 3500; i++) {
-        ctx.fillStyle = isPaperMode ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.025)';
-        ctx.fillRect(Math.random() * w, Math.random() * h, 2, 1);
-      }
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = (y * w + x) * 4;
+          const r = imgData[idx] / 255;
+          const g = imgData[idx + 1] / 255;
+          const b = imgData[idx + 2] / 255;
+          const a = imgData[idx + 3];
+          const lum = r * 0.299 + g * 0.587 + b * 0.114;
 
-      // Detect facial contours / edges for Stage 1 Pencil Sketch
-      edgePoints = [];
-      for (let y = 2; y < h - 2; y += 3) {
-        for (let x = 2; x < w - 2; x += 3) {
-          const c = getPixel(x, y);
-          const r = getPixel(x + 2, y);
-          const d = getPixel(x, y + 2);
-          const diff = Math.abs(c.r - r.r) + Math.abs(c.g - r.g) + Math.abs(c.r - d.r);
-          if (diff > 48) {
-            edgePoints.push({ x, y, strength: Math.min(1, diff / 160) });
+          if (a > 128 && lum > 0.08) {
+            // Center & map to 3D space; brighter features pop forward in Z
+            targets.push(
+              (x - w / 2) * 1.15,
+              -(y - h / 2) * 1.15 + 6,
+              (lum - 0.4) * 38
+            );
+            origColors.push(r, g, b);
+            brightnessArr.push(lum);
           }
         }
       }
-      // Shuffle edge points for organic sketching
-      edgePoints.sort(() => Math.random() - 0.5);
+
+      const count = brightnessArr.length;
+      const positions = new Float32Array(count * 3);
+      const velocities = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+
+      // Initialize stars in a vast 3D spiral galaxy
+      function scatterToGalaxy() {
+        for (let i = 0; i < count; i++) {
+          const arm = (i % 3) * ((Math.PI * 2) / 3);
+          const radius = 40 + Math.random() * 240;
+          const spin = radius * 0.025 + arm + (Math.random() - 0.5) * 0.8;
+          positions[i * 3] = Math.cos(spin) * radius;
+          positions[i * 3 + 1] = (Math.random() - 0.5) * 90;
+          positions[i * 3 + 2] = Math.sin(spin) * radius;
+          velocities[i * 3] = 0;
+          velocities[i * 3 + 1] = 0;
+          velocities[i * 3 + 2] = 0;
+        }
+      }
+
+      scatterToGalaxy();
+
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      updateStarColors = function() {
+        const colAttr = pGeo.attributes.color.array;
+        for (let i = 0; i < count; i++) {
+          const lum = brightnessArr[i];
+          if (currentColorMode === 'real') {
+            colAttr[i * 3] = Math.min(1, origColors[i * 3] * 1.15 + 0.08);
+            colAttr[i * 3 + 1] = Math.min(1, origColors[i * 3 + 1] * 1.15 + 0.08);
+            colAttr[i * 3 + 2] = Math.min(1, origColors[i * 3 + 2] * 1.15 + 0.08);
+          } else if (currentColorMode === 'gold') {
+            colAttr[i * 3] = Math.min(1, lum * 1.3 + 0.2);
+            colAttr[i * 3 + 1] = Math.min(1, lum * 1.0 + 0.1);
+            colAttr[i * 3 + 2] = lum * 0.45;
+          } else {
+            colAttr[i * 3] = lum * 0.55;
+            colAttr[i * 3 + 1] = Math.min(1, lum * 1.05 + 0.15);
+            colAttr[i * 3 + 2] = Math.min(1, lum * 1.4 + 0.25);
+          }
+        }
+        pGeo.attributes.color.needsUpdate = true;
+      };
+      updateStarColors();
+
+      const pMat = new THREE.PointsMaterial({
+        size: 3.1,
+        map: starTex,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.92,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+
+      const portraitStars = new THREE.Points(pGeo, pMat);
+      scene.add(portraitStars);
+
+      triggerSupernova = function() {
+        for (let i = 0; i < count; i++) {
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          const speed = 3 + Math.random() * 9;
+          velocities[i * 3] = Math.sin(phi) * Math.cos(theta) * speed;
+          velocities[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * speed;
+          velocities[i * 3 + 2] = Math.cos(phi) * speed;
+        }
+      };
+
+      // Interactive 360° Drag Orbit
+      let isDragging = false;
+      let prevX = 0, prevY = 0;
+      let targetRotY = 0, targetRotX = 0;
+
+      const onDown = (x, y) => { isDragging = true; prevX = x; prevY = y; };
+      const onMove = (x, y) => {
+        if (!isDragging) return;
+        targetRotY += (x - prevX) * 0.006;
+        targetRotX += (y - prevY) * 0.006;
+        prevX = x;
+        prevY = y;
+      };
+      const onUp = () => { isDragging = false; };
+
+      renderer.domElement.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onUp);
+
+      renderer.domElement.addEventListener('touchstart', (e) => onDown(e.touches[0].clientX, e.touches[0].clientY));
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      });
+      window.addEventListener('touchend', onUp);
 
       let frame = 0;
-      let edgeIdx = 0;
-      paintingActive = true;
 
       function animate() {
         frame++;
+        const time = frame * 0.015;
 
-        if (frame <= 85) {
-          // STAGE 1: Charcoal / Pencil Outline Sketch
-          statusBadge.textContent = "✏️ Stage 1: Sketching Portrait Outlines...";
-          const batch = Math.ceil(edgePoints.length / 80);
-          ctx.lineCap = 'round';
-          for (let i = 0; i < batch && edgeIdx < edgePoints.length; i++, edgeIdx++) {
-            const pt = edgePoints[edgeIdx];
-            ctx.strokeStyle = isPaperMode
-              ? `rgba(40, 35, 30, ${0.18 + pt.strength * 0.35})`
-              : `rgba(214, 186, 146, ${0.15 + pt.strength * 0.3})`;
-            ctx.lineWidth = 0.8 + pt.strength * 1.1;
-            ctx.beginPath();
-            ctx.moveTo(pt.x - 3, pt.y - 2);
-            ctx.lineTo(pt.x + 3, pt.y + 2);
-            ctx.stroke();
-          }
-        } else if (frame <= 210) {
-          // STAGE 2: Broad Oil / Watercolor Base Wash
-          statusBadge.textContent = "🎨 Stage 2: Painting Base Colors...";
-          for (let i = 0; i < 65; i++) {
-            const x = Math.floor(Math.random() * w);
-            const y = Math.floor(Math.random() * h);
-            drawBrushStroke(x, y, 9 + Math.random() * 10, 0.38);
-          }
-        } else if (frame <= 420) {
-          // STAGE 3: Fine Artist Detail Strokes
-          statusBadge.textContent = "✨ Stage 3: Refining Fine Details...";
-          for (let i = 0; i < 110; i++) {
-            const x = Math.floor(Math.random() * w);
-            const y = Math.floor(Math.random() * h);
-            drawBrushStroke(x, y, 2.2 + Math.random() * 4.5, 0.68);
-          }
-        } else {
-          // Finished — allow interactive brush touch-ups
-          statusBadge.textContent = "🖌️ Painting Complete • Move mouse/finger to add extra strokes";
-          if (artistSig.textContent) artistSig.style.opacity = '1';
-          return;
+        // Smooth cinematic camera zoom-in
+        camera.position.z += (175 - camera.position.z) * 0.025;
+
+        // Reveal caption once stars start settling
+        if (frame === 80 && captionTitle.textContent) {
+          captionOverlay.classList.add('visible');
         }
 
+        // Update star positions toward 3D portrait targets
+        const posArr = pGeo.attributes.position.array;
+        for (let i = 0; i < count; i++) {
+          const i3 = i * 3;
+          const dx = targets[i3] - posArr[i3];
+          const dy = targets[i3 + 1] - posArr[i3 + 1];
+          const dz = targets[i3 + 2] - posArr[i3 + 2];
+
+          velocities[i3] += dx * 0.032;
+          velocities[i3 + 1] += dy * 0.032;
+          velocities[i3 + 2] += dz * 0.032;
+
+          velocities[i3] *= 0.84;
+          velocities[i3 + 1] *= 0.84;
+          velocities[i3 + 2] *= 0.84;
+
+          posArr[i3] += velocities[i3];
+          posArr[i3 + 1] += velocities[i3 + 1];
+          posArr[i3 + 2] += velocities[i3 + 2];
+        }
+        pGeo.attributes.position.needsUpdate = true;
+
+        // Gentle cosmic sway + user drag rotation
+        const autoSwayY = Math.sin(time * 0.6) * 0.22;
+        const autoSwayX = Math.cos(time * 0.45) * 0.1;
+        portraitStars.rotation.y += ((targetRotY + autoSwayY) - portraitStars.rotation.y) * 0.06;
+        portraitStars.rotation.x += ((targetRotX + autoSwayX) - portraitStars.rotation.x) * 0.06;
+
+        bgStars.rotation.y += 0.0006;
+        bgStars.rotation.x += 0.0002;
+
+        renderer.render(scene, camera);
         animId = requestAnimationFrame(animate);
       }
 
       animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
     }
   </script>
 </body>
