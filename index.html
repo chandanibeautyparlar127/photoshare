@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1. 3D Depth Hologram Portrait</title>
+  <title>2. Liquid Paint & Smoke Dissolve</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,7 +13,7 @@
     }
 
     body {
-      background: radial-gradient(circle at center, #0d1322 0%, #030508 100%);
+      background: #050507;
       color: #ffffff;
       height: 100vh;
       overflow: hidden;
@@ -22,49 +22,49 @@
       align-items: center;
     }
 
-    /* Upload Screen */
+    /* Upload Card */
     #upload-screen {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(18, 18, 24, 0.88);
+      border: 1px solid rgba(244, 63, 94, 0.3);
       backdrop-filter: blur(20px);
       padding: 36px 28px;
       border-radius: 24px;
       text-align: center;
       max-width: 410px;
       width: 90%;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
       z-index: 10;
     }
 
     h1 {
       font-size: 1.6rem;
       margin-bottom: 8px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      background: linear-gradient(90deg, #fb7185, #f59e0b);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     p.subtitle {
       font-size: 0.88rem;
-      color: #94a3b8;
+      color: #9ca3af;
       margin-bottom: 22px;
       line-height: 1.5;
     }
 
     .file-drop-area {
-      border: 2px dashed rgba(56, 189, 248, 0.45);
+      border: 2px dashed rgba(244, 63, 94, 0.45);
       border-radius: 16px;
       padding: 24px 16px;
       cursor: pointer;
       transition: all 0.3s ease;
-      background: rgba(56, 189, 248, 0.04);
+      background: rgba(244, 63, 94, 0.04);
       margin-bottom: 20px;
       display: block;
     }
 
     .file-drop-area:hover {
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.1);
+      border-color: #fb7185;
+      background: rgba(244, 63, 94, 0.1);
     }
 
     #preview-thumb {
@@ -74,13 +74,13 @@
       margin: 12px auto 0;
       display: none;
       object-fit: cover;
-      border: 2px solid #38bdf8;
+      border: 2px solid #fb7185;
     }
 
     input[type="file"] { display: none; }
 
     .btn {
-      background: linear-gradient(135deg, #0284c7, #6366f1);
+      background: linear-gradient(135deg, #e11d48, #d97706);
       color: #ffffff;
       border: none;
       padding: 14px 28px;
@@ -89,12 +89,12 @@
       border-radius: 14px;
       cursor: pointer;
       width: 100%;
-      box-shadow: 0 6px 25px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 6px 25px rgba(225, 29, 72, 0.35);
     }
 
     .btn:disabled {
-      background: #1e293b;
-      color: #475569;
+      background: #27272a;
+      color: #52525b;
       box-shadow: none;
       cursor: not-allowed;
     }
@@ -105,7 +105,7 @@
       color: #34d399;
     }
 
-    /* 3D Hologram Stage */
+    /* Fluid Stage */
     #stage {
       display: none;
       position: relative;
@@ -113,25 +113,25 @@
       height: 100vh;
       justify-content: center;
       align-items: center;
-      flex-direction: column;
     }
 
     canvas {
       border-radius: 18px;
-      box-shadow: 0 0 60px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 0 60px rgba(244, 63, 94, 0.25);
       max-width: 92vw;
       max-height: 76vh;
+      touch-action: none;
     }
 
     .hint-pill {
       position: fixed;
       top: 18px;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(18, 18, 24, 0.8);
+      border: 1px solid rgba(244, 63, 94, 0.3);
       padding: 6px 16px;
       border-radius: 20px;
       font-size: 0.78rem;
-      color: #cbd5e1;
+      color: #e5e7eb;
       pointer-events: none;
     }
 
@@ -140,7 +140,7 @@
       bottom: 22px;
       display: flex;
       gap: 10px;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(18, 18, 24, 0.88);
       padding: 10px 16px;
       border-radius: 50px;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -157,39 +157,38 @@
       cursor: pointer;
     }
 
-    .ctrl-btn.active, .ctrl-btn:hover {
-      background: #38bdf8;
-      color: #030508;
+    .ctrl-btn:hover {
+      background: #fb7185;
+      color: #050507;
       font-weight: 700;
     }
   </style>
 </head>
 <body>
 
-  <!-- Upload Card -->
+  <!-- Upload Screen -->
   <div id="upload-screen">
-    <h1>1. 3D Depth Hologram</h1>
-    <p class="subtitle">Aapki 2D photo se real-time 3D Depth Map banega—mouse hilane par poora chehra 3D statue ki tarah ghumega.</p>
+    <h1>2. Liquid Smoke & Paint</h1>
+    <p class="subtitle">Aapki photo silky liquid ink ki tarah pighal kar ghumegi aur jahan aap ungli ferenge wahan rang behenge.</p>
 
     <label class="file-drop-area" for="imageInput">
-      <div style="font-size: 2.2rem;">🧊</div>
-      <span id="file-label" style="display:block; margin-top:6px; color:#e2e8f0;">Photo Select Karein</span>
+      <div style="font-size: 2.2rem;">🎨</div>
+      <span id="file-label" style="display:block; margin-top:6px; color:#e5e7eb;">Photo Select Karein</span>
       <img id="preview-thumb" alt="Preview">
     </label>
     <input type="file" id="imageInput" accept="image/*">
 
-    <button id="startBtn" class="btn" disabled>Generate 3D Hologram</button>
-    <div class="privacy-badge">🔒 100% Private: Photo sirf aapke device mein rehti hai.</div>
+    <button id="startBtn" class="btn" disabled>Liquify Portrait</button>
+    <div class="privacy-badge">🔒 100% Private: Photo aapke device se bahar nahi jati.</div>
   </div>
 
-  <!-- WebGL Stage -->
+  <!-- Stage -->
   <div id="stage">
-    <div class="hint-pill">🖱️ Move Mouse / Drag Finger to Rotate in 3D</div>
-    <canvas id="glCanvas"></canvas>
+    <div class="hint-pill">🌊 Swirl your finger or mouse across the photo</div>
+    <canvas id="fluidCanvas"></canvas>
 
     <div class="controls">
-      <button class="ctrl-btn active" id="scanToggle">📡 Laser Scan: ON</button>
-      <button class="ctrl-btn" id="depthBtn">🔍 Depth: High</button>
+      <button class="ctrl-btn" id="meltBtn">🔥 Melt & Reform</button>
       <button class="ctrl-btn" id="newPhotoBtn">📸 New Photo</button>
     </div>
   </div>
@@ -201,19 +200,17 @@
     const startBtn = document.getElementById('startBtn');
     const uploadScreen = document.getElementById('upload-screen');
     const stage = document.getElementById('stage');
-    const glCanvas = document.getElementById('glCanvas');
-    const scanToggle = document.getElementById('scanToggle');
-    const depthBtn = document.getElementById('depthBtn');
+    const canvas = document.getElementById('fluidCanvas');
+    const meltBtn = document.getElementById('meltBtn');
     const newPhotoBtn = document.getElementById('newPhotoBtn');
 
     let uploadedImg = new Image();
     let animId;
-    let scanEnabled = true;
-    let depthStrength = 0.055;
 
-    // Smooth target mouse tracking
-    let targetMouse = { x: 0, y: 0 };
-    let currentMouse = { x: 0, y: 0 };
+    // Fluid distortion state
+    let meltAmount = 1.0; // Starts melted and reforms smoothly
+    let mouse = { x: 0.5, y: 0.5, vx: 0, vy: 0, active: false };
+    let lastMouse = { x: 0.5, y: 0.5 };
 
     imageInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -223,7 +220,7 @@
         uploadedImg.onload = () => {
           previewThumb.src = ev.target.result;
           previewThumb.style.display = 'block';
-          fileLabel.textContent = "Photo Loaded!";
+          fileLabel.textContent = "Photo Ready!";
           startBtn.disabled = false;
         };
         uploadedImg.src = ev.target.result;
@@ -234,23 +231,12 @@
     startBtn.addEventListener('click', () => {
       uploadScreen.style.display = 'none';
       stage.style.display = 'flex';
-      initWebGLHologram();
+      meltAmount = 1.0;
+      initLiquidShader();
     });
 
-    scanToggle.addEventListener('click', () => {
-      scanEnabled = !scanEnabled;
-      scanToggle.textContent = scanEnabled ? "📡 Laser Scan: ON" : "📡 Laser Scan: OFF";
-      scanToggle.classList.toggle('active', scanEnabled);
-    });
-
-    depthBtn.addEventListener('click', () => {
-      if (depthStrength > 0.04) {
-        depthStrength = 0.025;
-        depthBtn.textContent = "🔍 Depth: Normal";
-      } else {
-        depthStrength = 0.055;
-        depthBtn.textContent = "🔍 Depth: High";
-      }
+    meltBtn.addEventListener('click', () => {
+      meltAmount = 1.0;
     });
 
     newPhotoBtn.addEventListener('click', () => {
@@ -259,37 +245,35 @@
       uploadScreen.style.display = 'block';
     });
 
-    window.addEventListener('mousemove', (e) => {
-      targetMouse.x = (e.clientX / window.innerWidth - 0.5) * 2.0;
-      targetMouse.y = (e.clientY / window.innerHeight - 0.5) * 2.0;
+    function updatePointer(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const nx = (clientX - rect.left) / rect.width;
+      const ny = (clientY - rect.top) / rect.height;
+      mouse.vx = (nx - lastMouse.x) * 3.5;
+      mouse.vy = (ny - lastMouse.y) * 3.5;
+      mouse.x = nx;
+      mouse.y = ny;
+      lastMouse.x = nx;
+      lastMouse.y = ny;
+      mouse.active = true;
+    }
+
+    canvas.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
     });
 
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) {
-        targetMouse.x = (e.touches[0].clientX / window.innerWidth - 0.5) * 2.4;
-        targetMouse.y = (e.touches[0].clientY / window.innerHeight - 0.5) * 2.4;
-      }
-    });
-
-    function initWebGLHologram() {
+    function initLiquidShader() {
       const maxW = Math.min(window.innerWidth * 0.9, 520);
       const maxH = Math.min(window.innerHeight * 0.75, 620);
       const scale = Math.min(maxW / uploadedImg.width, maxH / uploadedImg.height);
 
-      glCanvas.width = Math.floor(uploadedImg.width * scale);
-      glCanvas.height = Math.floor(uploadedImg.height * scale);
+      canvas.width = Math.floor(uploadedImg.width * scale);
+      canvas.height = Math.floor(uploadedImg.height * scale);
 
-      // Generate blurred luminance depth map on 2D canvas
-      const depthCanvas = document.createElement('canvas');
-      depthCanvas.width = glCanvas.width;
-      depthCanvas.height = glCanvas.height;
-      const dCtx = depthCanvas.getContext('2d');
-      dCtx.filter = 'blur(8px) contrast(130%)';
-      dCtx.drawImage(uploadedImg, 0, 0, depthCanvas.width, depthCanvas.height);
+      const gl = canvas.getContext('webgl');
 
-      const gl = glCanvas.getContext('webgl');
-
-      const vsSource = `
+      const vs = `
         attribute vec2 a_pos;
         varying vec2 v_uv;
         void main() {
@@ -299,52 +283,56 @@
         }
       `;
 
-      const fsSource = `
+      const fs = `
         precision mediump float;
-        uniform sampler2D u_image;
-        uniform sampler2D u_depth;
-        uniform vec2 u_mouse;
-        uniform float u_depthScale;
+        uniform sampler2D u_tex;
         uniform float u_time;
-        uniform float u_scan;
+        uniform float u_melt;
+        uniform vec2 u_mouse;
+        uniform vec2 u_vel;
         varying vec2 v_uv;
 
+        // Smooth organic swirl noise
+        vec2 swirlFlow(vec2 p, float t) {
+          float x = sin(p.y * 6.0 + t * 1.8) + cos(p.x * 5.0 - t * 1.4);
+          float y = cos(p.x * 6.0 + t * 1.6) + sin(p.y * 5.0 + t * 1.5);
+          return vec2(x, y) * 0.065;
+        }
+
         void main() {
-          // Sample blurred depth map
-          vec4 depthColor = texture2D(u_depth, v_uv);
-          float depth = dot(depthColor.rgb, vec3(0.299, 0.587, 0.114));
+          vec2 uv = v_uv;
 
-          // 3D Parallax Displacement
-          vec2 parallax = u_mouse * (depth - 0.45) * u_depthScale;
-          vec2 uv = clamp(v_uv + parallax, 0.002, 0.998);
+          // Global melt & smoke curl distortion
+          vec2 flow1 = swirlFlow(uv, u_time);
+          vec2 flow2 = swirlFlow(uv * 2.2 + flow1, -u_time * 1.3) * 0.5;
+          vec2 totalFlow = (flow1 + flow2) * u_melt;
 
-          // Subtle chromatic aberration on edges when tilted
-          float shift = length(u_mouse) * 0.0035 * depth;
-          float r = texture2D(u_image, clamp(uv + vec2(shift, 0.0), 0.0, 1.0)).r;
-          float g = texture2D(u_image, uv).g;
-          float b = texture2D(u_image, clamp(uv - vec2(shift, 0.0), 0.0, 1.0)).b;
-          vec3 col = vec3(r, g, b);
+          // Interactive finger/mouse liquid wake
+          float dist = distance(uv, u_mouse);
+          float brush = smoothstep(0.28, 0.0, dist);
+          vec2 pointerSwirl = vec2(
+            sin(dist * 25.0 - u_time * 6.0) * 0.03,
+            cos(dist * 25.0 - u_time * 6.0) * 0.03
+          ) * brush;
 
-          // 3D rim lighting based on depth gradient
-          float dRight = dot(texture2D(u_depth, uv + vec2(0.005, 0.0)).rgb, vec3(0.33));
-          float rim = clamp((depth - dRight) * 12.0, 0.0, 1.0);
-          col += vec3(0.15, 0.65, 1.0) * rim * length(u_mouse) * 0.45;
+          vec2 displacedUV = uv + totalFlow + pointerSwirl - u_vel * brush * 0.18;
 
-          // Holographic Laser Scanner beam
-          if (u_scan > 0.5) {
-            float scanPos = fract(u_time * 0.25);
-            float distToScan = abs(uv.y - scanPos);
-            float beam = smoothstep(0.035, 0.0, distToScan);
-            // Grid lines revealed inside scanner beam
-            float grid = step(0.85, fract(uv.x * 45.0)) + step(0.85, fract(uv.y * 45.0));
-            col += vec3(0.1, 0.85, 1.0) * beam * (0.45 + grid * 0.4);
-          }
+          // RGB liquid dispersion (colors separate slightly like oil on water)
+          float r = texture2D(u_tex, clamp(displacedUV + totalFlow * 0.25, 0.002, 0.998)).r;
+          float g = texture2D(u_tex, clamp(displacedUV, 0.002, 0.998)).g;
+          float b = texture2D(u_tex, clamp(displacedUV - totalFlow * 0.25, 0.002, 0.998)).b;
 
-          gl_FragColor = vec4(col, 1.0);
+          vec3 color = vec3(r, g, b);
+
+          // Glossy liquid sheen on swirls
+          float sheen = length(totalFlow) * 3.5;
+          color += vec3(0.18, 0.12, 0.25) * sheen;
+
+          gl_FragColor = vec4(color, 1.0);
         }
       `;
 
-      function compileShader(type, src) {
+      function compile(type, src) {
         const s = gl.createShader(type);
         gl.shaderSource(s, src);
         gl.compileShader(s);
@@ -352,8 +340,8 @@
       }
 
       const prog = gl.createProgram();
-      gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSource));
-      gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSource));
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
       gl.linkProgram(prog);
       gl.useProgram(prog);
 
@@ -361,47 +349,35 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
 
-      const posLoc = gl.getAttribLocation(prog, 'a_pos');
-      gl.enableVertexAttribArray(posLoc);
-      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+      const pos = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(pos);
+      gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
 
-      function createTex(source, unit) {
-        const tex = gl.createTexture();
-        gl.activeTexture(gl.TEXTURE0 + unit);
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-        return tex;
-      }
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, uploadedImg);
 
-      createTex(uploadedImg, 0);
-      createTex(depthCanvas, 1);
+      const uTime = gl.getUniformLocation(prog, 'u_time');
+      const uMelt = gl.getUniformLocation(prog, 'u_melt');
+      const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+      const uVel = gl.getUniformLocation(prog, 'u_vel');
 
-      gl.uniform1i(gl.getUniformLocation(prog, 'u_image'), 0);
-      gl.uniform1i(gl.getUniformLocation(prog, 'u_depth'), 1);
-
-      const uMouseLoc = gl.getUniformLocation(prog, 'u_mouse');
-      const uDepthLoc = gl.getUniformLocation(prog, 'u_depthScale');
-      const uTimeLoc = gl.getUniformLocation(prog, 'u_time');
-      const uScanLoc = gl.getUniformLocation(prog, 'u_scan');
-
-      const startTime = performance.now();
+      const start = performance.now();
 
       function render(now) {
-        // Gentle auto-orbit + smooth mouse follow
-        const autoX = Math.sin(now * 0.0015) * 0.25;
-        const autoY = Math.cos(now * 0.0012) * 0.18;
+        // Smoothly solidify back into clear portrait
+        meltAmount *= 0.985;
+        mouse.vx *= 0.9;
+        mouse.vy *= 0.9;
 
-        currentMouse.x += ((targetMouse.x + autoX) - currentMouse.x) * 0.08;
-        currentMouse.y += ((targetMouse.y + autoY) - currentMouse.y) * 0.08;
-
-        gl.uniform2f(uMouseLoc, currentMouse.x, currentMouse.y);
-        gl.uniform1f(uDepthLoc, depthStrength);
-        gl.uniform1f(uTimeLoc, (now - startTime) * 0.001);
-        gl.uniform1f(uScanLoc, scanEnabled ? 1.0 : 0.0);
+        gl.uniform1f(uTime, (now - start) * 0.001);
+        gl.uniform1f(uMelt, meltAmount);
+        gl.uniform2f(uMouse, mouse.x, mouse.y);
+        gl.uniform2f(uVel, mouse.vx, mouse.vy);
 
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         animId = requestAnimationFrame(render);
