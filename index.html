@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3. 3D Starlight Galaxy Portrait</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>3D Liquid Gold Sculpture Reveal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -14,8 +14,8 @@
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: radial-gradient(circle at 50% 35%, #0c1228 0%, #020308 85%);
-      color: #f8fafc;
+      background: radial-gradient(circle at 50% 30%, #17120a 0%, #050403 85%);
+      color: #f8f5f0;
       height: 100vh;
       width: 100vw;
       overflow: hidden;
@@ -30,15 +30,15 @@
       position: relative;
       z-index: 10;
       width: 92%;
-      max-width: 410px;
-      background: rgba(10, 14, 30, 0.84);
-      border: 1px solid rgba(147, 197, 253, 0.25);
-      backdrop-filter: blur(22px);
-      border-radius: 26px;
-      padding: 34px 26px 26px;
+      max-width: 420px;
+      background: rgba(18, 15, 11, 0.86);
+      border: 1px solid rgba(234, 197, 126, 0.28);
+      backdrop-filter: blur(24px);
+      border-radius: 28px;
+      padding: 34px 28px 26px;
       text-align: center;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
     #upload-screen.hidden {
@@ -49,18 +49,26 @@
     }
 
     .eyebrow {
-      font-size: 0.7rem;
-      letter-spacing: 3px;
+      font-size: 0.68rem;
+      letter-spacing: 3.5px;
       text-transform: uppercase;
-      color: #93c5fd;
+      color: #eac57e;
       margin-bottom: 6px;
     }
 
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2rem;
+      font-size: 2.1rem;
+      font-weight: 600;
       color: #ffffff;
-      margin-bottom: 18px;
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      font-size: 0.84rem;
+      color: #a8a29e;
+      margin-bottom: 20px;
+      line-height: 1.45;
     }
 
     .drop-area {
@@ -68,8 +76,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border: 1px dashed rgba(147, 197, 253, 0.42);
-      background: rgba(147, 197, 253, 0.04);
+      border: 1px dashed rgba(234, 197, 126, 0.45);
+      background: rgba(234, 197, 126, 0.035);
       border-radius: 18px;
       padding: 22px 16px;
       cursor: pointer;
@@ -78,8 +86,8 @@
     }
 
     .drop-area:hover {
-      border-color: #93c5fd;
-      background: rgba(147, 197, 253, 0.1);
+      border-color: #eac57e;
+      background: rgba(234, 197, 126, 0.09);
     }
 
     #preview-thumb {
@@ -87,17 +95,17 @@
       height: 84px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid #93c5fd;
+      border: 2px solid #eac57e;
       display: none;
       margin-bottom: 8px;
-      box-shadow: 0 0 25px rgba(147, 197, 253, 0.45);
+      box-shadow: 0 0 28px rgba(234, 197, 126, 0.35);
     }
 
     input[type="file"] { display: none; }
 
     .text-input {
       width: 100%;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px;
       padding: 11px 14px;
@@ -109,7 +117,7 @@
     }
 
     .text-input:focus {
-      border-color: #93c5fd;
+      border-color: #eac57e;
     }
 
     .btn {
@@ -117,12 +125,13 @@
       padding: 14px;
       border-radius: 14px;
       border: none;
-      background: linear-gradient(135deg, #60a5fa, #818cf8);
-      color: #030712;
+      background: linear-gradient(135deg, #f6e0a8 0%, #c8963e 100%);
+      color: #140f08;
       font-size: 0.96rem;
       font-weight: 700;
+      letter-spacing: 0.3px;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(96, 165, 250, 0.35);
+      box-shadow: 0 10px 30px rgba(200, 150, 62, 0.35);
       transition: transform 0.2s, opacity 0.2s;
     }
 
@@ -138,11 +147,11 @@
 
     .privacy {
       margin-top: 14px;
-      font-size: 0.74rem;
-      color: rgba(255, 255, 255, 0.48);
+      font-size: 0.73rem;
+      color: rgba(255, 255, 255, 0.45);
     }
 
-    /* ==================== 3D SPACE STAGE ==================== */
+    /* ==================== 3D MUSEUM STAGE ==================== */
     #stage {
       display: none;
       position: fixed;
@@ -154,12 +163,7 @@
     #three-container {
       width: 100%;
       height: 100%;
-      cursor: grab;
       touch-action: none;
-    }
-
-    #three-container:active {
-      cursor: grabbing;
     }
 
     .hint-pill {
@@ -167,20 +171,21 @@
       top: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(10, 14, 30, 0.78);
-      border: 1px solid rgba(147, 197, 253, 0.25);
-      color: #cbd5e1;
+      background: rgba(16, 13, 9, 0.78);
+      border: 1px solid rgba(234, 197, 126, 0.25);
+      color: #e7e5e4;
       padding: 6px 16px;
       border-radius: 20px;
-      font-size: 0.76rem;
-      backdrop-filter: blur(8px);
+      font-size: 0.75rem;
+      backdrop-filter: blur(10px);
       pointer-events: none;
       z-index: 15;
+      transition: opacity 0.4s ease;
     }
 
     .caption-overlay {
       position: fixed;
-      bottom: 84px;
+      bottom: 86px;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
@@ -188,7 +193,7 @@
       z-index: 12;
       width: 90%;
       opacity: 0;
-      transition: opacity 1.6s ease;
+      transition: opacity 1.5s ease;
     }
 
     .caption-overlay.visible {
@@ -197,9 +202,10 @@
 
     .caption-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.7rem, 4.5vw, 2.5rem);
-      color: #e0f2fe;
-      text-shadow: 0 0 28px rgba(147, 197, 253, 0.8);
+      font-size: clamp(1.8rem, 4.8vw, 2.7rem);
+      font-weight: 600;
+      color: #f6e0a8;
+      text-shadow: 0 4px 28px rgba(200, 150, 62, 0.65);
       letter-spacing: 1.5px;
     }
 
@@ -209,73 +215,102 @@
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 8px;
-      background: rgba(10, 14, 30, 0.82);
-      border: 1px solid rgba(147, 197, 253, 0.22);
-      backdrop-filter: blur(14px);
+      gap: 7px;
+      background: rgba(16, 13, 9, 0.84);
+      border: 1px solid rgba(234, 197, 126, 0.24);
+      backdrop-filter: blur(16px);
       padding: 8px 14px;
       border-radius: 50px;
       z-index: 20;
-      max-width: 95vw;
+      max-width: 96vw;
       flex-wrap: wrap;
       justify-content: center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .dock.ui-hidden, .hint-pill.ui-hidden {
+      opacity: 0;
+      pointer-events: none;
     }
 
     .dock-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.07);
+      color: #f5f5f4;
       border: 1px solid transparent;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 20px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       cursor: pointer;
       transition: all 0.2s;
+      white-space: nowrap;
     }
 
     .dock-btn.active, .dock-btn:hover {
-      background: rgba(147, 197, 253, 0.25);
-      border-color: #93c5fd;
+      background: rgba(234, 197, 126, 0.22);
+      border-color: #eac57e;
       color: #ffffff;
+    }
+
+    #restore-ui {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 25;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(234, 197, 126, 0.15);
+      border: 1px solid rgba(234, 197, 126, 0.35);
+      color: #f6e0a8;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
     }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 
-  <!-- 1. Upload Studio -->
+  <!-- 1. Setup Studio -->
   <div id="upload-screen">
-    <div class="eyebrow">Cinematic Reveal • 03</div>
-    <h1>Starlight Constellation</h1>
+    <div class="eyebrow">Sculpture Studio</div>
+    <h1>Liquid Gold Relief</h1>
+    <p class="sub">Aapki photo ek 3D carved 24K Gold Statue banegi, phir light wave ke saath zinda ho jayegi.</p>
 
     <label class="drop-area" for="photoInput">
-      <div id="icon-placeholder" style="font-size: 2rem; margin-bottom: 6px;">✨</div>
+      <div id="icon-placeholder" style="font-size: 2rem; margin-bottom: 6px;">🏛️</div>
       <img id="preview-thumb" alt="Preview">
-      <span id="upload-label" style="font-size: 0.86rem; color: #cbd5e1;">Photo select karein (Clear Portrait)</span>
+      <span id="upload-label" style="font-size: 0.85rem; color: #e7e5e4;">Select a clear portrait photo</span>
     </label>
     <input type="file" id="photoInput" accept="image/*">
 
-    <input type="text" id="nameInput" class="text-input" maxlength="36" placeholder="Naam ya Message (Optional)">
+    <input type="text" id="nameInput" class="text-input" maxlength="36" placeholder="Name or Title (Optional)">
 
-    <button id="startBtn" class="btn" disabled>Form Starlight Portrait</button>
+    <button id="startBtn" class="btn" disabled>Sculpt 3D Portrait</button>
     <div class="privacy">🔒 100% Private — Photo sirf aapke device par process hoti hai.</div>
   </div>
 
-  <!-- 2. 3D Space Stage -->
+  <!-- 2. 3D Sculpture Stage -->
   <div id="stage">
-    <div class="hint-pill">🌌 Drag to orbit 360° • ✨ Watch the galaxy form</div>
+    <div class="hint-pill" id="hintPill">✨ Move mouse / finger to shine 3D studio light</div>
     <div id="three-container"></div>
 
     <div class="caption-overlay" id="captionOverlay">
       <div class="caption-title" id="captionTitle"></div>
     </div>
 
-    <div class="dock">
-      <button class="dock-btn active" data-mode="real">🌟 Real Stars</button>
-      <button class="dock-btn" data-mode="gold">✨ Golden Nebula</button>
-      <button class="dock-btn" data-mode="blue">❄️ Moonlight</button>
-      <button class="dock-btn" id="burstBtn">💥 Supernova</button>
+    <div class="dock" id="dock">
+      <button class="dock-btn active" data-finish="morph">✨ Gold → Living</button>
+      <button class="dock-btn" data-finish="gold">🏆 24K Gold</button>
+      <button class="dock-btn" data-finish="rosegold">🌹 Rose Gold</button>
+      <button class="dock-btn" data-finish="silver">💎 Silver</button>
+      <button class="dock-btn" id="hideUiBtn">🎥 Clean</button>
       <button class="dock-btn" id="newBtn">📸 New</button>
     </div>
+
+    <button id="restore-ui" title="Show Controls">👁</button>
   </div>
 
   <script>
@@ -290,15 +325,19 @@
     const container = document.getElementById('three-container');
     const captionOverlay = document.getElementById('captionOverlay');
     const captionTitle = document.getElementById('captionTitle');
-    const burstBtn = document.getElementById('burstBtn');
+    const dock = document.getElementById('dock');
+    const hintPill = document.getElementById('hintPill');
+    const hideUiBtn = document.getElementById('hideUiBtn');
+    const restoreUi = document.getElementById('restore-ui');
     const newBtn = document.getElementById('newBtn');
-    const modeBtns = document.querySelectorAll('[data-mode]');
+    const finishBtns = document.querySelectorAll('[data-finish]');
 
     let uploadedImg = new Image();
     let animId;
-    let currentColorMode = 'real';
-    let triggerSupernova = null;
-    let updateStarColors = null;
+    let currentFinish = 'morph';
+    let morphProgress = -0.2;
+    let morphTarget = 1.25;
+    let metalColorVec = new THREE.Vector3(0.95, 0.74, 0.32); // 24K Gold
 
     photoInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -322,260 +361,282 @@
       uploadScreen.classList.add('hidden');
       stage.style.display = 'block';
       captionOverlay.classList.remove('visible');
-      initGalaxyScene();
+      currentFinish = 'morph';
+      morphProgress = -0.25;
+      morphTarget = 1.25;
+      metalColorVec.set(0.95, 0.74, 0.32);
+      finishBtns.forEach(b => b.classList.toggle('active', b.dataset.finish === 'morph'));
+      initSculptureScene();
     });
 
-    modeBtns.forEach(btn => {
+    finishBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        modeBtns.forEach(b => b.classList.remove('active'));
+        finishBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        currentColorMode = btn.dataset.mode;
-        if (updateStarColors) updateStarColors();
+        currentFinish = btn.dataset.finish;
+
+        if (currentFinish === 'morph') {
+          metalColorVec.set(0.95, 0.74, 0.32);
+          morphProgress = -0.25;
+          morphTarget = 1.25;
+        } else if (currentFinish === 'gold') {
+          metalColorVec.set(0.95, 0.74, 0.32);
+          morphTarget = -0.25;
+        } else if (currentFinish === 'rosegold') {
+          metalColorVec.set(0.92, 0.56, 0.54);
+          morphTarget = -0.25;
+        } else if (currentFinish === 'silver') {
+          metalColorVec.set(0.82, 0.86, 0.92);
+          morphTarget = -0.25;
+        }
       });
     });
 
-    burstBtn.addEventListener('click', () => {
-      if (triggerSupernova) triggerSupernova();
+    hideUiBtn.addEventListener('click', () => {
+      dock.classList.add('ui-hidden');
+      hintPill.classList.add('ui-hidden');
+      restoreUi.style.display = 'flex';
+    });
+
+    restoreUi.addEventListener('click', () => {
+      dock.classList.remove('ui-hidden');
+      hintPill.classList.remove('ui-hidden');
+      restoreUi.style.display = 'none';
     });
 
     newBtn.addEventListener('click', () => {
       cancelAnimationFrame(animId);
       container.innerHTML = '';
+      dock.classList.remove('ui-hidden');
+      hintPill.classList.remove('ui-hidden');
+      restoreUi.style.display = 'none';
       stage.style.display = 'none';
       uploadScreen.classList.remove('hidden');
     });
 
-    // Generate soft glowing star sprite texture
-    function createStarTexture() {
+    // Build smooth luminance depth map from uploaded image
+    function buildDepthCanvas(img) {
       const c = document.createElement('canvas');
-      c.width = 64;
-      c.height = 64;
+      c.width = 512;
+      c.height = 512;
       const g = c.getContext('2d');
-      const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-      grad.addColorStop(0.25, 'rgba(255, 255, 255, 0.85)');
-      grad.addColorStop(0.55, 'rgba(180, 215, 255, 0.25)');
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 64, 64);
-      return new THREE.CanvasTexture(c);
+      g.filter = 'grayscale(100%) contrast(135%) blur(3.5px)';
+      g.drawImage(img, 0, 0, 512, 512);
+      return c;
     }
 
-    function initGalaxyScene() {
+    function initSculptureScene() {
       container.innerHTML = '';
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
-      camera.position.z = 260;
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 4.6;
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       container.appendChild(renderer.domElement);
 
-      const starTex = createStarTexture();
-
-      // 1. Deep Space Background Starfield
-      const bgCount = 1200;
-      const bgPos = new Float32Array(bgCount * 3);
-      for (let i = 0; i < bgCount * 3; i += 3) {
-        bgPos[i] = (Math.random() - 0.5) * 900;
-        bgPos[i + 1] = (Math.random() - 0.5) * 900;
-        bgPos[i + 2] = (Math.random() - 0.5) * 600 - 100;
+      // Aspect-preserved 3D Sculpture Plane (High vertex resolution)
+      const aspect = uploadedImg.width / uploadedImg.height;
+      let planeW = 2.4, planeH = 2.4;
+      if (aspect > 1) {
+        planeH = planeW / aspect;
+      } else {
+        planeW = planeH * aspect;
       }
-      const bgGeo = new THREE.BufferGeometry();
-      bgGeo.setAttribute('position', new THREE.BufferAttribute(bgPos, 3));
-      const bgMat = new THREE.PointsMaterial({
-        size: 2.2,
-        map: starTex,
+
+      const photoTex = new THREE.Texture(uploadedImg);
+      photoTex.needsUpdate = true;
+      photoTex.minFilter = THREE.LinearFilter;
+
+      const depthCanvas = buildDepthCanvas(uploadedImg);
+      const depthTex = new THREE.CanvasTexture(depthCanvas);
+
+      const uniforms = {
+        u_photo: { value: photoTex },
+        u_depth: { value: depthTex },
+        u_lightPos: { value: new THREE.Vector3(1.2, 1.0, 2.5) },
+        u_metalColor: { value: metalColorVec },
+        u_morph: { value: morphProgress },
+        u_time: { value: 0 }
+      };
+
+      const vertexShader = `
+        uniform sampler2D u_depth;
+        varying vec2 vUv;
+        varying vec3 vWorldPos;
+        varying float vDepth;
+
+        void main() {
+          vUv = uv;
+          float d = texture2D(u_depth, uv).r;
+          vDepth = d;
+
+          // Smooth vignette fade at edges so sculpture sits naturally like a museum relief
+          vec2 edge = smoothstep(0.0, 0.12, uv) * smoothstep(1.0, 0.88, uv);
+          float mask = edge.x * edge.y;
+
+          vec3 displaced = position;
+          displaced.z += d * 0.42 * mask;
+
+          vec4 worldPosition = modelMatrix * vec4(displaced, 1.0);
+          vWorldPos = worldPosition.xyz;
+          gl_Position = projectionMatrix * viewMatrix * worldPosition;
+        }
+      `;
+
+      const fragmentShader = `
+        precision highp float;
+        uniform sampler2D u_photo;
+        uniform sampler2D u_depth;
+        uniform vec3 u_lightPos;
+        uniform vec3 u_metalColor;
+        uniform float u_morph;
+        uniform float u_time;
+
+        varying vec2 vUv;
+        varying vec3 vWorldPos;
+        varying float vDepth;
+
+        void main() {
+          // Compute crisp 3D normal from depth heightmap
+          float eps = 0.0045;
+          float hL = texture2D(u_depth, vUv - vec2(eps, 0.0)).r;
+          float hR = texture2D(u_depth, vUv + vec2(eps, 0.0)).r;
+          float hD = texture2D(u_depth, vUv - vec2(0.0, eps)).r;
+          float hU = texture2D(u_depth, vUv + vec2(0.0, eps)).r;
+
+          vec3 N = normalize(vec3((hL - hR) * 3.8, (hD - hU) * 3.8, 1.0));
+          vec3 V = normalize(vec3(0.0, 0.0, 4.6) - vWorldPos);
+          vec3 L = normalize(u_lightPos - vWorldPos);
+          vec3 H = normalize(L + V);
+
+          // Primary studio key light + Metallic specular
+          float diff = max(dot(N, L), 0.0);
+          float spec = pow(max(dot(N, H), 0.0), 36.0);
+          float broadSpec = pow(max(dot(N, H), 0.0), 8.0);
+
+          // Secondary warm rim light from opposite side
+          vec3 L2 = normalize(vec3(-2.0, -1.2, 1.5));
+          float rim = pow(1.0 - max(dot(N, V), 0.0), 2.5) * max(dot(N, L2), 0.25);
+
+          // 1. PURE LIQUID METAL 3D SCULPTURE SHADING
+          vec3 ambientMetal = u_metalColor * (0.14 + vDepth * 0.22);
+          vec3 metalShade = ambientMetal
+            + u_metalColor * diff * 0.78
+            + mix(u_metalColor, vec3(1.0), 0.65) * broadSpec * 0.45
+            + vec3(1.0, 0.98, 0.9) * spec * 1.15
+            + u_metalColor * rim * 0.85;
+
+          // 2. LIVING 3D PHOTO SHADING (Retains subtle 3D depth & studio glow)
+          vec3 photoCol = texture2D(u_photo, vUv).rgb;
+          vec3 livingShade = photoCol * (0.72 + diff * 0.42) + vec3(1.0, 0.95, 0.85) * spec * 0.22 + u_metalColor * rim * 0.25;
+
+          // Sweeping Midas Wave from top-left to bottom-right
+          float waveCoord = (1.0 - vUv.y) * 0.8 + vUv.x * 0.2;
+          float waveMask = smoothstep(u_morph - 0.14, u_morph + 0.04, waveCoord);
+          // waveMask = 1 -> Metal Statue, 0 -> Living Photo
+
+          vec3 finalCol = mix(livingShade, metalShade, waveMask);
+
+          // Glowing golden energy seam right along the morph wave
+          float seam = exp(-pow((waveCoord - u_morph) * 18.0, 2.0));
+          float activeSeam = step(-0.15, u_morph) * step(u_morph, 1.15);
+          finalCol += mix(u_metalColor, vec3(1.0, 0.96, 0.82), 0.6) * seam * 1.35 * activeSeam;
+
+          // Soft rounded luxury border fade
+          vec2 b = smoothstep(0.0, 0.035, vUv) * smoothstep(1.0, 0.965, vUv);
+          float alpha = b.x * b.y;
+
+          gl_FragColor = vec4(finalCol, alpha);
+        }
+      `;
+
+      const geo = new THREE.PlaneGeometry(planeW, planeH, 160, 160);
+      const mat = new THREE.ShaderMaterial({
+        uniforms,
+        vertexShader,
+        fragmentShader,
+        transparent: true
+      });
+
+      const sculpture = new THREE.Mesh(geo, mat);
+      sculpture.position.y = 0.12;
+      scene.add(sculpture);
+
+      // Floating Golden Dust Motes in 3D Space
+      const dustCount = 260;
+      const dustPos = new Float32Array(dustCount * 3);
+      for (let i = 0; i < dustCount * 3; i += 3) {
+        dustPos[i] = (Math.random() - 0.5) * 6.5;
+        dustPos[i + 1] = (Math.random() - 0.5) * 5.5;
+        dustPos[i + 2] = (Math.random() - 0.5) * 3.5;
+      }
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+      const dustMat = new THREE.PointsMaterial({
+        color: 0xf6e0a8,
+        size: 0.028,
         transparent: true,
-        opacity: 0.65,
-        depthWrite: false,
+        opacity: 0.55,
         blending: THREE.AdditiveBlending
       });
-      const bgStars = new THREE.Points(bgGeo, bgMat);
-      scene.add(bgStars);
+      const dust = new THREE.Points(dustGeo, dustMat);
+      scene.add(dust);
 
-      // 2. Sample User Portrait Pixels
-      const sampleMax = 150;
-      const scale = Math.min(sampleMax / uploadedImg.width, sampleMax / uploadedImg.height);
-      const w = Math.floor(uploadedImg.width * scale);
-      const h = Math.floor(uploadedImg.height * scale);
+      // Smooth pointer tracking for 3D tilt + spotlight control
+      let targetX = 0, targetY = 0;
+      let curX = 0, curY = 0;
 
-      const off = document.createElement('canvas');
-      off.width = w;
-      off.height = h;
-      const offCtx = off.getContext('2d');
-      offCtx.drawImage(uploadedImg, 0, 0, w, h);
-      const imgData = offCtx.getImageData(0, 0, w, h).data;
-
-      const targets = [];
-      const origColors = [];
-      const brightnessArr = [];
-
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const idx = (y * w + x) * 4;
-          const r = imgData[idx] / 255;
-          const g = imgData[idx + 1] / 255;
-          const b = imgData[idx + 2] / 255;
-          const a = imgData[idx + 3];
-          const lum = r * 0.299 + g * 0.587 + b * 0.114;
-
-          if (a > 128 && lum > 0.08) {
-            // Center & map to 3D space; brighter features pop forward in Z
-            targets.push(
-              (x - w / 2) * 1.15,
-              -(y - h / 2) * 1.15 + 6,
-              (lum - 0.4) * 38
-            );
-            origColors.push(r, g, b);
-            brightnessArr.push(lum);
-          }
-        }
-      }
-
-      const count = brightnessArr.length;
-      const positions = new Float32Array(count * 3);
-      const velocities = new Float32Array(count * 3);
-      const colors = new Float32Array(count * 3);
-
-      // Initialize stars in a vast 3D spiral galaxy
-      function scatterToGalaxy() {
-        for (let i = 0; i < count; i++) {
-          const arm = (i % 3) * ((Math.PI * 2) / 3);
-          const radius = 40 + Math.random() * 240;
-          const spin = radius * 0.025 + arm + (Math.random() - 0.5) * 0.8;
-          positions[i * 3] = Math.cos(spin) * radius;
-          positions[i * 3 + 1] = (Math.random() - 0.5) * 90;
-          positions[i * 3 + 2] = Math.sin(spin) * radius;
-          velocities[i * 3] = 0;
-          velocities[i * 3 + 1] = 0;
-          velocities[i * 3 + 2] = 0;
-        }
-      }
-
-      scatterToGalaxy();
-
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-      updateStarColors = function() {
-        const colAttr = pGeo.attributes.color.array;
-        for (let i = 0; i < count; i++) {
-          const lum = brightnessArr[i];
-          if (currentColorMode === 'real') {
-            colAttr[i * 3] = Math.min(1, origColors[i * 3] * 1.15 + 0.08);
-            colAttr[i * 3 + 1] = Math.min(1, origColors[i * 3 + 1] * 1.15 + 0.08);
-            colAttr[i * 3 + 2] = Math.min(1, origColors[i * 3 + 2] * 1.15 + 0.08);
-          } else if (currentColorMode === 'gold') {
-            colAttr[i * 3] = Math.min(1, lum * 1.3 + 0.2);
-            colAttr[i * 3 + 1] = Math.min(1, lum * 1.0 + 0.1);
-            colAttr[i * 3 + 2] = lum * 0.45;
-          } else {
-            colAttr[i * 3] = lum * 0.55;
-            colAttr[i * 3 + 1] = Math.min(1, lum * 1.05 + 0.15);
-            colAttr[i * 3 + 2] = Math.min(1, lum * 1.4 + 0.25);
-          }
-        }
-        pGeo.attributes.color.needsUpdate = true;
-      };
-      updateStarColors();
-
-      const pMat = new THREE.PointsMaterial({
-        size: 3.1,
-        map: starTex,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.92,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending
-      });
-
-      const portraitStars = new THREE.Points(pGeo, pMat);
-      scene.add(portraitStars);
-
-      triggerSupernova = function() {
-        for (let i = 0; i < count; i++) {
-          const theta = Math.random() * Math.PI * 2;
-          const phi = Math.acos(2 * Math.random() - 1);
-          const speed = 3 + Math.random() * 9;
-          velocities[i * 3] = Math.sin(phi) * Math.cos(theta) * speed;
-          velocities[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * speed;
-          velocities[i * 3 + 2] = Math.cos(phi) * speed;
-        }
+      const onMove = (clientX, clientY) => {
+        targetX = (clientX / window.innerWidth - 0.5) * 2.0;
+        targetY = -(clientY / window.innerHeight - 0.5) * 2.0;
       };
 
-      // Interactive 360° Drag Orbit
-      let isDragging = false;
-      let prevX = 0, prevY = 0;
-      let targetRotY = 0, targetRotX = 0;
-
-      const onDown = (x, y) => { isDragging = true; prevX = x; prevY = y; };
-      const onMove = (x, y) => {
-        if (!isDragging) return;
-        targetRotY += (x - prevX) * 0.006;
-        targetRotX += (y - prevY) * 0.006;
-        prevX = x;
-        prevY = y;
-      };
-      const onUp = () => { isDragging = false; };
-
-      renderer.domElement.addEventListener('mousedown', (e) => onDown(e.clientX, e.clientY));
       window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
-      window.addEventListener('mouseup', onUp);
-
-      renderer.domElement.addEventListener('touchstart', (e) => onDown(e.touches[0].clientX, e.touches[0].clientY));
       window.addEventListener('touchmove', (e) => {
         if (e.touches.length > 0) onMove(e.touches[0].clientX, e.touches[0].clientY);
       });
-      window.addEventListener('touchend', onUp);
 
       let frame = 0;
 
       function animate() {
         frame++;
-        const time = frame * 0.015;
+        const t = frame * 0.015;
+        uniforms.u_time.value = t;
 
-        // Smooth cinematic camera zoom-in
-        camera.position.z += (175 - camera.position.z) * 0.025;
+        // Smooth morph transition (after a brief pause so user sees the 3D Gold Statue first!)
+        if (currentFinish === 'morph') {
+          if (frame > 75) {
+            morphProgress += (morphTarget - morphProgress) * 0.018;
+          }
+        } else {
+          morphProgress += (morphTarget - morphProgress) * 0.05;
+        }
+        uniforms.u_morph.value = morphProgress;
 
-        // Reveal caption once stars start settling
-        if (frame === 80 && captionTitle.textContent) {
+        if (frame === 65 && captionTitle.textContent) {
           captionOverlay.classList.add('visible');
         }
 
-        // Update star positions toward 3D portrait targets
-        const posArr = pGeo.attributes.position.array;
-        for (let i = 0; i < count; i++) {
-          const i3 = i * 3;
-          const dx = targets[i3] - posArr[i3];
-          const dy = targets[i3 + 1] - posArr[i3 + 1];
-          const dz = targets[i3 + 2] - posArr[i3 + 2];
+        // Smooth mouse + gentle museum turntable orbit
+        const autoX = Math.sin(t * 0.7) * 0.35;
+        const autoY = Math.cos(t * 0.5) * 0.2;
 
-          velocities[i3] += dx * 0.032;
-          velocities[i3 + 1] += dy * 0.032;
-          velocities[i3 + 2] += dz * 0.032;
+        curX += ((targetX + autoX) - curX) * 0.06;
+        curY += ((targetY + autoY) - curY) * 0.06;
 
-          velocities[i3] *= 0.84;
-          velocities[i3 + 1] *= 0.84;
-          velocities[i3 + 2] *= 0.84;
+        // 3D Sculpture tilt
+        sculpture.rotation.y = curX * 0.32;
+        sculpture.rotation.x = -curY * 0.24;
 
-          posArr[i3] += velocities[i3];
-          posArr[i3 + 1] += velocities[i3 + 1];
-          posArr[i3 + 2] += velocities[i3 + 2];
-        }
-        pGeo.attributes.position.needsUpdate = true;
+        // Moving 3D Studio Spotlight following pointer
+        uniforms.u_lightPos.value.set(curX * 2.4, curY * 2.0 + 0.4, 2.3);
 
-        // Gentle cosmic sway + user drag rotation
-        const autoSwayY = Math.sin(time * 0.6) * 0.22;
-        const autoSwayX = Math.cos(time * 0.45) * 0.1;
-        portraitStars.rotation.y += ((targetRotY + autoSwayY) - portraitStars.rotation.y) * 0.06;
-        portraitStars.rotation.x += ((targetRotX + autoSwayX) - portraitStars.rotation.x) * 0.06;
-
-        bgStars.rotation.y += 0.0006;
-        bgStars.rotation.x += 0.0002;
+        // Gentle golden dust drift
+        dust.rotation.y = t * 0.08;
+        dust.position.y = Math.sin(t * 0.5) * 0.12;
 
         renderer.render(scene, camera);
         animId = requestAnimationFrame(animate);
