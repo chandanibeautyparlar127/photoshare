@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1. Rose Petals & Butterflies Portrait</title>
+  <title>2. Live Artist Sketch & Oil Painting</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * {
@@ -14,8 +14,8 @@
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: radial-gradient(circle at 50% 30%, #1d0a13 0%, #070306 85%);
-      color: #fdf2f4;
+      background: radial-gradient(circle at 50% 25%, #1c1917 0%, #0c0a09 85%);
+      color: #f5f5f4;
       height: 100vh;
       width: 100vw;
       overflow: hidden;
@@ -23,16 +23,22 @@
       justify-content: center;
       align-items: center;
       user-select: none;
+      transition: background 0.6s ease;
     }
 
-    /* ==================== UPLOAD SCREEN ==================== */
+    body.paper-mode {
+      background: radial-gradient(circle at 50% 25%, #e7e2d8 0%, #cfc8ba 100%);
+      color: #1c1917;
+    }
+
+    /* ==================== UPLOAD STUDIO ==================== */
     #upload-screen {
       position: relative;
       z-index: 10;
       width: 92%;
       max-width: 410px;
-      background: rgba(24, 10, 17, 0.82);
-      border: 1px solid rgba(244, 162, 180, 0.25);
+      background: rgba(28, 25, 23, 0.86);
+      border: 1px solid rgba(214, 186, 146, 0.28);
       backdrop-filter: blur(22px);
       border-radius: 26px;
       padding: 34px 26px 26px;
@@ -43,7 +49,7 @@
 
     #upload-screen.hidden {
       opacity: 0;
-      transform: scale(0.94);
+      transform: scale(0.95);
       pointer-events: none;
       position: absolute;
     }
@@ -52,7 +58,7 @@
       font-size: 0.7rem;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #f4a2b4;
+      color: #d6ba92;
       margin-bottom: 6px;
     }
 
@@ -68,29 +74,29 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border: 1px dashed rgba(244, 162, 180, 0.4);
-      background: rgba(244, 162, 180, 0.04);
+      border: 1px dashed rgba(214, 186, 146, 0.45);
+      background: rgba(214, 186, 146, 0.04);
       border-radius: 18px;
       padding: 22px 16px;
       cursor: pointer;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       transition: all 0.25s ease;
     }
 
     .drop-area:hover {
-      border-color: #f4a2b4;
-      background: rgba(244, 162, 180, 0.1);
+      border-color: #d6ba92;
+      background: rgba(214, 186, 146, 0.1);
     }
 
     #preview-thumb {
       width: 84px;
       height: 84px;
-      border-radius: 50%;
+      border-radius: 14px;
       object-fit: cover;
-      border: 2px solid #f4a2b4;
+      border: 2px solid #d6ba92;
       display: none;
       margin-bottom: 8px;
-      box-shadow: 0 0 24px rgba(244, 162, 180, 0.4);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
     }
 
     input[type="file"] { display: none; }
@@ -109,7 +115,7 @@
     }
 
     .text-input:focus {
-      border-color: #f4a2b4;
+      border-color: #d6ba92;
     }
 
     .btn {
@@ -117,12 +123,12 @@
       padding: 14px;
       border-radius: 14px;
       border: none;
-      background: linear-gradient(135deg, #f472b6, #e11d48);
-      color: #ffffff;
+      background: linear-gradient(135deg, #e5c69b, #b4844e);
+      color: #1c1917;
       font-size: 0.96rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(225, 29, 72, 0.35);
+      box-shadow: 0 10px 30px rgba(180, 132, 78, 0.35);
       transition: transform 0.2s, opacity 0.2s;
     }
 
@@ -139,48 +145,76 @@
     .privacy {
       margin-top: 14px;
       font-size: 0.74rem;
-      color: rgba(255, 255, 255, 0.5);
+      color: rgba(255, 255, 255, 0.48);
     }
 
-    /* ==================== STAGE ==================== */
+    /* ==================== GALLERY STAGE ==================== */
     #stage {
       display: none;
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .frame-container {
+      position: relative;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #292524, #171514);
+      border: 1px solid rgba(214, 186, 146, 0.35);
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.75);
+      transition: all 0.5s ease;
+    }
+
+    body.paper-mode .frame-container {
+      background: #faf8f5;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
     }
 
     canvas {
       display: block;
-      width: 100%;
-      height: 100%;
+      border-radius: 6px;
+      cursor: crosshair;
       touch-action: none;
     }
 
-    .caption-overlay {
+    .artist-sig {
+      position: absolute;
+      bottom: 22px;
+      right: 26px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: rgba(214, 186, 146, 0.85);
+      pointer-events: none;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    body.paper-mode .artist-sig {
+      color: rgba(40, 35, 30, 0.75);
+      text-shadow: none;
+    }
+
+    .stage-badge {
       position: fixed;
-      bottom: 84px;
+      top: 18px;
       left: 50%;
       transform: translateX(-50%);
-      text-align: center;
+      background: rgba(28, 25, 23, 0.82);
+      border: 1px solid rgba(214, 186, 146, 0.3);
+      color: #e7e5e4;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      backdrop-filter: blur(10px);
       pointer-events: none;
-      z-index: 12;
-      width: 90%;
-      opacity: 0;
-      transition: opacity 1.5s ease;
-    }
-
-    .caption-overlay.visible {
-      opacity: 1;
-    }
-
-    .caption-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.7rem, 4.5vw, 2.5rem);
-      color: #fce7f3;
-      text-shadow: 0 4px 25px rgba(244, 114, 182, 0.6);
-      letter-spacing: 1px;
     }
 
     .dock {
@@ -190,8 +224,8 @@
       transform: translateX(-50%);
       display: flex;
       gap: 8px;
-      background: rgba(20, 8, 14, 0.78);
-      border: 1px solid rgba(244, 162, 180, 0.22);
+      background: rgba(24, 21, 19, 0.86);
+      border: 1px solid rgba(214, 186, 146, 0.25);
       backdrop-filter: blur(14px);
       padding: 8px 14px;
       border-radius: 50px;
@@ -203,7 +237,7 @@
 
     .dock-btn {
       background: rgba(255, 255, 255, 0.08);
-      color: #fdf2f4;
+      color: #f5f5f4;
       border: 1px solid transparent;
       padding: 7px 13px;
       border-radius: 20px;
@@ -212,9 +246,9 @@
       transition: all 0.2s;
     }
 
-    .dock-btn.active, .dock-btn:hover {
-      background: rgba(244, 114, 182, 0.25);
-      border-color: #f472b6;
+    .dock-btn:hover, .dock-btn.active {
+      background: rgba(214, 186, 146, 0.25);
+      border-color: #d6ba92;
       color: #ffffff;
     }
   </style>
@@ -223,34 +257,35 @@
 
   <!-- 1. Upload Studio -->
   <div id="upload-screen">
-    <div class="eyebrow">Cinematic Reveal • 01</div>
-    <h1>Petals & Butterflies</h1>
+    <div class="eyebrow">Cinematic Reveal • 02</div>
+    <h1>Live Artist Painting</h1>
 
     <label class="drop-area" for="photoInput">
-      <div id="icon-placeholder" style="font-size: 2rem; margin-bottom: 6px;">🌹</div>
+      <div id="icon-placeholder" style="font-size: 2rem; margin-bottom: 6px;">🖌️</div>
       <img id="preview-thumb" alt="Preview">
-      <span id="upload-label" style="font-size: 0.86rem; color: #f5d0da;">Photo select karein (Clear Portrait)</span>
+      <span id="upload-label" style="font-size: 0.86rem; color: #d6d3d1;">Photo select karein (Clear Portrait)</span>
     </label>
     <input type="file" id="photoInput" accept="image/*">
 
-    <input type="text" id="nameInput" class="text-input" maxlength="36" placeholder="Naam ya Title likhein (Optional)">
+    <input type="text" id="sigInput" class="text-input" maxlength="26" placeholder="Artist Signature / Name (Optional)">
 
-    <button id="startBtn" class="btn" disabled>Begin Bloom Reveal</button>
+    <button id="startBtn" class="btn" disabled>Start Live Painting</button>
     <div class="privacy">🔒 100% Private — Photo sirf aapke device par process hoti hai.</div>
   </div>
 
-  <!-- 2. Animation Stage -->
+  <!-- 2. Painting Stage -->
   <div id="stage">
-    <canvas id="canvas"></canvas>
+    <div class="stage-badge" id="statusBadge">✏️ Stage 1: Sketching Outlines...</div>
 
-    <div class="caption-overlay" id="captionOverlay">
-      <div class="caption-title" id="captionTitle"></div>
+    <div class="frame-container">
+      <canvas id="artCanvas"></canvas>
+      <div class="artist-sig" id="artistSig"></div>
     </div>
 
     <div class="dock">
-      <button class="dock-btn active" id="petalModeBtn">🌹 Rose Petals</button>
-      <button class="dock-btn" id="butterflyModeBtn">🦋 Butterflies</button>
-      <button class="dock-btn" id="windBtn">💨 Wind Scatter</button>
+      <button class="dock-btn" id="styleBtn">📜 Paper / Dark Canvas</button>
+      <button class="dock-btn" id="repaintBtn">🖌️ Repaint</button>
+      <button class="dock-btn" id="saveBtn">💾 Save Art</button>
       <button class="dock-btn" id="newBtn">📸 New</button>
     </div>
   </div>
@@ -260,35 +295,28 @@
     const previewThumb = document.getElementById('preview-thumb');
     const iconPlaceholder = document.getElementById('icon-placeholder');
     const uploadLabel = document.getElementById('upload-label');
-    const nameInput = document.getElementById('nameInput');
+    const sigInput = document.getElementById('sigInput');
     const startBtn = document.getElementById('startBtn');
     const uploadScreen = document.getElementById('upload-screen');
     const stage = document.getElementById('stage');
-    const captionOverlay = document.getElementById('captionOverlay');
-    const captionTitle = document.getElementById('captionTitle');
-    const petalModeBtn = document.getElementById('petalModeBtn');
-    const butterflyModeBtn = document.getElementById('butterflyModeBtn');
-    const windBtn = document.getElementById('windBtn');
+    const statusBadge = document.getElementById('statusBadge');
+    const artistSig = document.getElementById('artistSig');
+    const styleBtn = document.getElementById('styleBtn');
+    const repaintBtn = document.getElementById('repaintBtn');
+    const saveBtn = document.getElementById('saveBtn');
     const newBtn = document.getElementById('newBtn');
 
-    const canvas = document.getElementById('canvas');
+    const canvas = document.getElementById('artCanvas');
     const ctx = canvas.getContext('2d');
 
     let uploadedImg = new Image();
-    let particles = [];
-    let ambientFloaters = [];
+    let imgData = null;
+    let edgePoints = [];
     let animId;
-    let mode = 'petals'; // 'petals' or 'butterflies'
+    let isPaperMode = false;
+    let paintingActive = false;
 
-    // Subtle photo bloom layer for crisp facial clarity once petals settle
-    let imgDrawRect = { x: 0, y: 0, w: 0, h: 0 };
-    let bloomOpacity = 0;
-    let targetBloom = 0.42;
-
-    const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
-    let lastPtr = { x: 0, y: 0 };
-
-    // Upload Image
+    // Upload Photo
     photoInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -306,287 +334,178 @@
       reader.readAsDataURL(file);
     });
 
-    // Launch
     startBtn.addEventListener('click', () => {
-      captionTitle.textContent = nameInput.value.trim();
+      artistSig.textContent = sigInput.value.trim();
       uploadScreen.classList.add('hidden');
-      stage.style.display = 'block';
-      captionOverlay.classList.remove('visible');
-      initPortrait();
+      stage.style.display = 'flex';
+      startPainting();
     });
 
-    // Mode Switchers
-    petalModeBtn.addEventListener('click', () => {
-      mode = 'petals';
-      petalModeBtn.classList.add('active');
-      butterflyModeBtn.classList.remove('active');
-      scatterByWind(0.6);
+    styleBtn.addEventListener('click', () => {
+      isPaperMode = !isPaperMode;
+      document.body.classList.toggle('paper-mode', isPaperMode);
+      startPainting();
     });
 
-    butterflyModeBtn.addEventListener('click', () => {
-      mode = 'butterflies';
-      butterflyModeBtn.classList.add('active');
-      petalModeBtn.classList.remove('active');
-      scatterByWind(0.6);
-    });
+    repaintBtn.addEventListener('click', startPainting);
 
-    windBtn.addEventListener('click', () => scatterByWind(1.2));
+    saveBtn.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'live-artist-portrait.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
 
     newBtn.addEventListener('click', () => {
       cancelAnimationFrame(animId);
+      paintingActive = false;
       stage.style.display = 'none';
       uploadScreen.classList.remove('hidden');
     });
 
-    // Interactive Breeze Pointer
-    function updatePointer(x, y) {
-      pointer.vx = x - lastPtr.x;
-      pointer.vy = y - lastPtr.y;
-      pointer.x = x;
-      pointer.y = y;
-      lastPtr.x = x;
-      lastPtr.y = y;
-      pointer.active = true;
+    // Interactive Live Brush (Paint extra fine details where user moves mouse/finger)
+    function interactivePaint(clientX, clientY) {
+      if (!imgData) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = (clientX - rect.left) * (canvas.width / rect.width);
+      const my = (clientY - rect.top) * (canvas.height / rect.height);
+
+      for (let i = 0; i < 14; i++) {
+        const px = Math.floor(mx + (Math.random() - 0.5) * 34);
+        const py = Math.floor(my + (Math.random() - 0.5) * 34);
+        if (px >= 0 && px < canvas.width && py >= 0 && py < canvas.height) {
+          drawBrushStroke(px, py, 3 + Math.random() * 5, 0.78);
+        }
+      }
     }
 
-    canvas.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
-    canvas.addEventListener('mouseleave', () => { pointer.active = false; });
-    canvas.addEventListener('touchmove', (e) => {
-      if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    canvas.addEventListener('mousemove', (e) => {
+      if (e.buttons === 1 || paintingActive) interactivePaint(e.clientX, e.clientY);
     });
-    canvas.addEventListener('touchend', () => { pointer.active = false; });
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) interactivePaint(e.touches[0].clientX, e.touches[0].clientY);
+    });
 
-    function initPortrait() {
+    function getPixel(x, y) {
+      const idx = (y * canvas.width + x) * 4;
+      return {
+        r: imgData[idx],
+        g: imgData[idx + 1],
+        b: imgData[idx + 2]
+      };
+    }
+
+    function drawBrushStroke(x, y, size, alpha) {
+      const { r, g, b } = getPixel(x, y);
+      // Slight painterly color richness
+      const angle = (r + g - b) * 0.015 + (Math.random() - 0.5) * 0.4;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, size * 1.45, size * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function startPainting() {
       if (animId) cancelAnimationFrame(animId);
+      artistSig.style.opacity = '0';
 
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const maxW = Math.min(canvas.width * 0.84, 460);
-      const maxH = Math.min(canvas.height * 0.66, 520);
+      const maxW = Math.min(window.innerWidth * 0.86, 480);
+      const maxH = Math.min(window.innerHeight * 0.68, 560);
       const scale = Math.min(maxW / uploadedImg.width, maxH / uploadedImg.height);
 
-      const imgW = Math.floor(uploadedImg.width * scale);
-      const imgH = Math.floor(uploadedImg.height * scale);
-      const offsetX = Math.floor((canvas.width - imgW) / 2);
-      const offsetY = Math.floor((canvas.height - imgH) / 2) - 20;
+      const w = Math.floor(uploadedImg.width * scale);
+      const h = Math.floor(uploadedImg.height * scale);
+      canvas.width = w;
+      canvas.height = h;
 
-      imgDrawRect = { x: offsetX, y: offsetY, w: imgW, h: imgH };
-      bloomOpacity = 0;
-
-      // Sample image pixels offscreen
+      // Extract image pixel data offscreen
       const off = document.createElement('canvas');
-      off.width = imgW;
-      off.height = imgH;
+      off.width = w;
+      off.height = h;
       const offCtx = off.getContext('2d');
-      offCtx.drawImage(uploadedImg, 0, 0, imgW, imgH);
-      const data = offCtx.getImageData(0, 0, imgW, imgH).data;
+      offCtx.drawImage(uploadedImg, 0, 0, w, h);
+      imgData = offCtx.getImageData(0, 0, w, h).data;
 
-      particles = [];
-      const gap = window.innerWidth < 600 ? 6 : 6;
+      // Fill canvas base with subtle art paper / dark canvas texture
+      ctx.fillStyle = isPaperMode ? '#f5f0e6' : '#141210';
+      ctx.fillRect(0, 0, w, h);
 
-      for (let y = 0; y < imgH; y += gap) {
-        for (let x = 0; x < imgW; x += gap) {
-          const idx = (y * imgW + x) * 4;
-          const r = data[idx];
-          const g = data[idx + 1];
-          const b = data[idx + 2];
-          const a = data[idx + 3];
-          const brightness = (r * 0.299 + g * 0.587 + b * 0.114);
+      // Subtle canvas grain
+      for (let i = 0; i < 3500; i++) {
+        ctx.fillStyle = isPaperMode ? 'rgba(0,0,0,0.03)' : 'rgba(255,255,255,0.025)';
+        ctx.fillRect(Math.random() * w, Math.random() * h, 2, 1);
+      }
 
-          if (a > 128 && brightness > 16) {
-            // Start sweeping in smoothly from left/top/bottom edges like a breeze
-            const side = Math.random();
-            let startX, startY;
-            if (side < 0.5) {
-              startX = -50 - Math.random() * 450;
-              startY = Math.random() * canvas.height;
-            } else {
-              startX = canvas.width + 50 + Math.random() * 450;
-              startY = Math.random() * canvas.height;
-            }
-
-            particles.push({
-              tx: offsetX + x,
-              ty: offsetY + y,
-              x: startX,
-              y: startY,
-              vx: 0,
-              vy: 0,
-              rot: Math.random() * Math.PI * 2,
-              vRot: (Math.random() - 0.5) * 0.08,
-              size: gap * (0.72 + Math.random() * 0.35),
-              color: `rgb(${r},${g},${b})`,
-              wingPhase: Math.random() * Math.PI * 2,
-              ease: 0.028 + Math.random() * 0.032,
-              delay: Math.random() * 55 // Staggered poetic entrance
-            });
+      // Detect facial contours / edges for Stage 1 Pencil Sketch
+      edgePoints = [];
+      for (let y = 2; y < h - 2; y += 3) {
+        for (let x = 2; x < w - 2; x += 3) {
+          const c = getPixel(x, y);
+          const r = getPixel(x + 2, y);
+          const d = getPixel(x, y + 2);
+          const diff = Math.abs(c.r - r.r) + Math.abs(c.g - r.g) + Math.abs(c.r - d.r);
+          if (diff > 48) {
+            edgePoints.push({ x, y, strength: Math.min(1, diff / 160) });
           }
         }
       }
+      // Shuffle edge points for organic sketching
+      edgePoints.sort(() => Math.random() - 0.5);
 
-      // Background glowing floating petals/butterflies for depth
-      ambientFloaters = [];
-      for (let i = 0; i < 32; i++) {
-        ambientFloaters.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: 0.3 + Math.random() * 0.7,
-          vy: -0.2 - Math.random() * 0.5,
-          size: 5 + Math.random() * 7,
-          rot: Math.random() * Math.PI * 2,
-          phase: Math.random() * Math.PI * 2,
-          alpha: 0.25 + Math.random() * 0.4
-        });
-      }
-
-      let frameCount = 0;
+      let frame = 0;
+      let edgeIdx = 0;
+      paintingActive = true;
 
       function animate() {
-        frameCount++;
+        frame++;
 
-        // Soft velvet background
-        ctx.fillStyle = '#0a0408';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Warm romantic spotlight behind portrait
-        const cx = imgDrawRect.x + imgDrawRect.w / 2;
-        const cy = imgDrawRect.y + imgDrawRect.h / 2;
-        const glow = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(imgDrawRect.w, imgDrawRect.h) * 0.9);
-        glow.addColorStop(0, mode === 'petals' ? 'rgba(225, 29, 72, 0.18)' : 'rgba(251, 191, 36, 0.16)');
-        glow.addColorStop(1, 'rgba(10, 4, 8, 0)');
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        const time = frameCount * 0.04;
-
-        // 1. Soft bloom portrait underneath once petals start landing
-        if (frameCount > 65) {
-          bloomOpacity += (targetBloom - bloomOpacity) * 0.025;
-          if (captionTitle.textContent) captionOverlay.classList.add('visible');
-        }
-
-        if (bloomOpacity > 0.01) {
-          ctx.save();
-          ctx.globalAlpha = bloomOpacity;
-          ctx.beginPath();
-          ctx.roundRect(imgDrawRect.x, imgDrawRect.y, imgDrawRect.w, imgDrawRect.h, 18);
-          ctx.clip();
-          ctx.drawImage(uploadedImg, imgDrawRect.x, imgDrawRect.y, imgDrawRect.w, imgDrawRect.h);
-          ctx.restore();
-        }
-
-        // 2. Render Portrait Petals / Butterflies
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          if (frameCount < p.delay) continue;
-
-          // Interactive wind repulsion
-          if (pointer.active) {
-            const dx = p.x - pointer.x;
-            const dy = p.y - pointer.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 95) {
-              const force = (95 - dist) / 95;
-              p.vx += (dx / (dist || 1)) * force * 4.5 + pointer.vx * force * 0.15;
-              p.vy += (dy / (dist || 1)) * force * 4.5 + pointer.vy * force * 0.15;
-              p.vRot += (Math.random() - 0.5) * force * 0.25;
-            }
-          }
-
-          // Graceful organic flutter while moving toward target
-          const dxT = p.tx - p.x;
-          const dyT = p.ty - p.y;
-          const distT = Math.sqrt(dxT * dxT + dyT * dyT);
-
-          if (distT > 8) {
-            p.vx += Math.sin(time + p.wingPhase) * 0.18;
-            p.vy += Math.cos(time + p.wingPhase) * 0.18;
-          }
-
-          p.vx += dxT * p.ease;
-          p.vy += dyT * p.ease;
-          p.vx *= 0.80;
-          p.vy *= 0.80;
-
-          p.x += p.vx;
-          p.y += p.vy;
-
-          // Calm rotation when settled
-          p.vRot *= 0.9;
-          p.rot += p.vRot + (distT > 10 ? 0.06 : 0);
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-
-          if (mode === 'petals') {
-            // Rose Petal Shape
+        if (frame <= 85) {
+          // STAGE 1: Charcoal / Pencil Outline Sketch
+          statusBadge.textContent = "✏️ Stage 1: Sketching Portrait Outlines...";
+          const batch = Math.ceil(edgePoints.length / 80);
+          ctx.lineCap = 'round';
+          for (let i = 0; i < batch && edgeIdx < edgePoints.length; i++, edgeIdx++) {
+            const pt = edgePoints[edgeIdx];
+            ctx.strokeStyle = isPaperMode
+              ? `rgba(40, 35, 30, ${0.18 + pt.strength * 0.35})`
+              : `rgba(214, 186, 146, ${0.15 + pt.strength * 0.3})`;
+            ctx.lineWidth = 0.8 + pt.strength * 1.1;
             ctx.beginPath();
-            ctx.ellipse(0, 0, p.size * 0.72, p.size * 0.44, 0, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            // Flapping Butterfly Wings
-            const flap = Math.abs(Math.sin(time * 2.6 + p.wingPhase));
-            const wSpan = p.size * (0.35 + flap * 0.55);
-            ctx.beginPath();
-            ctx.ellipse(-wSpan * 0.55, 0, wSpan * 0.65, p.size * 0.52, -0.3, 0, Math.PI * 2);
-            ctx.ellipse(wSpan * 0.55, 0, wSpan * 0.65, p.size * 0.52, 0.3, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.moveTo(pt.x - 3, pt.y - 2);
+            ctx.lineTo(pt.x + 3, pt.y + 2);
+            ctx.stroke();
           }
-
-          ctx.restore();
-        }
-
-        // 3. Foreground Floating Ambient Petals / Glowing Butterflies
-        for (let i = 0; i < ambientFloaters.length; i++) {
-          const f = ambientFloaters[i];
-          f.x += f.vx + Math.sin(time * 0.5 + f.phase) * 0.5;
-          f.y += f.vy;
-          f.rot += 0.015;
-
-          if (f.x > canvas.width + 30) f.x = -30;
-          if (f.y < -30) f.y = canvas.height + 30;
-
-          ctx.save();
-          ctx.translate(f.x, f.y);
-          ctx.rotate(f.rot);
-          ctx.fillStyle = mode === 'petals'
-            ? `rgba(244, 114, 182, ${f.alpha})`
-            : `rgba(253, 224, 71, ${f.alpha})`;
-          ctx.shadowBlur = 12;
-          ctx.shadowColor = mode === 'petals' ? '#f43f5e' : '#f59e0b';
-
-          if (mode === 'petals') {
-            ctx.beginPath();
-            ctx.ellipse(0, 0, f.size, f.size * 0.55, 0, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            const flap = Math.abs(Math.sin(time * 3.5 + f.phase));
-            ctx.beginPath();
-            ctx.ellipse(-f.size * 0.5 * flap, 0, f.size * 0.65 * flap, f.size * 0.5, -0.3, 0, Math.PI * 2);
-            ctx.ellipse(f.size * 0.5 * flap, 0, f.size * 0.65 * flap, f.size * 0.5, 0.3, 0, Math.PI * 2);
-            ctx.fill();
+        } else if (frame <= 210) {
+          // STAGE 2: Broad Oil / Watercolor Base Wash
+          statusBadge.textContent = "🎨 Stage 2: Painting Base Colors...";
+          for (let i = 0; i < 65; i++) {
+            const x = Math.floor(Math.random() * w);
+            const y = Math.floor(Math.random() * h);
+            drawBrushStroke(x, y, 9 + Math.random() * 10, 0.38);
           }
-          ctx.restore();
+        } else if (frame <= 420) {
+          // STAGE 3: Fine Artist Detail Strokes
+          statusBadge.textContent = "✨ Stage 3: Refining Fine Details...";
+          for (let i = 0; i < 110; i++) {
+            const x = Math.floor(Math.random() * w);
+            const y = Math.floor(Math.random() * h);
+            drawBrushStroke(x, y, 2.2 + Math.random() * 4.5, 0.68);
+          }
+        } else {
+          // Finished — allow interactive brush touch-ups
+          statusBadge.textContent = "🖌️ Painting Complete • Move mouse/finger to add extra strokes";
+          if (artistSig.textContent) artistSig.style.opacity = '1';
+          return;
         }
 
         animId = requestAnimationFrame(animate);
       }
 
       animate();
-    }
-
-    function scatterByWind(power) {
-      bloomOpacity = 0;
-      particles.forEach(p => {
-        const angle = (Math.random() - 0.5) * Math.PI * 2;
-        const speed = (14 + Math.random() * 26) * power;
-        p.vx = Math.cos(angle) * speed;
-        p.vy = Math.sin(angle) * speed - 6;
-        p.vRot = (Math.random() - 0.5) * 0.4;
-      });
     }
   </script>
 </body>
