@@ -2,50 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Velvet Keepsake — 3D Multi-Photo Memory Book</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AURA // SPATIAL GESTURE OS</title>
 
-  <!-- Google Fonts: Cormorant Garamond, Dancing Script & Plus Jakarta Sans -->
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- MediaPipe Hands & Camera Utils -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
   <style>
-    /* =====================================================================
-       THEME VARIABLES & LUXURY PALETTES
-    ===================================================================== */
     :root {
-      --bg-radial-1: #241019;
-      --bg-radial-2: #080407;
-      --cover-grad-1: #541528;
-      --cover-grad-2: #280812;
-      --cover-spine: #1b050c;
-      --gold: #e8c782;
-      --gold-bright: #fae3b0;
-      --gold-dim: rgba(232, 199, 130, 0.3);
-      --glass-bg: rgba(20, 10, 15, 0.78);
-      --glass-border: rgba(232, 199, 130, 0.25);
-    }
-
-    body.theme-navy {
-      --bg-radial-1: #10192e;
-      --bg-radial-2: #050811;
-      --cover-grad-1: #19284c;
-      --cover-grad-2: #0b1329;
-      --cover-spine: #060b18;
-      --glass-bg: rgba(11, 16, 30, 0.8);
-    }
-
-    body.theme-emerald {
-      --bg-radial-1: #0c221b;
-      --bg-radial-2: #040b09;
-      --cover-grad-1: #123e30;
-      --cover-grad-2: #082018;
-      --cover-spine: #04130e;
-      --glass-bg: rgba(8, 22, 17, 0.8);
+      --bg-obsidian: #05070d;
+      --glass-bg: rgba(12, 16, 28, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
     }
 
     * {
@@ -53,1076 +33,1518 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: radial-gradient(circle at 50% 25%, var(--bg-radial-1) 0%, var(--bg-radial-2) 85%);
-      color: #f8f4ee;
-      min-height: 100vh;
-      width: 100vw;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      transition: background 0.7s ease;
+      background-color: var(--bg-obsidian);
+      color: #f1f5f9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       user-select: none;
     }
 
-    .font-serif-luxury {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+    .font-mono-os {
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    .font-handwriting {
-      font-family: 'Dancing Script', cursive;
-    }
-
-    /* Ambient Bokeh Canvas */
-    #bokehCanvas {
+    /* Animated Subtle Radial Aurora Background */
+    .aurora-bg {
       position: fixed;
       inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
       z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 55% at 18% 15%, rgba(34, 211, 238, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 50% at 82% 80%, rgba(167, 139, 250, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 45% 40% at 50% 50%, rgba(15, 23, 42, 0.5) 0%, transparent 70%),
+        #05070d;
+      animation: auroraPulse 14s ease-in-out infinite alternate;
     }
 
-    .glass-panel {
+    @keyframes auroraPulse {
+      0% { filter: hue-rotate(0deg) brightness(1); }
+      100% { filter: hue-rotate(14deg) brightness(1.08); }
+    }
+
+    /* Spatial Glassmorphism */
+    .spatial-glass {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
 
-    /* Custom subtle scrollbar for thumbnail strip */
-    .custom-scroll::-webkit-scrollbar {
-      height: 5px;
-      width: 5px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 10px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(232, 199, 130, 0.35);
-      border-radius: 10px;
+    .spatial-card {
+      background: rgba(18, 24, 40, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    /* =====================================================================
-       3D MEMORY BOOK ENGINE (DYNAMIC SHEETS)
-    ===================================================================== */
-    #book-stage {
-      position: fixed;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 10;
-      perspective: 2200px;
-      padding: 60px 16px 96px;
+    .spatial-card:hover,
+    .spatial-card.air-hover {
+      border-color: rgba(34, 211, 238, 0.55);
+      background: rgba(24, 34, 56, 0.78);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.16);
     }
 
-    #book-stage.active {
-      display: flex;
+    .air-hover {
+      outline: 1.5px solid rgba(34, 211, 238, 0.75) !important;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35) !important;
     }
 
-    .book-viewport {
-      position: relative;
-      width: min(350px, 44vw);
-      height: min(490px, 64vh);
-      transform-style: preserve-3d;
-      transition: transform 0.9s cubic-bezier(0.25, 0.85, 0.3, 1);
-      will-change: transform;
+    /* Custom Scrollbars */
+    .spatial-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .spatial-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 999px;
+    }
+    .spatial-scroll::-webkit-scrollbar-thumb {
+      background: rgba(34, 211, 238, 0.28);
+      border-radius: 999px;
     }
 
-    /* Mobile sizing so open spread fits comfortably */
-    @media (max-width: 640px) {
-      .book-viewport {
-        width: 44vw;
-        height: 56vh;
-        max-height: 390px;
-      }
-    }
-
-    /* Centering states:
-       - Front Cover Closed: book sits centered (translateX(0%))
-       - Open Spread: shifts right by 50% so left+right pages center on screen
-       - Back Cover Closed: shifts right by 100% so the flipped back cover centers on screen
-    */
-    .book-viewport.state-front {
-      transform: translateX(0%) rotateX(3deg);
-    }
-    .book-viewport.state-open {
-      transform: translateX(50%) rotateX(2deg);
-    }
-    .book-viewport.state-back {
-      transform: translateX(100%) rotateX(3deg);
-    }
-
-    /* Subtle ground shadow beneath the 3D book */
-    .book-shadow {
-      position: absolute;
-      bottom: -24px;
-      left: -8%;
-      width: 116%;
-      height: 36px;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, transparent 72%);
-      pointer-events: none;
-      transform: translateZ(-20px);
-    }
-
-    /* Individual 3D Sheet */
-    .book-sheet {
-      position: absolute;
-      inset: 0;
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      transition: transform 0.95s cubic-bezier(0.26, 0.82, 0.32, 1);
-      cursor: pointer;
-      will-change: transform;
-    }
-
-    .book-sheet.flipped {
-      transform: rotateY(-180deg);
-    }
-
-    .sheet-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      overflow: hidden;
-    }
-
-    .sheet-front {
-      border-radius: 3px 14px 14px 3px;
-    }
-
-    .sheet-back {
-      transform: rotateY(180deg);
-      border-radius: 14px 3px 3px 14px;
-    }
-
-    /* Hardcover Styling (Front & Back Covers) */
-    .hardcover-face {
-      background: linear-gradient(145deg, var(--cover-grad-1) 0%, var(--cover-grad-2) 100%);
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.75),
-        inset 0 0 0 1px rgba(232, 199, 130, 0.42),
-        inset 16px 0 26px rgba(0, 0, 0, 0.48);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 26px 22px;
-      text-align: center;
-      position: relative;
-    }
-
-    /* Subtle velvet / leather grain */
-    .hardcover-face::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
-      background-size: 5px 5px;
-      pointer-events: none;
-    }
-
-    /* Metallic gold sheen sweep */
-    .hardcover-sheen {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, transparent 20%, rgba(250, 227, 176, 0.14) 48%, transparent 72%);
-      pointer-events: none;
-    }
-
-    .foil-border-outer {
-      position: absolute;
-      inset: 12px 12px 12px 22px;
-      border: 1.5px solid rgba(232, 199, 130, 0.55);
-      border-radius: 2px 10px 10px 2px;
-      pointer-events: none;
-    }
-
-    .foil-border-inner {
-      position: absolute;
-      inset: 17px 17px 17px 27px;
-      border: 1px solid rgba(232, 199, 130, 0.28);
-      border-radius: 1px 7px 7px 1px;
-      pointer-events: none;
-    }
-
-    .sheet-back .foil-border-outer {
-      inset: 12px 22px 12px 12px;
-      border-radius: 10px 2px 2px 10px;
-    }
-
-    .sheet-back .foil-border-inner {
-      inset: 17px 27px 17px 17px;
-      border-radius: 7px 1px 1px 7px;
-    }
-
-    .spine-groove {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 15px;
-      width: 2px;
-      background: linear-gradient(180deg, rgba(232, 199, 130, 0.15), rgba(232, 199, 130, 0.45), rgba(232, 199, 130, 0.15));
-    }
-
-    .sheet-back .spine-groove {
-      left: auto;
-      right: 15px;
-    }
-
-    /* Warm Cream Archival Paper Page */
-    .paper-face {
-      background: linear-gradient(135deg, #fcf8ef 0%, #f1e8d6 100%);
-      color: #2b2019;
-      box-shadow:
-        inset 16px 0 28px rgba(78, 56, 34, 0.16),
-        inset -1px 0 0 rgba(180, 145, 95, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 18px 16px;
-      position: relative;
-    }
-
-    .sheet-back.paper-face {
-      background: linear-gradient(225deg, #fcf8ef 0%, #f1e8d6 100%);
-      box-shadow:
-        inset -16px 0 28px rgba(78, 56, 34, 0.16),
-        inset 1px 0 0 rgba(180, 145, 95, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
-
-    /* Stacked Paper Edge Illusion on Right Side */
-    .sheet-front.paper-face::after {
-      content: "";
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      right: 0;
-      width: 4px;
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(145, 118, 86, 0.25) 0px,
-        rgba(255, 252, 245, 0.85) 1px,
-        rgba(145, 118, 86, 0.2) 2px
-      );
-      pointer-events: none;
-    }
-
-    /* Archival Museum Photo Frame on Right Pages */
-    .photo-mat {
-      position: relative;
-      width: 92%;
-      height: 75%;
-      padding: 8px;
-      background: #fffdf9;
-      border: 1px solid rgba(196, 158, 96, 0.5);
-      box-shadow: 0 10px 24px rgba(55, 38, 22, 0.18);
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .photo-mat img {
-      width: 100%;
-      height: 100%;
+    /* Mirrored Live Webcam Video (Full Brightness, Face + Hands Clear) */
+    #webcamVideo {
+      transform: scaleX(-1);
       object-fit: cover;
-      border-radius: 1px;
-      display: block;
     }
 
-    /* Gold Photo Corners */
-    .gold-corner {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: #c99b49;
-      border-style: solid;
+    /* Floating Holographic Air Cursor */
+    #airCursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
       pointer-events: none;
-      z-index: 3;
-    }
-    .gc-tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
-    .gc-tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
-    .gc-bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
-    .gc-br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
-
-    /* Clean View Toggle */
-    .ui-element {
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    body.clean-view .ui-element {
+      transform: translate3d(-100px, -100px, 0);
       opacity: 0;
-      pointer-events: none;
-      transform: translateY(16px);
+      transition: opacity 0.2s ease;
     }
 
-    #restoreUiBtn {
-      display: none;
+    #airCursor.visible {
+      opacity: 1;
     }
-    body.clean-view #restoreUiBtn {
+
+    .air-cursor-ring {
+      width: 36px;
+      height: 36px;
+      margin-left: -18px;
+      margin-top: -18px;
+      border-radius: 9999px;
+      border: 2px solid rgba(34, 211, 238, 0.9);
+      background: rgba(34, 211, 238, 0.1);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.65), inset 0 0 10px rgba(34, 211, 238, 0.3);
       display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    #airCursor.pinching .air-cursor-ring {
+      transform: scale(0.62);
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.38);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.95);
+    }
+
+    #airCursor.scrolling .air-cursor-ring {
+      transform: scale(1.15);
+      border-color: #a78bfa;
+      background: rgba(167, 139, 250, 0.22);
+      box-shadow: 0 0 22px rgba(167, 139, 250, 0.85);
+    }
+
+    .air-cursor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px #ffffff;
+    }
+
+    /* Active Dock App Button */
+    .dock-app-btn {
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dock-app-btn.active {
+      background: rgba(34, 211, 238, 0.18);
+      border-color: rgba(34, 211, 238, 0.6);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.24);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].aura-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+    input[type="range"].aura-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      cursor: pointer;
+    }
+
+    /* Camera Live Pulsing Dot */
+    .cam-pulse {
+      animation: camPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes camPulse {
+      0%, 100% { opacity: 0.6; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Side Panel Collapse */
+    #cameraPanel.collapsed {
+      display: none;
     }
   </style>
 </head>
-<body class="theme-burgundy">
+<body class="h-[100dvh] w-screen overflow-hidden flex flex-col">
 
-  <!-- Ambient Golden Stardust Canvas -->
-  <canvas id="bokehCanvas"></canvas>
+  <!-- Animated Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true"></div>
 
-  <!-- =======================================================================
-       1. SETUP & MULTI-PHOTO UPLOAD SCREEN
-  ======================================================================= -->
-  <main id="setup-screen" class="relative z-10 w-full h-screen flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div class="glass-panel w-full max-w-xl rounded-3xl p-5 sm:p-7 my-auto">
-      <!-- Header -->
-      <div class="text-center mb-5">
-        <div class="text-[10px] sm:text-xs uppercase tracking-[4px] text-amber-200/80 mb-1">Velvet Keepsake Studio</div>
-        <h1 class="font-serif-luxury text-3xl sm:text-4xl font-semibold text-white tracking-wide">3D Memory Book</h1>
-        <p class="text-xs sm:text-sm text-stone-300/80 mt-1">Jitni photos upload karenge, utne hi 3D pages banenge.</p>
-      </div>
+  <!-- Holographic Air Cursor (Controlled by Hand Index Finger) -->
+  <div id="airCursor" aria-hidden="true">
+    <div class="air-cursor-ring">
+      <div class="air-cursor-dot"></div>
+    </div>
+    <div id="airCursorTag" class="hidden absolute top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-violet-500/90 text-[9px] font-mono-os text-white whitespace-nowrap shadow-lg">
+      SCROLL
+    </div>
+  </div>
 
-      <!-- Book Title & Subtitle -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-        <div>
-          <label class="block text-[11px] text-amber-100/75 mb-1 ml-1">Book Title</label>
-          <input type="text" id="bookTitleInput" maxlength="36" value="Our Precious Memories"
-            class="w-full bg-white/5 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-300 transition" />
+  <!-- =========================================================================
+       MAIN OS SHELL: LEFT WORKSPACE (~72%) + RIGHT LIVE CAMERA PANEL (~28%)
+  ========================================================================= -->
+  <div class="relative z-10 flex-1 min-h-0 flex flex-col lg:flex-row gap-3 p-2.5 sm:p-3.5">
+
+    <!-- =======================================================================
+         LEFT / CENTER: MAIN SPATIAL WORKSPACE
+    ======================================================================= -->
+    <section class="flex-1 min-w-0 min-h-0 flex flex-col gap-3">
+
+      <!-- TOP STATUS BAR -->
+      <header class="spatial-glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shrink-0 flex-wrap">
+        <div class="flex items-center gap-2.5">
+          <div class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></div>
+          <span class="font-mono-os text-xs sm:text-sm font-semibold tracking-[0.14em] text-white">
+            AURA // SPATIAL OS
+          </span>
+          <span class="hidden sm:inline-block h-3.5 w-[1px] bg-white/15"></span>
+          <span id="liveClock" class="hidden sm:inline-block font-mono-os text-xs text-slate-400">12:00 PM</span>
         </div>
-        <div>
-          <label class="block text-[11px] text-amber-100/75 mb-1 ml-1">Subtitle / Dedicated To</label>
-          <input type="text" id="bookSubInput" maxlength="44" value="Forever in my heart"
-            class="w-full bg-white/5 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-amber-300 transition" />
-        </div>
-      </div>
 
-      <!-- Theme Selector -->
-      <div class="mb-4">
-        <label class="block text-[11px] text-amber-100/75 mb-1.5 ml-1">Cover Material &amp; Theme</label>
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" class="theme-btn active rounded-xl py-2 px-2 text-xs font-medium border border-amber-300/70 bg-rose-950/60 text-amber-100 transition" data-theme="burgundy">
-            🌹 Burgundy Velvet
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="topModeBadge" class="px-2.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/35 font-mono-os text-[10px] tracking-[0.12em] text-cyan-300 uppercase">
+            MOUSE / TOUCH
+          </span>
+
+          <span id="topZoomBadge" class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 font-mono-os text-[10px] tracking-[0.1em] text-slate-200">
+            ZOOM: 100%
+          </span>
+
+          <button id="audioFxBtn" type="button"
+            class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 font-mono-os text-[10px] tracking-[0.1em] text-slate-300 transition">
+            🔊 SFX: ON
           </button>
-          <button type="button" class="theme-btn rounded-xl py-2 px-2 text-xs font-medium border border-white/10 bg-white/5 text-stone-300 hover:text-white transition" data-theme="navy">
-            🌌 Navy Leather
-          </button>
-          <button type="button" class="theme-btn rounded-xl py-2 px-2 text-xs font-medium border border-white/10 bg-white/5 text-stone-300 hover:text-white transition" data-theme="emerald">
-            🌿 Emerald Gold
+
+          <button id="toggleCamPanelBtn" type="button"
+            class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 font-mono-os text-[10px] tracking-[0.1em] text-cyan-300 transition">
+            📷 PANEL
           </button>
         </div>
-      </div>
+      </header>
 
-      <!-- Multi-Photo Upload Dropzone -->
-      <div class="mb-3">
-        <div class="flex items-center justify-between mb-1.5 px-1">
-          <span class="text-[11px] text-amber-100/75">Upload Photos (Multiple Allowed)</span>
-          <span id="pageCountBadge" class="text-[11px] font-semibold text-amber-300 bg-amber-300/10 border border-amber-300/30 px-2.5 py-0.5 rounded-full">
-            0 Pages Ready
+      <!-- ACTIVE APP VIEWPORT -->
+      <main id="appViewport" class="relative flex-1 min-h-0 spatial-glass rounded-3xl overflow-hidden flex flex-col">
+
+        <!-- ===================================================================
+             APP 1: 📸 SPATIAL GALLERY
+        =================================================================== -->
+        <div id="app-gallery" class="app-view flex-1 min-h-0 flex flex-col">
+          <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">📸 Spatial Gallery</h2>
+              <p class="text-[11px] text-slate-400">Peace sign ✌️ to scroll • Pinch 👌 any photo to inspect &amp; 2-hand zoom 👐</p>
+            </div>
+            <label for="galleryUploadInput"
+              class="cursor-pointer px-3.5 py-2 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/40 text-cyan-200 text-xs font-medium transition whitespace-nowrap">
+              + Upload Photo
+            </label>
+            <input id="galleryUploadInput" type="file" accept="image/*" multiple class="hidden" />
+          </div>
+
+          <div id="galleryScroll" class="spatial-scroll flex-1 overflow-y-auto p-4 sm:p-5">
+            <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
+          </div>
+
+          <!-- Interactive Photo Zoom & Pan Lightbox -->
+          <div id="photoViewerModal" class="hidden absolute inset-0 z-30 bg-[#04060c]/92 backdrop-blur-xl flex flex-col">
+            <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span id="viewerTitle" class="text-xs sm:text-sm font-semibold text-white truncate">Artwork</span>
+                <span id="viewerZoomPill" class="font-mono-os text-[10px] px-2 py-0.5 rounded-full bg-cyan-400/15 border border-cyan-400/35 text-cyan-300">
+                  100%
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="viewerZoomOutBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold">−</button>
+                <button id="viewerZoomInBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold">+</button>
+                <button id="viewerResetBtn" type="button" class="px-2.5 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-mono-os">RESET</button>
+                <button id="closeViewerBtn" type="button" class="px-3 h-8 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 text-xs font-semibold">✕ Close</button>
+              </div>
+            </div>
+            <div id="viewerStage" class="relative flex-1 overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing">
+              <img id="viewerImg" src="" alt="Inspect" class="max-w-[82%] max-h-[82%] rounded-xl shadow-2xl border border-white/15 pointer-events-none select-none transition-transform duration-75" />
+              <div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 border border-white/10 font-mono-os text-[10px] text-slate-300">
+                PINCH-DRAG TO PAN • 2-HANDS OR SCROLL TO ZOOM
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             APP 2: 🗺️ HOLO-MAP
+        =================================================================== -->
+        <div id="app-map" class="app-view hidden flex-1 min-h-0 flex flex-col">
+          <div class="px-5 py-3 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">🗺️ Holo-Map // Neo-Sector Radar</h2>
+              <p class="text-[11px] text-slate-400">Pinch-drag 👌 to pan • 2-hand zoom 👐 (0.8x–3.5x) • Click glowing POIs</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="mapZoomOutBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">−</button>
+              <button id="mapZoomInBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">+</button>
+              <button id="mapResetBtn" type="button" class="px-2.5 h-8 rounded-lg bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/35 text-cyan-200 text-[11px] font-mono-os">CENTER</button>
+            </div>
+          </div>
+
+          <div id="mapContainer" class="relative flex-1 min-h-0 overflow-hidden cursor-grab active:cursor-grabbing">
+            <canvas id="mapCanvas" class="w-full h-full block"></canvas>
+
+            <!-- Selected POI Telemetry Card -->
+            <div id="poiInfoCard" class="hidden absolute bottom-4 left-4 z-10 spatial-glass rounded-2xl p-3.5 max-w-xs border-cyan-400/40">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <span id="poiSectorTag" class="font-mono-os text-[10px] tracking-[0.14em] text-cyan-300 uppercase">SECTOR 01</span>
+                <button id="closePoiBtn" type="button" class="text-slate-400 hover:text-white text-xs">✕</button>
+              </div>
+              <h3 id="poiTitle" class="text-sm font-semibold text-white">Quantum Tower</h3>
+              <p id="poiDesc" class="text-xs text-slate-300/85 mt-1 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             APP 3: 🎵 AIR-WAVE SYNTH
+        =================================================================== -->
+        <div id="app-synth" class="app-view hidden flex-1 min-h-0 flex flex-col">
+          <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between shrink-0">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">🎵 Air-Wave Synth Deck</h2>
+              <p class="text-[11px] text-slate-400">Procedural Web Audio Lo-Fi / Ambient engine • Pinch-click tracks &amp; drag sliders</p>
+            </div>
+            <span id="synthStateBadge" class="font-mono-os text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 uppercase">
+              STANDBY
+            </span>
+          </div>
+
+          <div class="spatial-scroll flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col gap-5 max-w-3xl mx-auto w-full">
+            <!-- Live Frequency Visualizer -->
+            <div class="relative h-40 sm:h-48 rounded-2xl bg-[#04060c] border border-white/10 overflow-hidden">
+              <canvas id="synthCanvas" class="w-full h-full block"></canvas>
+              <div class="pointer-events-none absolute top-3 left-3.5 font-mono-os text-[10px] tracking-[0.14em] text-cyan-300/80 uppercase">
+                SPECTRUM ANALYZER // WEB AUDIO API
+              </div>
+            </div>
+
+            <!-- Play / Pause & 3 Synth Track Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <button id="synthPlayBtn" type="button"
+                class="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 text-slate-950 font-semibold text-sm shadow-lg shadow-cyan-500/20 transition">
+                ▶ Play Deck
+              </button>
+              <button type="button" data-track="0" class="synth-track-btn py-3 px-3 rounded-xl spatial-card border-cyan-400/60 text-white text-xs font-medium">
+                01 // Midnight Drift
+              </button>
+              <button type="button" data-track="1" class="synth-track-btn py-3 px-3 rounded-xl spatial-card text-slate-300 text-xs font-medium">
+                02 // Neon Rain
+              </button>
+              <button type="button" data-track="2" class="synth-track-btn py-3 px-3 rounded-xl spatial-card text-slate-300 text-xs font-medium">
+                03 // Solar Pulse
+              </button>
+            </div>
+
+            <!-- Draggable Volume & Low-Pass Filter Sliders -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="spatial-card rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="font-mono-os text-[11px] text-slate-300 uppercase tracking-wider">Master Volume</span>
+                  <span id="volVal" class="font-mono-os text-xs text-cyan-300">65%</span>
+                </div>
+                <input id="synthVolSlider" type="range" min="0" max="100" value="65" class="aura-slider w-full" />
+              </div>
+
+              <div class="spatial-card rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="font-mono-os text-[11px] text-slate-300 uppercase tracking-wider">Warmth Filter</span>
+                  <span id="filterVal" class="font-mono-os text-xs text-violet-300">1200 Hz</span>
+                </div>
+                <input id="synthFilterSlider" type="range" min="220" max="4200" value="1200" class="aura-slider w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             APP 4: 📰 PULSE FEED (HAND-SCROLL SHOWCASE)
+        =================================================================== -->
+        <div id="app-feed" class="app-view hidden flex-1 min-h-0 flex flex-col">
+          <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between shrink-0">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">📰 Pulse Feed // Spatial Briefings</h2>
+              <p class="text-[11px] text-slate-400">Show Peace Sign ✌️ &amp; move hand up/down to scroll • Pinch 👌 to Like, Save, or Expand</p>
+            </div>
+            <span class="font-mono-os text-[10px] px-2.5 py-1 rounded-full bg-violet-500/15 border border-violet-400/35 text-violet-300">
+              6 STORIES
+            </span>
+          </div>
+
+          <div id="feedScroll" class="spatial-scroll flex-1 overflow-y-auto p-4 sm:p-5">
+            <div id="feedList" class="max-w-2xl mx-auto space-y-3.5 pb-6"></div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- FLOATING BOTTOM SPATIAL APP DOCK -->
+      <nav class="spatial-glass rounded-2xl px-2.5 py-2 flex items-center justify-between gap-2 shrink-0 overflow-x-auto">
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-app="gallery" class="dock-app-btn active px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 whitespace-nowrap">
+            📸 Spatial Gallery
+          </button>
+          <button type="button" data-app="map" class="dock-app-btn px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
+            🗺️ Holo-Map
+          </button>
+          <button type="button" data-app="synth" class="dock-app-btn px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
+            🎵 Air-Wave Synth
+          </button>
+          <button type="button" data-app="feed" class="dock-app-btn px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
+            📰 Pulse Feed
+          </button>
+        </div>
+
+        <!-- Backup Zoom +/- Controls -->
+        <div class="hidden sm:flex items-center gap-1 pl-2 border-l border-white/10">
+          <button id="dockZoomOut" type="button" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-sm font-bold" title="Zoom Out">−</button>
+          <button id="dockZoomIn" type="button" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-sm font-bold" title="Zoom In">+</button>
+        </div>
+      </nav>
+    </section>
+
+    <!-- =======================================================================
+         RIGHT SIDE: DEDICATED LIVE CAMERA & GESTURE TELEMETRY PANEL (~28%)
+    ======================================================================= -->
+    <aside id="cameraPanel" class="w-full lg:w-[310px] xl:w-[340px] shrink-0 spatial-glass rounded-3xl p-3.5 flex flex-col gap-3">
+      <!-- Panel Header -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="camLed" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span id="camHeaderLabel" class="font-mono-os text-[11px] font-semibold tracking-[0.14em] text-slate-300 uppercase">
+            OPTICAL SENSOR
           </span>
         </div>
-
-        <label for="multiPhotoInput"
-          class="flex flex-col items-center justify-center border-2 border-dashed border-amber-200/35 hover:border-amber-300 bg-white/[0.03] hover:bg-white/[0.06] rounded-2xl py-4 px-4 cursor-pointer transition text-center">
-          <div class="text-2xl mb-1">📸</div>
-          <div class="text-xs sm:text-sm text-stone-200 font-medium">Tap to select photos (add as many as you want)</div>
-          <div class="text-[11px] text-stone-400 mt-0.5">You can click again to add more photos in batches</div>
-        </label>
-        <input type="file" id="multiPhotoInput" multiple accept="image/*" class="hidden" />
-      </div>
-
-      <!-- Thumbnail Preview Strip with Inline Captions -->
-      <div id="thumbStripWrap" class="hidden mb-4">
-        <div id="thumbStrip" class="flex gap-2.5 overflow-x-auto custom-scroll pb-2 pt-1"></div>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <button type="button" id="demoPhotosBtn"
-          class="sm:w-2/5 py-3 px-4 rounded-xl border border-amber-200/30 bg-white/5 hover:bg-white/10 text-amber-100 text-xs sm:text-sm font-medium transition">
-          ✨ Try Demo Photos
-        </button>
-        <button type="button" id="createBookBtn" disabled
-          class="sm:w-3/5 py-3 px-4 rounded-xl bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 hover:from-amber-100 hover:to-amber-300 disabled:opacity-35 disabled:cursor-not-allowed text-stone-950 text-sm font-bold shadow-lg shadow-amber-500/20 transition">
-          📖 Create 3D Book
+        <button id="stopCamBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/35 font-mono-os text-[10px] text-rose-300 transition">
+          STOP CAM
         </button>
       </div>
 
-      <!-- Privacy Badge -->
-      <div class="text-center text-[11px] text-emerald-300/85 mt-3.5">
-        🔒 100% Safe: Photos sirf aapke device par process hoti hain.
-      </div>
-    </div>
-  </main>
+      <!-- LIVE MIRRORED WEBCAM FEED (FACE & HANDS BRIGHT & CLEAR) + 21-LANDMARK SKELETON -->
+      <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#070b14] border border-white/15">
+        <video id="webcamVideo" class="w-full h-full block" playsinline muted autoplay></video>
+        <canvas id="skeletonCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
 
-  <!-- =======================================================================
-       2. INTERACTIVE 3D BOOK STAGE
-  ======================================================================= -->
-  <section id="book-stage">
-    <!-- Top Subtle Hint -->
-    <div class="ui-element fixed top-4 left-1/2 -translate-x-1/2 z-20 glass-panel rounded-full px-4 py-1.5 text-[11px] sm:text-xs text-amber-100/85 whitespace-nowrap">
-      Tap page edges, swipe, or use ◀ ▶ arrows to flip
-    </div>
+        <!-- Live Indicator Badge -->
+        <div id="camLiveBadge" class="hidden absolute top-2.5 left-2.5 z-20 px-2.5 py-1 rounded-full bg-black/65 border border-emerald-400/50 backdrop-blur-md flex items-center gap-1.5">
+          <span class="cam-pulse w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span class="font-mono-os text-[10px] font-semibold tracking-[0.14em] text-emerald-300">CAM LIVE</span>
+        </div>
 
-    <!-- 3D Book Container -->
-    <div id="bookViewport" class="book-viewport state-front">
-      <div class="book-shadow"></div>
-      <!-- Dynamic 3D sheets will be injected here -->
-      <div id="bookSheetsRoot" class="relative w-full h-full" style="transform-style: preserve-3d;"></div>
-    </div>
-
-    <!-- Bottom Control Dock -->
-    <div class="ui-element fixed bottom-4 left-1/2 -translate-x-1/2 z-20 glass-panel rounded-full px-3 py-2 flex items-center gap-1.5 sm:gap-2 max-w-[96vw] flex-wrap justify-center">
-      <button id="prevPageBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amber-300/25 border border-white/10 text-white flex items-center justify-center transition disabled:opacity-30" title="Previous Page">
-        ◀
-      </button>
-
-      <div id="statusPill" class="px-3 py-1 rounded-full bg-amber-300/15 border border-amber-300/35 text-amber-100 text-xs font-medium min-w-[105px] text-center">
-        Front Cover
+        <!-- Pre-Activation Camera Allow Overlay -->
+        <div id="camPromptOverlay" class="absolute inset-0 z-20 bg-[#070b14]/90 flex flex-col items-center justify-center p-4 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 border border-cyan-400/35 flex items-center justify-center text-2xl mb-3">
+            📷
+          </div>
+          <p class="text-xs text-slate-300 mb-3.5 leading-relaxed">
+            Allow camera to see your face &amp; hands live with contactless gesture control.
+          </p>
+          <button id="allowCameraBtn" type="button"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 text-slate-950 text-xs font-bold shadow-lg shadow-cyan-500/25 transition">
+            📷 Allow Camera &amp; Hand Control
+          </button>
+          <p id="camErrorMsg" class="hidden mt-2.5 text-[11px] text-amber-300 leading-snug"></p>
+        </div>
       </div>
 
-      <button id="nextPageBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amber-300/25 border border-white/10 text-white flex items-center justify-center transition disabled:opacity-30" title="Next Page">
-        ▶
-      </button>
+      <!-- REAL-TIME GESTURE TELEMETRY BOX -->
+      <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono-os text-[10px] tracking-[0.14em] text-slate-400 uppercase">ACTIVE GESTURE</span>
+          <span id="telemetryZoom" class="font-mono-os text-[11px] font-semibold text-cyan-300">ZOOM 100%</span>
+        </div>
 
-      <div class="w-[1px] h-5 bg-white/15 mx-0.5 hidden sm:block"></div>
+        <div id="gestureBadge"
+          class="w-full py-2 px-3 rounded-xl bg-cyan-500/10 border border-cyan-400/30 font-mono-os text-xs font-semibold tracking-[0.1em] text-cyan-200 text-center">
+          ✊ IDLE // MOUSE READY
+        </div>
+      </div>
 
-      <button id="restartBookBtn" class="px-3 py-1.5 rounded-full bg-white/8 hover:bg-amber-300/25 text-stone-100 text-xs font-medium transition border border-white/10" title="Flip back to Front Cover">
-        🔄 Restart Book
-      </button>
-
-      <button id="newBookBtn" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-200/90 to-amber-400/90 hover:from-amber-100 hover:to-amber-300 text-stone-950 text-xs font-bold transition" title="Upload New Photos">
-        ✨ New Book
-      </button>
-
-      <button id="cleanViewBtn" class="px-3 py-1.5 rounded-full bg-white/8 hover:bg-white/20 text-stone-200 text-xs transition border border-white/10" title="Hide UI for Recording">
-        🎥 Clean View
-      </button>
-    </div>
-
-    <!-- Restore UI Button (visible only in Clean View) -->
-    <button id="restoreUiBtn" class="fixed bottom-4 right-4 z-30 w-10 h-10 rounded-full glass-panel text-amber-200 items-center justify-center text-base hover:bg-amber-300/20 transition" title="Show Controls">
-      👁
-    </button>
-  </section>
+      <!-- COMPACT VISUAL GESTURE GUIDE -->
+      <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3 flex-1 min-h-0 overflow-y-auto spatial-scroll">
+        <div class="font-mono-os text-[10px] tracking-[0.16em] text-slate-400 uppercase mb-2">GESTURE CONTROLS</div>
+        <div class="space-y-2 text-[11px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-cyan-300 font-medium">👆 Index Finger</span>
+            <span class="text-slate-400">Move Air Cursor</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-amber-300 font-medium">👌 Pinch (Thumb+Index)</span>
+            <span class="text-slate-400">Click &amp; Drag</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-violet-300 font-medium">✌️ Peace Sign + Move</span>
+            <span class="text-slate-400">Scroll Page</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-emerald-300 font-medium">👐 Two Hands Apart</span>
+            <span class="text-slate-400">Zoom In / Out</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
 
   <script>
     // =========================================================================
-    // 1. STATE & DOM REFERENCES
+    // 1. OS STATE & WEB AUDIO MICRO-SOUNDS
     // =========================================================================
-    const setupScreen = document.getElementById('setup-screen');
-    const bookStage = document.getElementById('book-stage');
-    const bookTitleInput = document.getElementById('bookTitleInput');
-    const bookSubInput = document.getElementById('bookSubInput');
-    const multiPhotoInput = document.getElementById('multiPhotoInput');
-    const thumbStripWrap = document.getElementById('thumbStripWrap');
-    const thumbStrip = document.getElementById('thumbStrip');
-    const pageCountBadge = document.getElementById('pageCountBadge');
-    const demoPhotosBtn = document.getElementById('demoPhotosBtn');
-    const createBookBtn = document.getElementById('createBookBtn');
-    const themeBtns = document.querySelectorAll('.theme-btn');
+    const osState = {
+      activeApp: 'gallery', // 'gallery' | 'map' | 'synth' | 'feed'
+      sfxEnabled: true,
+      cameraActive: false,
+      workspaceZoom: 1.0,
+      photoZoom: 1.0,
+      photoPanX: 0,
+      photoPanY: 0,
+      mapZoom: 1.35,
+      mapPanX: 0,
+      mapPanY: 0
+    };
 
-    const bookViewport = document.getElementById('bookViewport');
-    const bookSheetsRoot = document.getElementById('bookSheetsRoot');
-    const prevPageBtn = document.getElementById('prevPageBtn');
-    const nextPageBtn = document.getElementById('nextPageBtn');
-    const statusPill = document.getElementById('statusPill');
-    const restartBookBtn = document.getElementById('restartBookBtn');
-    const newBookBtn = document.getElementById('newBookBtn');
-    const cleanViewBtn = document.getElementById('cleanViewBtn');
-    const restoreUiBtn = document.getElementById('restoreUiBtn');
-
-    // Uploaded photos array: [{ id, src, caption }]
-    let photos = [];
-    let currentTheme = 'burgundy';
-
-    // 3D Book flip state
-    let sheetElements = [];
-    let totalSheets = 0; // photos.length + 1
-    let currentFlip = 0; // 0 = Front Cover, 1..N = Photo 1..N, N+1 = Back Cover
-    let isRestarting = false;
-
-    // Poetic quotes for reverse cream pages
-    const poeticQuotes = [
-      "Some moments are too precious to ever fade away.",
-      "In every photograph lives a heartbeat we get to keep forever.",
-      "Time moves forward, yet memories keep us close.",
-      "Little moments today become tomorrow’s greatest treasures.",
-      "Every chapter with you is my favorite story.",
-      "Held gently in gold, remembered with love."
-    ];
-
-    // =========================================================================
-    // 2. THEME SWITCHING
-    // =========================================================================
-    themeBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentTheme = btn.dataset.theme;
-        document.body.className = `theme-${currentTheme}`;
-        themeBtns.forEach(b => {
-          const active = b.dataset.theme === currentTheme;
-          b.classList.toggle('border-amber-300/70', active);
-          b.classList.toggle('text-amber-100', active);
-          b.classList.toggle('bg-white/5', !active);
-          b.classList.toggle('border-white/10', !active);
-          b.classList.toggle('text-stone-300', !active);
-        });
-      });
-    });
-
-    // =========================================================================
-    // 3. PROCEDURAL DEMO PHOTOS GENERATOR (4 ARTISTIC SAMPLES)
-    // =========================================================================
-    function createArtisticDemoPhoto(variant) {
-      const c = document.createElement('canvas');
-      c.width = 600;
-      c.height = 760;
-      const g = c.getContext('2d');
-
-      if (variant === 0) {
-        // Golden Sunset Horizon
-        const bg = g.createLinearGradient(0, 0, 0, 760);
-        bg.addColorStop(0, '#1e102a');
-        bg.addColorStop(0.45, '#7c2d4a');
-        bg.addColorStop(0.75, '#df7857');
-        bg.addColorStop(1, '#f8cb86');
-        g.fillStyle = bg;
-        g.fillRect(0, 0, 600, 760);
-
-        const sun = g.createRadialGradient(300, 410, 20, 300, 410, 190);
-        sun.addColorStop(0, 'rgba(255, 248, 220, 0.96)');
-        sun.addColorStop(0.4, 'rgba(255, 196, 120, 0.65)');
-        sun.addColorStop(1, 'rgba(255, 120, 90, 0)');
-        g.fillStyle = sun;
-        g.fillRect(0, 0, 600, 760);
-
-        // Mountain silhouette
-        g.fillStyle = '#180b18';
-        g.beginPath();
-        g.moveTo(0, 760);
-        g.lineTo(0, 560);
-        g.quadraticCurveTo(160, 480, 310, 545);
-        g.quadraticCurveTo(470, 465, 600, 535);
-        g.lineTo(600, 760);
-        g.closePath();
-        g.fill();
-      } else if (variant === 1) {
-        // Moonlight Ocean & Stars
-        const bg = g.createLinearGradient(0, 0, 0, 760);
-        bg.addColorStop(0, '#070e20');
-        bg.addColorStop(0.55, '#142b52');
-        bg.addColorStop(1, '#081224');
-        g.fillStyle = bg;
-        g.fillRect(0, 0, 600, 760);
-
-        // Full Moon
-        const moon = g.createRadialGradient(300, 230, 10, 300, 230, 130);
-        moon.addColorStop(0, 'rgba(245, 250, 255, 0.98)');
-        moon.addColorStop(0.35, 'rgba(180, 220, 255, 0.5)');
-        moon.addColorStop(1, 'rgba(100, 160, 255, 0)');
-        g.fillStyle = moon;
-        g.fillRect(0, 0, 600, 760);
-
-        // Shimmering reflection on water
-        for (let i = 0; i < 42; i++) {
-          const y = 470 + i * 6.5;
-          const w = 140 - i * 2.2 + Math.sin(i) * 18;
-          g.fillStyle = `rgba(210, 235, 255, ${0.35 - i * 0.007})`;
-          g.fillRect(300 - w / 2, y, w, 2.5);
-        }
-      } else if (variant === 2) {
-        // Rose Velvet Bokeh & Lantern Glow
-        const bg = g.createLinearGradient(0, 0, 600, 760);
-        bg.addColorStop(0, '#2a0c1b');
-        bg.addColorStop(0.5, '#591632');
-        bg.addColorStop(1, '#1a0710');
-        g.fillStyle = bg;
-        g.fillRect(0, 0, 600, 760);
-
-        for (let i = 0; i < 24; i++) {
-          const x = 60 + Math.random() * 480;
-          const y = 70 + Math.random() * 620;
-          const r = 24 + Math.random() * 68;
-          const orb = g.createRadialGradient(x, y, 2, x, y, r);
-          orb.addColorStop(0, 'rgba(255, 220, 180, 0.35)');
-          orb.addColorStop(1, 'rgba(255, 160, 185, 0)');
-          g.fillStyle = orb;
-          g.beginPath();
-          g.arc(x, y, r, 0, Math.PI * 2);
-          g.fill();
-        }
-      } else {
-        // Emerald Aurora Forest
-        const bg = g.createLinearGradient(0, 0, 0, 760);
-        bg.addColorStop(0, '#041412');
-        bg.addColorStop(0.5, '#0f3d33');
-        bg.addColorStop(1, '#04100d');
-        g.fillStyle = bg;
-        g.fillRect(0, 0, 600, 760);
-
-        const aurora = g.createRadialGradient(300, 290, 20, 300, 290, 290);
-        aurora.addColorStop(0, 'rgba(110, 240, 195, 0.45)');
-        aurora.addColorStop(0.55, 'rgba(235, 205, 125, 0.2)');
-        aurora.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        g.fillStyle = aurora;
-        g.fillRect(0, 0, 600, 760);
+    let uiAudioCtx = null;
+    function getUiAudio() {
+      if (!uiAudioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) uiAudioCtx = new AC();
       }
-
-      // Subtle twinkling stars
-      g.fillStyle = 'rgba(255, 248, 230, 0.75)';
-      for (let i = 0; i < 36; i++) {
-        g.beginPath();
-        g.arc(Math.random() * 600, Math.random() * 420, 1 + Math.random() * 1.5, 0, Math.PI * 2);
-        g.fill();
-      }
-
-      return c.toDataURL('image/png');
+      if (uiAudioCtx && uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
+      return uiAudioCtx;
     }
 
-    demoPhotosBtn.addEventListener('click', () => {
-      const demoCaptions = [
-        "Golden Evening Together",
-        "Under the Moonlight",
-        "Warmth & Laughter",
-        "Timeless Serenity"
-      ];
-      photos = demoCaptions.map((cap, i) => ({
-        id: Date.now() + i,
-        src: createArtisticDemoPhoto(i),
-        caption: cap
-      }));
-      renderThumbnails();
+    function playUiSound(type) {
+      if (!osState.sfxEnabled) return;
+      try {
+        const ctx = getUiAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.055);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.085);
+        } else if (type === 'switch') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.11);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.14);
+        } else if (type === 'hover') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          gain.gain.setValueAtTime(0.016, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.035);
+        }
+      } catch (e) {}
+    }
+
+    // Live Clock
+    function updateClock() {
+      const d = new Date();
+      document.getElementById('liveClock').textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // Top Bar Controls
+    const audioFxBtn = document.getElementById('audioFxBtn');
+    audioFxBtn.addEventListener('click', () => {
+      osState.sfxEnabled = !osState.sfxEnabled;
+      audioFxBtn.textContent = osState.sfxEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+      if (osState.sfxEnabled) playUiSound('click');
+    });
+
+    const cameraPanel = document.getElementById('cameraPanel');
+    document.getElementById('toggleCamPanelBtn').addEventListener('click', () => {
+      cameraPanel.classList.toggle('collapsed');
+      playUiSound('switch');
+      setTimeout(() => { resizeMapCanvas(); resizeSynthCanvas(); }, 60);
     });
 
     // =========================================================================
-    // 4. MULTI-PHOTO UPLOAD & THUMBNAIL STRIP
+    // 2. APP SWITCHER & UNIFIED ZOOM CONTROLLER
     // =========================================================================
-    multiPhotoInput.addEventListener('change', (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
+    const dockBtns = document.querySelectorAll('.dock-app-btn');
+    const appViews = {
+      gallery: document.getElementById('app-gallery'),
+      map: document.getElementById('app-map'),
+      synth: document.getElementById('app-synth'),
+      feed: document.getElementById('app-feed')
+    };
 
-      files.forEach((file, idx) => {
+    function switchApp(appName) {
+      osState.activeApp = appName;
+      Object.entries(appViews).forEach(([k, el]) => {
+        el.classList.toggle('hidden', k !== appName);
+      });
+      dockBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.app === appName);
+      });
+      playUiSound('switch');
+      if (appName === 'map') setTimeout(resizeMapCanvas, 30);
+      if (appName === 'synth') setTimeout(resizeSynthCanvas, 30);
+      updateZoomReadouts();
+    }
+
+    dockBtns.forEach(btn => {
+      btn.addEventListener('click', () => switchApp(btn.dataset.app));
+    });
+
+    const topZoomBadge = document.getElementById('topZoomBadge');
+    const telemetryZoom = document.getElementById('telemetryZoom');
+    const viewerZoomPill = document.getElementById('viewerZoomPill');
+    const photoViewerModal = document.getElementById('photoViewerModal');
+    const viewerImg = document.getElementById('viewerImg');
+
+    function isPhotoViewerOpen() {
+      return !photoViewerModal.classList.contains('hidden');
+    }
+
+    function updateZoomReadouts() {
+      let z = osState.workspaceZoom;
+      if (osState.activeApp === 'gallery' && isPhotoViewerOpen()) {
+        z = osState.photoZoom;
+      } else if (osState.activeApp === 'map') {
+        z = osState.mapZoom;
+      }
+      const pct = Math.round(z * 100);
+      topZoomBadge.textContent = `ZOOM: ${pct}%`;
+      telemetryZoom.textContent = `ZOOM ${pct}%`;
+      viewerZoomPill.textContent = `${pct}%`;
+    }
+
+    function applyZoomDelta(delta) {
+      if (osState.activeApp === 'gallery' && isPhotoViewerOpen()) {
+        osState.photoZoom = Math.max(0.8, Math.min(3.5, osState.photoZoom + delta));
+        applyPhotoTransform();
+      } else if (osState.activeApp === 'map') {
+        osState.mapZoom = Math.max(0.8, Math.min(3.5, osState.mapZoom + delta));
+      } else {
+        osState.workspaceZoom = Math.max(0.85, Math.min(1.25, osState.workspaceZoom + delta * 0.25));
+        document.getElementById('appViewport').style.transform = `scale(${osState.workspaceZoom})`;
+      }
+      updateZoomReadouts();
+    }
+
+    function setZoomAbsolute(target) {
+      if (osState.activeApp === 'gallery' && isPhotoViewerOpen()) {
+        osState.photoZoom = Math.max(0.8, Math.min(3.5, target));
+        applyPhotoTransform();
+      } else if (osState.activeApp === 'map') {
+        osState.mapZoom = Math.max(0.8, Math.min(3.5, target));
+      } else {
+        osState.workspaceZoom = Math.max(0.88, Math.min(1.18, 0.88 + ((target - 0.8) / 2.7) * 0.3));
+        document.getElementById('appViewport').style.transform = `scale(${osState.workspaceZoom})`;
+      }
+      updateZoomReadouts();
+    }
+
+    document.getElementById('dockZoomIn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(0.25); });
+    document.getElementById('dockZoomOut').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(-0.25); });
+
+    // =========================================================================
+    // 3. APP 1: 📸 SPATIAL GALLERY (8 PROCEDURAL HIGH-ART THUMBNAILS + UPLOAD)
+    // =========================================================================
+    const galleryItems = [];
+    const galleryGrid = document.getElementById('galleryGrid');
+
+    function createProceduralArt(idx) {
+      const c = document.createElement('canvas');
+      c.width = 640;
+      c.height = 480;
+      const g = c.getContext('2d');
+
+      const configs = [
+        { c1: '#0f172a', c2: '#0e7490', acc: '#22d3ee', title: 'Cyber Horizon' },
+        { c1: '#1e1b4b', c2: '#6d28d9', acc: '#f472b6', title: 'Violet Nebula' },
+        { c1: '#171717', c2: '#b45309', acc: '#fbbf24', title: 'Solar Monolith' },
+        { c1: '#042f2e', c2: '#0f766e', acc: '#34d399', title: 'Emerald Prism' },
+        { c1: '#1f1024', c2: '#9d174d', acc: '#fb7185', title: 'Crimson Eclipse' },
+        { c1: '#0c192c', c2: '#1d4ed8', acc: '#60a5fa', title: 'Glacial Arch' },
+        { c1: '#1c1917', c2: '#57534e', acc: '#e7e5e4', title: 'Obsidian Study' },
+        { c1: '#090d1a', c2: '#312e81', acc: '#a78bfa', title: 'Quantum Wave' }
+      ];
+      const cfg = configs[idx % configs.length];
+
+      const bg = g.createLinearGradient(0, 0, 640, 480);
+      bg.addColorStop(0, cfg.c1);
+      bg.addColorStop(1, cfg.c2);
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 640, 480);
+
+      // Glowing centerpiece orb / geometry
+      const rad = g.createRadialGradient(320, 230, 10, 320, 230, 220);
+      rad.addColorStop(0, cfg.acc + 'cc');
+      rad.addColorStop(0.5, cfg.acc + '33');
+      rad.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = rad;
+      g.fillRect(0, 0, 640, 480);
+
+      g.strokeStyle = 'rgba(255,255,255,0.28)';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.arc(320, 230, 85 + (idx % 3) * 22, 0, Math.PI * 2);
+      g.stroke();
+
+      g.fillStyle = 'rgba(255,255,255,0.14)';
+      g.fillRect(140, 360, 360, 2);
+
+      return { src: c.toDataURL('image/jpeg', 0.9), title: cfg.title };
+    }
+
+    for (let i = 0; i < 8; i++) {
+      galleryItems.push(createProceduralArt(i));
+    }
+
+    function renderGallery() {
+      galleryGrid.innerHTML = '';
+      galleryItems.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'spatial-card rounded-2xl overflow-hidden text-left group focus:outline-none';
+        btn.innerHTML = `
+          <div class="aspect-[4/3] w-full overflow-hidden bg-slate-950">
+            <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 pointer-events-none" />
+          </div>
+          <div class="p-2.5 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-100 truncate">${item.title}</span>
+            <span class="font-mono-os text-[10px] text-cyan-300/80">#0${idx + 1}</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => openPhotoViewer(item));
+        galleryGrid.appendChild(btn);
+      });
+    }
+    renderGallery();
+
+    document.getElementById('galleryUploadInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+      files.forEach(file => {
         const reader = new FileReader();
-        reader.onload = (ev) => {
-          photos.push({
-            id: Date.now() + Math.random() + idx,
+        reader.onload = ev => {
+          galleryItems.unshift({
             src: ev.target.result,
-            caption: `Memory #${photos.length + 1}`
+            title: file.name.replace(/\.[^/.]+$/, '').slice(0, 22)
           });
-          renderThumbnails();
+          renderGallery();
         };
         reader.readAsDataURL(file);
       });
-
-      // Reset input so user can add more photos in batches
-      multiPhotoInput.value = '';
+      e.target.value = '';
     });
 
-    function renderThumbnails() {
-      const count = photos.length;
-      pageCountBadge.textContent = `${count} ${count === 1 ? 'Page' : 'Pages'} Ready`;
-      createBookBtn.disabled = count === 0;
+    function openPhotoViewer(item) {
+      playUiSound('click');
+      osState.photoZoom = 1.0;
+      osState.photoPanX = 0;
+      osState.photoPanY = 0;
+      document.getElementById('viewerTitle').textContent = item.title;
+      viewerImg.src = item.src;
+      photoViewerModal.classList.remove('hidden');
+      applyPhotoTransform();
+      updateZoomReadouts();
+    }
 
-      if (count === 0) {
-        thumbStripWrap.classList.add('hidden');
-        thumbStrip.innerHTML = '';
+    function applyPhotoTransform() {
+      viewerImg.style.transform = `translate3d(${osState.photoPanX}px, ${osState.photoPanY}px, 0) scale(${osState.photoZoom})`;
+    }
+
+    document.getElementById('closeViewerBtn').addEventListener('click', () => {
+      playUiSound('click');
+      photoViewerModal.classList.add('hidden');
+      updateZoomReadouts();
+    });
+    document.getElementById('viewerZoomInBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(0.3); });
+    document.getElementById('viewerZoomOutBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(-0.3); });
+    document.getElementById('viewerResetBtn').addEventListener('click', () => {
+      playUiSound('click');
+      osState.photoZoom = 1.0; osState.photoPanX = 0; osState.photoPanY = 0;
+      applyPhotoTransform(); updateZoomReadouts();
+    });
+
+    // Mouse pan & wheel zoom inside Photo Viewer
+    const viewerStage = document.getElementById('viewerStage');
+    let viewerDragging = false, vLastX = 0, vLastY = 0;
+    viewerStage.addEventListener('mousedown', e => { viewerDragging = true; vLastX = e.clientX; vLastY = e.clientY; });
+    window.addEventListener('mousemove', e => {
+      if (!viewerDragging) return;
+      osState.photoPanX += e.clientX - vLastX;
+      osState.photoPanY += e.clientY - vLastY;
+      vLastX = e.clientX; vLastY = e.clientY;
+      applyPhotoTransform();
+    });
+    window.addEventListener('mouseup', () => { viewerDragging = false; });
+    viewerStage.addEventListener('wheel', e => {
+      e.preventDefault();
+      applyZoomDelta(e.deltaY < 0 ? 0.15 : -0.15);
+    }, { passive: false });
+
+    // =========================================================================
+    // 4. APP 2: 🗺️ HOLO-MAP (INTERACTIVE VECTOR RADAR / CITY MAP)
+    // =========================================================================
+    const mapContainer = document.getElementById('mapContainer');
+    const mapCanvas = document.getElementById('mapCanvas');
+    const mapCtx = mapCanvas.getContext('2d');
+    const poiInfoCard = document.getElementById('poiInfoCard');
+
+    const mapPois = [
+      { x: -130, y: -70, sector: 'SECTOR 01', name: 'Quantum Spire', desc: 'Central neural relay tower broadcasting low-latency spatial telemetry.' },
+      { x: 110, y: -95, sector: 'SECTOR 02', name: 'Aether Observatory', desc: 'Deep-space optical array and atmospheric aurora monitoring hub.' },
+      { x: 145, y: 85, sector: 'SECTOR 03', name: 'Synth Harbor', desc: 'Autonomous waterfront district powered by harmonic tidal grids.' },
+      { x: -115, y: 105, sector: 'SECTOR 04', name: 'Obsidian Labs', desc: 'Next-generation gesture interface and holographic optics foundry.' }
+    ];
+
+    function resizeMapCanvas() {
+      const rect = mapContainer.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      mapCanvas.width = Math.floor(rect.width * dpr);
+      mapCanvas.height = Math.floor(rect.height * dpr);
+      mapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawHoloMap(t) {
+      if (osState.activeApp !== 'map') return;
+      const w = mapContainer.clientWidth;
+      const h = mapContainer.clientHeight;
+      if (!w || !h) return;
+
+      mapCtx.clearRect(0, 0, w, h);
+      mapCtx.fillStyle = '#040812';
+      mapCtx.fillRect(0, 0, w, h);
+
+      mapCtx.save();
+      mapCtx.translate(w / 2 + osState.mapPanX, h / 2 + osState.mapPanY);
+      mapCtx.scale(osState.mapZoom, osState.mapZoom);
+
+      // Neon Grid Lines
+      mapCtx.strokeStyle = 'rgba(34, 211, 238, 0.08)';
+      mapCtx.lineWidth = 1 / osState.mapZoom;
+      for (let gx = -500; gx <= 500; gx += 40) {
+        mapCtx.beginPath(); mapCtx.moveTo(gx, -400); mapCtx.lineTo(gx, 400); mapCtx.stroke();
+      }
+      for (let gy = -400; gy <= 400; gy += 40) {
+        mapCtx.beginPath(); mapCtx.moveTo(-500, gy); mapCtx.lineTo(500, gy); mapCtx.stroke();
+      }
+
+      // Radar Concentric Rings
+      [80, 160, 240, 320].forEach(r => {
+        mapCtx.strokeStyle = 'rgba(34, 211, 238, 0.16)';
+        mapCtx.beginPath();
+        mapCtx.arc(0, 0, r, 0, Math.PI * 2);
+        mapCtx.stroke();
+      });
+
+      // Sweeping Radar Beam
+      const sweepAngle = (t * 0.7) % (Math.PI * 2);
+      mapCtx.fillStyle = 'rgba(34, 211, 238, 0.06)';
+      mapCtx.beginPath();
+      mapCtx.moveTo(0, 0);
+      mapCtx.arc(0, 0, 320, sweepAngle, sweepAngle + 0.45);
+      mapCtx.closePath();
+      mapCtx.fill();
+
+      // Glowing Neon Arterial Roads connecting POIs
+      mapCtx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+      mapCtx.lineWidth = 2 / osState.mapZoom;
+      mapCtx.beginPath();
+      mapPois.forEach((p, idx) => {
+        const next = mapPois[(idx + 1) % mapPois.length];
+        mapCtx.moveTo(p.x, p.y);
+        mapCtx.lineTo(next.x, next.y);
+      });
+      mapCtx.stroke();
+
+      // Draw Clickable POIs
+      mapPois.forEach(p => {
+        const pulse = 7 + Math.sin(t * 4) * 2.5;
+        mapCtx.fillStyle = 'rgba(34, 211, 238, 0.22)';
+        mapCtx.beginPath(); mapCtx.arc(p.x, p.y, pulse * 1.6, 0, Math.PI * 2); mapCtx.fill();
+
+        mapCtx.fillStyle = '#22d3ee';
+        mapCtx.beginPath(); mapCtx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); mapCtx.fill();
+
+        mapCtx.fillStyle = '#f8fafc';
+        mapCtx.font = `600 ${Math.max(9, 11 / Math.sqrt(osState.mapZoom))}px "JetBrains Mono", monospace`;
+        mapCtx.fillText(p.name, p.x + 11, p.y + 4);
+      });
+
+      mapCtx.restore();
+    }
+
+    function checkMapPoiClick(clientX, clientY) {
+      const rect = mapCanvas.getBoundingClientRect();
+      const mx = (clientX - rect.left - rect.width / 2 - osState.mapPanX) / osState.mapZoom;
+      const my = (clientY - rect.top - rect.height / 2 - osState.mapPanY) / osState.mapZoom;
+
+      for (const p of mapPois) {
+        if (Math.hypot(mx - p.x, my - p.y) < 22) {
+          document.getElementById('poiSectorTag').textContent = p.sector;
+          document.getElementById('poiTitle').textContent = p.name;
+          document.getElementById('poiDesc').textContent = p.desc;
+          poiInfoCard.classList.remove('hidden');
+          playUiSound('click');
+          return true;
+        }
+      }
+      return false;
+    }
+
+    let mapDragging = false, mapMoved = false, mLastX = 0, mLastY = 0;
+    mapContainer.addEventListener('mousedown', e => {
+      if (e.target.closest('#poiInfoCard')) return;
+      mapDragging = true; mapMoved = false; mLastX = e.clientX; mLastY = e.clientY;
+    });
+    window.addEventListener('mousemove', e => {
+      if (!mapDragging) return;
+      const dx = e.clientX - mLastX, dy = e.clientY - mLastY;
+      if (Math.hypot(dx, dy) > 3) mapMoved = true;
+      osState.mapPanX += dx; osState.mapPanY += dy;
+      mLastX = e.clientX; mLastY = e.clientY;
+    });
+    window.addEventListener('mouseup', e => {
+      if (mapDragging && !mapMoved) checkMapPoiClick(e.clientX, e.clientY);
+      mapDragging = false;
+    });
+    mapContainer.addEventListener('wheel', e => {
+      e.preventDefault();
+      applyZoomDelta(e.deltaY < 0 ? 0.16 : -0.16);
+    }, { passive: false });
+
+    document.getElementById('closePoiBtn').addEventListener('click', () => poiInfoCard.classList.add('hidden'));
+    document.getElementById('mapZoomInBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(0.3); });
+    document.getElementById('mapZoomOutBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(-0.3); });
+    document.getElementById('mapResetBtn').addEventListener('click', () => {
+      playUiSound('click'); osState.mapZoom = 1.35; osState.mapPanX = 0; osState.mapPanY = 0; updateZoomReadouts();
+    });
+
+    // =========================================================================
+    // 5. APP 3: 🎵 AIR-WAVE SYNTH (PROCEDURAL WEB AUDIO DECK)
+    // =========================================================================
+    const synthCanvas = document.getElementById('synthCanvas');
+    const synthCtx = synthCanvas.getContext('2d');
+    const synthPlayBtn = document.getElementById('synthPlayBtn');
+    const synthStateBadge = document.getElementById('synthStateBadge');
+    const synthVolSlider = document.getElementById('synthVolSlider');
+    const synthFilterSlider = document.getElementById('synthFilterSlider');
+    const trackBtns = document.querySelectorAll('.synth-track-btn');
+
+    let synthPlaying = false;
+    let currentTrack = 0;
+    let synthStepTimer = null;
+    let synthMasterGain = null;
+    let synthFilterNode = null;
+    let synthAnalyser = null;
+    let synthFreqData = null;
+
+    const synthTracks = [
+      { tempo: 520, chords: [[220, 261.6, 329.6], [174.6, 220, 261.6], [196, 246.9, 293.7], [164.8, 220, 261.6]] },
+      { tempo: 420, chords: [[261.6, 329.6, 392], [293.7, 349.2, 440], [220, 261.6, 329.6], [196, 246.9, 392]] },
+      { tempo: 340, chords: [[146.8, 220, 293.7], [164.8, 246.9, 329.6], [174.6, 261.6, 349.2], [196, 293.7, 392]] }
+    ];
+    let chordIdx = 0;
+
+    function resizeSynthCanvas() {
+      const rect = synthCanvas.parentElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      synthCanvas.width = Math.floor(rect.width * dpr);
+      synthCanvas.height = Math.floor(rect.height * dpr);
+      synthCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function ensureSynthGraph() {
+      const ctx = getUiAudio();
+      if (!ctx || synthMasterGain) return;
+      synthMasterGain = ctx.createGain();
+      synthMasterGain.gain.value = (synthVolSlider.value / 100) * 0.25;
+
+      synthFilterNode = ctx.createBiquadFilter();
+      synthFilterNode.type = 'lowpass';
+      synthFilterNode.frequency.value = Number(synthFilterSlider.value);
+
+      synthAnalyser = ctx.createAnalyser();
+      synthAnalyser.fftSize = 64;
+      synthFreqData = new Uint8Array(synthAnalyser.frequencyBinCount);
+
+      synthFilterNode.connect(synthMasterGain);
+      synthMasterGain.connect(synthAnalyser);
+      synthAnalyser.connect(ctx.destination);
+    }
+
+    function triggerSynthStep() {
+      if (!synthPlaying) return;
+      const ctx = getUiAudio();
+      ensureSynthGraph();
+      if (!ctx || !synthFilterNode) return;
+
+      const track = synthTracks[currentTrack];
+      const notes = track.chords[chordIdx % track.chords.length];
+      chordIdx++;
+      const now = ctx.currentTime;
+
+      notes.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = i === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(f, now);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.28, now + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+        osc.connect(g);
+        g.connect(synthFilterNode);
+        osc.start(now);
+        osc.stop(now + 1.45);
+      });
+    }
+
+    function toggleSynth() {
+      synthPlaying = !synthPlaying;
+      synthPlayBtn.textContent = synthPlaying ? '⏸ Pause Deck' : '▶ Play Deck';
+      synthStateBadge.textContent = synthPlaying ? 'PLAYING' : 'STANDBY';
+      synthStateBadge.classList.toggle('text-emerald-300', synthPlaying);
+      clearInterval(synthStepTimer);
+      if (synthPlaying) {
+        triggerSynthStep();
+        synthStepTimer = setInterval(triggerSynthStep, synthTracks[currentTrack].tempo * 2);
+      }
+    }
+
+    synthPlayBtn.addEventListener('click', toggleSynth);
+    trackBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTrack = Number(btn.dataset.track);
+        trackBtns.forEach(b => b.classList.toggle('border-cyan-400/60', Number(b.dataset.track) === currentTrack));
+        playUiSound('click');
+        if (synthPlaying) {
+          clearInterval(synthStepTimer);
+          triggerSynthStep();
+          synthStepTimer = setInterval(triggerSynthStep, synthTracks[currentTrack].tempo * 2);
+        }
+      });
+    });
+
+    synthVolSlider.addEventListener('input', () => {
+      document.getElementById('volVal').textContent = `${synthVolSlider.value}%`;
+      if (synthMasterGain) synthMasterGain.gain.value = (synthVolSlider.value / 100) * 0.25;
+    });
+    synthFilterSlider.addEventListener('input', () => {
+      document.getElementById('filterVal').textContent = `${synthFilterSlider.value} Hz`;
+      if (synthFilterNode) synthFilterNode.frequency.value = Number(synthFilterSlider.value);
+    });
+
+    function drawSynthVisualizer(t) {
+      if (osState.activeApp !== 'synth') return;
+      const w = synthCanvas.parentElement.clientWidth;
+      const h = synthCanvas.parentElement.clientHeight;
+      if (!w || !h) return;
+
+      synthCtx.clearRect(0, 0, w, h);
+      const bars = 28;
+      const barW = (w - 40) / bars;
+
+      if (synthAnalyser && synthPlaying) {
+        synthAnalyser.getByteFrequencyData(synthFreqData);
+      }
+
+      for (let i = 0; i < bars; i++) {
+        let val = synthPlaying && synthFreqData
+          ? synthFreqData[i % synthFreqData.length] / 255
+          : (0.12 + 0.08 * Math.sin(t * 2.5 + i * 0.4));
+        const bh = Math.max(6, val * (h - 36));
+        const x = 20 + i * barW;
+        const y = h - bh - 12;
+
+        const grad = synthCtx.createLinearGradient(x, y, x, h);
+        grad.addColorStop(0, '#22d3ee');
+        grad.addColorStop(1, '#a78bfa');
+        synthCtx.fillStyle = grad;
+        synthCtx.fillRect(x + 2, y, barW - 5, bh);
+      }
+    }
+
+    // =========================================================================
+    // 6. APP 4: 📰 PULSE FEED (HAND-SCROLLING SHOWCASE)
+    // =========================================================================
+    const feedStories = [
+      { tag: 'SPATIAL COMPUTING', title: 'Zero-Touch Interfaces Replace Traditional Cursors', body: 'Optical hand-tracking models now run at 60fps directly inside web browsers, enabling natural pinch, scroll, and two-hand zoom gestures without wearables.' },
+      { tag: 'INDUSTRIAL DESIGN', title: 'Obsidian Glass & Micro-Telemetry Aesthetics', body: 'Dark-glass spatial desktops reduce eye fatigue while keeping high-contrast neon indicators crisp and immediately legible.' },
+      { tag: 'AUDIO ENGINEERING', title: 'Procedural Web Audio Synthesizers in Real Time', body: 'By generating harmonic oscillators and resonant low-pass filters directly in JavaScript, web apps deliver studio-grade ambience with zero external audio downloads.' },
+      { tag: 'COMPUTER VISION', title: '21-Landmark Hand Skeletons at Sub-16ms Latency', body: 'Real-time landmark estimation separates index-finger pointing, thumb-index pinching, and two-finger scroll postures cleanly across varied lighting.' },
+      { tag: 'GRAPHICS', title: 'Canvas Vector Radar & Hardware-Accelerated Panning', body: 'High-DPI HTML5 Canvas pipelines allow razor-sharp vector maps and smooth 3.5x zoom transformations on both desktop and mobile devices.' },
+      { tag: 'INTERACTION', title: 'Why Exponential Smoothing Makes Air Cursors Feel Effortless', body: 'Applying frame-rate-independent lerp damping eliminates micro-tremors from raw camera coordinates while preserving snappy responsiveness.' }
+    ];
+
+    const feedList = document.getElementById('feedList');
+    feedStories.forEach((st, idx) => {
+      const card = document.createElement('article');
+      card.className = 'spatial-card rounded-2xl p-4 sm:p-5';
+      card.innerHTML = `
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="font-mono-os text-[10px] tracking-[0.16em] text-cyan-300">${st.tag}</span>
+          <span class="font-mono-os text-[10px] text-slate-500">0${idx + 1}</span>
+        </div>
+        <h3 class="text-sm sm:text-base font-semibold text-white mb-1.5">${st.title}</h3>
+        <p class="feed-body text-xs text-slate-300/80 leading-relaxed line-clamp-2">${st.body}</p>
+        <div class="mt-3.5 pt-3 border-t border-white/10 flex items-center gap-2">
+          <button type="button" class="like-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-xs text-slate-300 transition">♡ Like</button>
+          <button type="button" class="save-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-amber-500/20 text-xs text-slate-300 transition">☆ Save</button>
+          <button type="button" class="expand-btn ml-auto px-3 py-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 text-xs text-cyan-200 transition">Expand ▾</button>
+        </div>
+      `;
+
+      const likeBtn = card.querySelector('.like-btn');
+      likeBtn.addEventListener('click', () => {
+        playUiSound('click');
+        const liked = likeBtn.classList.toggle('text-rose-300');
+        likeBtn.classList.toggle('bg-rose-500/20', liked);
+        likeBtn.textContent = liked ? '♥ Liked' : '♡ Like';
+      });
+
+      const saveBtn = card.querySelector('.save-btn');
+      saveBtn.addEventListener('click', () => {
+        playUiSound('click');
+        const saved = saveBtn.classList.toggle('text-amber-300');
+        saveBtn.classList.toggle('bg-amber-500/20', saved);
+        saveBtn.textContent = saved ? '★ Saved' : '☆ Save';
+      });
+
+      const expandBtn = card.querySelector('.expand-btn');
+      const bodyEl = card.querySelector('.feed-body');
+      expandBtn.addEventListener('click', () => {
+        playUiSound('click');
+        const expanded = !bodyEl.classList.toggle('line-clamp-2');
+        expandBtn.textContent = expanded ? 'Collapse ▴' : 'Expand ▾';
+      });
+
+      feedList.appendChild(card);
+    });
+
+    // =========================================================================
+    // 7. MEDIAPIPE HANDS + LIVE MIRRORED FACE/HAND VIDEO + AIR CURSOR ENGINE
+    // =========================================================================
+    const webcamVideo = document.getElementById('webcamVideo');
+    const skeletonCanvas = document.getElementById('skeletonCanvas');
+    const skelCtx = skeletonCanvas.getContext('2d');
+    const allowCameraBtn = document.getElementById('allowCameraBtn');
+    const stopCamBtn = document.getElementById('stopCamBtn');
+    const camPromptOverlay = document.getElementById('camPromptOverlay');
+    const camLiveBadge = document.getElementById('camLiveBadge');
+    const camErrorMsg = document.getElementById('camErrorMsg');
+    const camLed = document.getElementById('camLed');
+    const topModeBadge = document.getElementById('topModeBadge');
+    const gestureBadge = document.getElementById('gestureBadge');
+
+    const airCursor = document.getElementById('airCursor');
+    const airCursorTag = document.getElementById('airCursorTag');
+
+    let mpHands = null;
+    let mpCamera = null;
+    let mediaStream = null;
+
+    // Air Cursor & Gesture State
+    const hand = {
+      x: window.innerWidth / 2,
+      y: window.innerHeight / 2,
+      targetX: window.innerWidth / 2,
+      targetY: window.innerHeight / 2,
+      visible: false,
+      isPinching: false,
+      wasPinching: false,
+      dragTarget: null,
+      lastDragX: 0,
+      lastDragY: 0,
+      lastScrollY: null,
+      hoveredEl: null
+    };
+
+    const HAND_CONNECTIONS = [
+      [0,1],[1,2],[2,3],[3,4],
+      [0,5],[5,6],[6,7],[7,8],
+      [5,9],[9,10],[10,11],[11,12],
+      [9,13],[13,14],[14,15],[15,16],
+      [13,17],[17,18],[18,19],[19,20],[0,17]
+    ];
+
+    function setGestureUI(text) {
+      gestureBadge.textContent = text;
+    }
+
+    function drawSkeletonOnVideo(multiLandmarks) {
+      const cw = skeletonCanvas.width;
+      const ch = skeletonCanvas.height;
+      skelCtx.clearRect(0, 0, cw, ch);
+      if (!multiLandmarks || !multiLandmarks.length) return;
+
+      multiLandmarks.forEach((lm, hIdx) => {
+        skelCtx.strokeStyle = hIdx === 0 ? '#22d3ee' : '#a78bfa';
+        skelCtx.lineWidth = 2;
+        skelCtx.shadowBlur = 8;
+        skelCtx.shadowColor = skelCtx.strokeStyle;
+
+        HAND_CONNECTIONS.forEach(([a, b]) => {
+          skelCtx.beginPath();
+          skelCtx.moveTo((1 - lm[a].x) * cw, lm[a].y * ch);
+          skelCtx.lineTo((1 - lm[b].x) * cw, lm[b].y * ch);
+          skelCtx.stroke();
+        });
+
+        skelCtx.fillStyle = '#ffffff';
+        for (let i = 0; i < lm.length; i++) {
+          skelCtx.beginPath();
+          skelCtx.arc((1 - lm[i].x) * cw, lm[i].y * ch, i === 8 || i === 4 ? 3.5 : 2.2, 0, Math.PI * 2);
+          skelCtx.fill();
+        }
+      });
+
+      // Glowing 2-Hand Zoom Beam
+      if (multiLandmarks.length === 2) {
+        const p1 = multiLandmarks[0][9];
+        const p2 = multiLandmarks[1][9];
+        const x1 = (1 - p1.x) * cw, y1 = p1.y * ch;
+        const x2 = (1 - p2.x) * cw, y2 = p2.y * ch;
+        skelCtx.strokeStyle = '#34d399';
+        skelCtx.lineWidth = 2.6;
+        skelCtx.shadowBlur = 12;
+        skelCtx.shadowColor = '#34d399';
+        skelCtx.beginPath();
+        skelCtx.moveTo(x1, y1);
+        skelCtx.lineTo(x2, y2);
+        skelCtx.stroke();
+      }
+      skelCtx.shadowBlur = 0;
+    }
+
+    function getActiveScrollContainer() {
+      if (osState.activeApp === 'gallery' && !isPhotoViewerOpen()) return document.getElementById('galleryScroll');
+      if (osState.activeApp === 'feed') return document.getElementById('feedScroll');
+      return null;
+    }
+
+    function onHandResults(results) {
+      if (!osState.cameraActive) return;
+      const hands = results.multiHandLandmarks || [];
+      drawSkeletonOnVideo(hands);
+
+      if (hands.length === 0) {
+        hand.visible = false;
+        hand.isPinching = false;
+        hand.wasPinching = false;
+        hand.dragTarget = null;
+        hand.lastScrollY = null;
+        airCursor.classList.remove('visible', 'pinching', 'scrolling');
+        setGestureUI('✊ IDLE // SHOW HAND');
         return;
       }
 
-      thumbStripWrap.classList.remove('hidden');
-      thumbStrip.innerHTML = '';
+      // 2-HAND ZOOM IN / ZOOM OUT
+      if (hands.length === 2) {
+        hand.visible = false;
+        hand.isPinching = false;
+        hand.lastScrollY = null;
+        airCursor.classList.remove('visible');
 
-      photos.forEach((item, index) => {
-        const card = document.createElement('div');
-        card.className = 'relative flex-shrink-0 w-28 bg-white/5 border border-amber-200/20 rounded-xl p-1.5 flex flex-col gap-1.5';
+        const p1 = hands[0][9];
+        const p2 = hands[1][9];
+        const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+        const mappedZoom = Math.max(0.8, Math.min(3.5, 0.8 + ((dist - 0.16) / 0.52) * 2.7));
+        setZoomAbsolute(mappedZoom);
+        setGestureUI('👐 2-HAND ZOOM');
+        return;
+      }
 
-        const imgWrap = document.createElement('div');
-        imgWrap.className = 'relative w-full h-24 rounded-lg overflow-hidden bg-black/40';
+      // 1-HAND CONTROLS (MOVE, PINCH CLICK/DRAG, PEACE-SIGN SCROLL)
+      const lm = hands[0];
+      hand.visible = true;
+      airCursor.classList.add('visible');
 
-        const img = document.createElement('img');
-        img.src = item.src;
-        img.alt = `Photo ${index + 1}`;
-        img.className = 'w-full h-full object-cover';
+      // Mirrored Index Finger Tip (landmark 8)
+      hand.targetX = (1 - lm[8].x) * window.innerWidth;
+      hand.targetY = lm[8].y * window.innerHeight;
 
-        const removeBtn = document.createElement('button');
-        removeBtn.type = 'button';
-        removeBtn.textContent = '×';
-        removeBtn.title = 'Remove photo';
-        removeBtn.className = 'absolute top-1 right-1 w-5 h-5 rounded-full bg-black/75 hover:bg-rose-600 text-white text-xs flex items-center justify-center transition';
-        removeBtn.addEventListener('click', () => {
-          photos.splice(index, 1);
-          renderThumbnails();
-        });
+      const dist = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
+      const pinchDist = dist(4, 8);
+      const indexOpen = dist(8, 0) > dist(6, 0) * 1.1;
+      const middleOpen = dist(12, 0) > dist(10, 0) * 1.1;
+      const ringOpen = dist(16, 0) > dist(14, 0) * 1.1;
+      const pinkyOpen = dist(20, 0) > dist(18, 0) * 1.1;
 
-        const numTag = document.createElement('span');
-        numTag.textContent = `#${index + 1}`;
-        numTag.className = 'absolute bottom-1 left-1 text-[9px] bg-black/70 text-amber-200 px-1.5 py-0.5 rounded';
+      const isPeaceScroll = indexOpen && middleOpen && !ringOpen && !pinkyOpen && pinchDist > 0.065;
+      const isPinch = pinchDist < 0.055;
 
-        imgWrap.appendChild(img);
-        imgWrap.appendChild(removeBtn);
-        imgWrap.appendChild(numTag);
+      if (isPeaceScroll) {
+        airCursor.classList.add('scrolling');
+        airCursor.classList.remove('pinching');
+        airCursorTag.classList.remove('hidden');
+        hand.isPinching = false;
+        hand.dragTarget = null;
+        setGestureUI('✌️ HAND SCROLL');
 
-        const capInput = document.createElement('input');
-        capInput.type = 'text';
-        capInput.value = item.caption;
-        capInput.maxLength = 34;
-        capInput.placeholder = 'Caption...';
-        capInput.className = 'w-full bg-black/30 border border-white/10 rounded-md px-1.5 py-1 text-[10px] text-amber-50 outline-none focus:border-amber-300';
-        capInput.addEventListener('input', (ev) => {
-          item.caption = ev.target.value;
-        });
-
-        card.appendChild(imgWrap);
-        card.appendChild(capInput);
-        thumbStrip.appendChild(card);
-      });
-    }
-
-    // =========================================================================
-    // 5. BUILD DYNAMIC 3D BOOK SHEETS
-    // =========================================================================
-    function build3DBook() {
-      bookSheetsRoot.innerHTML = '';
-      sheetElements = [];
-
-      const title = bookTitleInput.value.trim() || 'Our Precious Memories';
-      const subtitle = bookSubInput.value.trim() || 'Forever in my heart';
-      const N = photos.length;
-      totalSheets = N + 1;
-      currentFlip = 0;
-
-      for (let i = 0; i < totalSheets; i++) {
-        const sheet = document.createElement('div');
-        sheet.className = 'book-sheet';
-        sheet.dataset.index = i;
-
-        // ---------------- FRONT FACE OF SHEET i ----------------
-        const front = document.createElement('div');
-        if (i === 0) {
-          // Sheet 0 Front = Luxury Hardcover Front Cover
-          front.className = 'sheet-face sheet-front hardcover-face';
-          front.innerHTML = `
-            <div class="hardcover-sheen"></div>
-            <div class="spine-groove"></div>
-            <div class="foil-border-outer"></div>
-            <div class="foil-border-inner"></div>
-            <div class="relative z-10 px-3">
-              <div class="text-[9px] sm:text-[10px] uppercase tracking-[4px] text-amber-200/75 mb-3">Keepsake Edition</div>
-              <h2 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-amber-100 leading-tight mb-3 break-words">${escapeHTML(title)}</h2>
-              <div class="flex items-center justify-center gap-2 my-3 text-amber-300/75">
-                <span class="w-8 h-[1px] bg-amber-300/50"></span>
-                <span class="text-sm">✦</span>
-                <span class="w-8 h-[1px] bg-amber-300/50"></span>
-              </div>
-              <p class="font-serif-luxury italic text-sm sm:text-base text-amber-100/80">${escapeHTML(subtitle)}</p>
-              <div class="mt-6 text-[10px] tracking-[2.5px] uppercase text-amber-200/50">${N} ${N === 1 ? 'Memory' : 'Memories'}</div>
-            </div>
-          `;
-        } else {
-          // Sheet i Front (i = 1..N) = Framed Photo i-1
-          const photo = photos[i - 1];
-          front.className = 'sheet-face sheet-front paper-face';
-          front.innerHTML = `
-            <div class="w-full flex items-center justify-between text-[9px] sm:text-[10px] uppercase tracking-[2px] text-amber-900/55 px-1">
-              <span>Memory</span>
-              <span>${i} / ${N}</span>
-            </div>
-            <div class="photo-mat">
-              <div class="gold-corner gc-tl"></div>
-              <div class="gold-corner gc-tr"></div>
-              <div class="gold-corner gc-bl"></div>
-              <div class="gold-corner gc-br"></div>
-              <img src="${photo.src}" alt="Memory ${i}" />
-            </div>
-            <div class="text-center w-full px-2">
-              <div class="font-handwriting text-lg sm:text-xl text-stone-800 leading-tight truncate">${escapeHTML(photo.caption || `Memory #${i}`)}</div>
-            </div>
-          `;
+        const scroller = getActiveScrollContainer();
+        if (scroller && hand.lastScrollY !== null) {
+          const dy = (lm[8].y - hand.lastScrollY) * window.innerHeight * 2.2;
+          scroller.scrollTop += dy;
         }
+        hand.lastScrollY = lm[8].y;
+        return;
+      }
 
-        // ---------------- BACK FACE OF SHEET i ----------------
-        const back = document.createElement('div');
-        if (i === 0) {
-          // Sheet 0 Back = Inner Front Endpaper (Dedication)
-          back.className = 'sheet-face sheet-back paper-face';
-          back.innerHTML = `
-            <div class="text-[9px] uppercase tracking-[3px] text-amber-900/50">Dedicated To</div>
-            <div class="text-center px-3">
-              <div class="text-amber-700/70 text-xl mb-2">❦</div>
-              <h3 class="font-serif-luxury text-xl sm:text-2xl font-bold text-stone-800 leading-snug mb-3">${escapeHTML(title)}</h3>
-              <div class="w-10 h-[1px] bg-amber-800/35 mx-auto mb-3"></div>
-              <p class="font-serif-luxury italic text-sm sm:text-base text-stone-700 leading-relaxed">${escapeHTML(subtitle)}</p>
-            </div>
-            <div class="text-[9px] uppercase tracking-[2px] text-amber-900/45">Chapter I</div>
-          `;
-        } else if (i === totalSheets - 1) {
-          // Final Sheet Back = Luxury Hardcover BACK COVER ("book ka piche wala")
-          back.className = 'sheet-face sheet-back hardcover-face';
-          back.innerHTML = `
-            <div class="hardcover-sheen"></div>
-            <div class="spine-groove"></div>
-            <div class="foil-border-outer"></div>
-            <div class="foil-border-inner"></div>
-            <div class="relative z-10 px-4 flex flex-col items-center">
-              <div class="w-14 h-14 rounded-full border border-amber-300/50 bg-amber-300/10 flex items-center justify-center text-amber-200 text-2xl mb-4 shadow-lg">
-                ✦
-              </div>
-              <div class="text-[10px] uppercase tracking-[4px] text-amber-200/75 mb-2">The End</div>
-              <h3 class="font-serif-luxury text-2xl sm:text-3xl font-semibold text-amber-100 mb-2">Forever Cherished</h3>
-              <div class="w-12 h-[1px] bg-amber-300/45 my-2"></div>
-              <p class="font-serif-luxury italic text-xs sm:text-sm text-amber-100/70 max-w-[200px]">
-                ${escapeHTML(title)}
-              </p>
-              <div class="mt-6 text-[9px] tracking-[3px] uppercase text-amber-200/45">Velvet Keepsake</div>
-            </div>
-          `;
-        } else {
-          // Middle Sheet Back = Warm Cream Paper with Poetic Quote
-          const quote = poeticQuotes[(i - 1) % poeticQuotes.length];
-          back.className = 'sheet-face sheet-back paper-face';
-          back.innerHTML = `
-            <div class="text-[9px] uppercase tracking-[2.5px] text-amber-900/45">Notes</div>
-            <div class="text-center px-4">
-              <div class="text-amber-700/60 text-lg mb-3">✦</div>
-              <p class="font-serif-luxury italic text-sm sm:text-base text-stone-700 leading-relaxed">"${quote}"</p>
-              <div class="w-8 h-[1px] bg-amber-800/30 mx-auto mt-4"></div>
-            </div>
-            <div class="text-[10px] font-serif-luxury text-amber-900/50">— ${i} —</div>
-          `;
-        }
+      hand.lastScrollY = null;
+      airCursor.classList.remove('scrolling');
+      airCursorTag.classList.add('hidden');
 
-        // Click on sheet: if unflipped, flip forward; if flipped, flip backward
-        sheet.addEventListener('click', () => {
-          if (isRestarting) return;
-          if (sheet.classList.contains('flipped')) {
-            flipPrev();
-          } else {
-            flipNext();
+      hand.isPinching = isPinch;
+      airCursor.classList.toggle('pinching', isPinch);
+
+      if (isPinch) {
+        setGestureUI('👌 PINCH CLICK / DRAG');
+        if (!hand.wasPinching) {
+          // Pinch Start: Trigger click or start drag
+          const el = document.elementFromPoint(hand.x, hand.y);
+          hand.lastDragX = hand.x;
+          hand.lastDragY = hand.y;
+          if (el) {
+            if (el.tagName === 'INPUT' && el.type === 'range') {
+              hand.dragTarget = el;
+            } else if (el.closest('#mapContainer') && !el.closest('#poiInfoCard')) {
+              if (!checkMapPoiClick(hand.x, hand.y)) hand.dragTarget = 'map';
+            } else if (el.closest('#viewerStage')) {
+              hand.dragTarget = 'photo';
+            } else {
+              const clickable = el.closest('button, label, .spatial-card');
+              if (clickable) clickable.click();
+              else el.click();
+            }
           }
+        } else if (hand.dragTarget) {
+          // Pinch Hold: Drag Map, Photo, or Slider
+          const dx = hand.x - hand.lastDragX;
+          const dy = hand.y - hand.lastDragY;
+          hand.lastDragX = hand.x;
+          hand.lastDragY = hand.y;
+
+          if (hand.dragTarget === 'map') {
+            osState.mapPanX += dx * 1.25;
+            osState.mapPanY += dy * 1.25;
+          } else if (hand.dragTarget === 'photo') {
+            osState.photoPanX += dx * 1.25;
+            osState.photoPanY += dy * 1.25;
+            applyPhotoTransform();
+          } else if (hand.dragTarget.tagName === 'INPUT') {
+            const rect = hand.dragTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (hand.x - rect.left) / rect.width));
+            const min = Number(hand.dragTarget.min), max = Number(hand.dragTarget.max);
+            hand.dragTarget.value = min + ratio * (max - min);
+            hand.dragTarget.dispatchEvent(new Event('input'));
+          }
+        }
+      } else {
+        hand.dragTarget = null;
+        setGestureUI(indexOpen ? '👆 MOVE CURSOR' : '✊ IDLE');
+      }
+
+      hand.wasPinching = isPinch;
+    }
+
+    async function startCamera() {
+      allowCameraBtn.textContent = '⏳ Starting Camera...';
+      camErrorMsg.classList.add('hidden');
+      try {
+        if (typeof Hands === 'undefined' || typeof Camera === 'undefined') {
+          throw new Error('MediaPipe Hands is still loading. Please retry in a second.');
+        }
+
+        if (!mpHands) {
+          mpHands = new Hands({
+            locateFile: file => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+          });
+          mpHands.setOptions({
+            maxNumHands: 2,
+            modelComplexity: 1,
+            minDetectionConfidence: 0.7,
+            minTrackingConfidence: 0.65
+          });
+          mpHands.onResults(onHandResults);
+        }
+
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { width: 640, height: 480, facingMode: 'user' }
+        });
+        webcamVideo.srcObject = mediaStream;
+        await webcamVideo.play();
+
+        skeletonCanvas.width = 320;
+        skeletonCanvas.height = 240;
+
+        mpCamera = new Camera(webcamVideo, {
+          onFrame: async () => {
+            if (osState.cameraActive && mpHands) {
+              await mpHands.send({ image: webcamVideo });
+            }
+          },
+          width: 640,
+          height: 480
         });
 
-        sheet.appendChild(front);
-        sheet.appendChild(back);
-        bookSheetsRoot.appendChild(sheet);
-        sheetElements.push(sheet);
-      }
+        osState.cameraActive = true;
+        mpCamera.start();
 
-      updateBookVisuals(null);
+        camPromptOverlay.classList.add('hidden');
+        camLiveBadge.classList.remove('hidden');
+        stopCamBtn.classList.remove('hidden');
+        camLed.className = 'cam-pulse w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+        topModeBadge.textContent = 'HAND GESTURE LIVE';
+        topModeBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/45 font-mono-os text-[10px] tracking-[0.12em] text-emerald-300 uppercase';
+        setGestureUI('👆 SHOW HAND TO CONTROL');
+        playUiSound('switch');
+      } catch (err) {
+        osState.cameraActive = false;
+        allowCameraBtn.textContent = '📷 Allow Camera & Hand Control';
+        camErrorMsg.textContent = 'Camera permission denied or unavailable. You can still use full Mouse/Touch controls.';
+        camErrorMsg.classList.remove('hidden');
+      }
     }
 
-    function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function stopCamera() {
+      osState.cameraActive = false;
+      if (mpCamera) { try { mpCamera.stop(); } catch (e) {} }
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+      }
+      webcamVideo.srcObject = null;
+      skelCtx.clearRect(0, 0, skeletonCanvas.width, skeletonCanvas.height);
+
+      airCursor.classList.remove('visible', 'pinching', 'scrolling');
+      camPromptOverlay.classList.remove('hidden');
+      allowCameraBtn.textContent = '📷 Allow Camera & Hand Control';
+      camLiveBadge.classList.add('hidden');
+      stopCamBtn.classList.add('hidden');
+      camLed.className = 'w-2 h-2 rounded-full bg-slate-500';
+      topModeBadge.textContent = 'MOUSE / TOUCH';
+      topModeBadge.className = 'px-2.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/35 font-mono-os text-[10px] tracking-[0.12em] text-cyan-300 uppercase';
+      setGestureUI('✊ IDLE // MOUSE READY');
     }
 
-    // =========================================================================
-    // 6. 3D PAGE-FLIPPING LOGIC & Z-INDEX LAYERING
-    // =========================================================================
-    function updateBookVisuals(activeSheetIdx) {
-      // Smoothly center Front Cover, Open Spread, or Back Cover
-      bookViewport.classList.remove('state-front', 'state-open', 'state-back');
-      if (currentFlip === 0) {
-        bookViewport.classList.add('state-front');
-      } else if (currentFlip === totalSheets) {
-        bookViewport.classList.add('state-back');
-      } else {
-        bookViewport.classList.add('state-open');
-      }
+    allowCameraBtn.addEventListener('click', startCamera);
+    stopCamBtn.addEventListener('click', stopCamera);
 
-      // Apply flipped class & bump active sheet z-index to prevent mid-turn clipping
-      sheetElements.forEach((sheet, idx) => {
-        const isFlipped = idx < currentFlip;
-        sheet.classList.toggle('flipped', isFlipped);
+    // =========================================================================
+    // 8. MAIN 60FPS ANIMATION LOOP (AIR CURSOR LERP, HOVER & CANVAS APPS)
+    // =========================================================================
+    function mainLoop(now) {
+      requestAnimationFrame(mainLoop);
+      const t = now * 0.001;
 
-        if (idx === activeSheetIdx) {
-          sheet.style.zIndex = totalSheets + 20;
-        } else if (isFlipped) {
-          sheet.style.zIndex = idx + 1;
-        } else {
-          sheet.style.zIndex = totalSheets - idx;
+      if (hand.visible) {
+        hand.x += (hand.targetX - hand.x) * 0.28;
+        hand.y += (hand.targetY - hand.y) * 0.28;
+        airCursor.style.transform = `translate3d(${hand.x}px, ${hand.y}px, 0)`;
+
+        // Highlight hovered interactive UI elements
+        const el = document.elementFromPoint(hand.x, hand.y);
+        const target = el ? el.closest('button, label, .spatial-card, input[type="range"]') : null;
+        if (hand.hoveredEl !== target) {
+          if (hand.hoveredEl) hand.hoveredEl.classList.remove('air-hover');
+          hand.hoveredEl = target;
+          if (hand.hoveredEl) {
+            hand.hoveredEl.classList.add('air-hover');
+            playUiSound('hover');
+          }
         }
-      });
-
-      // Settle z-index cleanly after flip crosses 90deg
-      if (activeSheetIdx !== null) {
-        setTimeout(() => {
-          sheetElements.forEach((sheet, idx) => {
-            const isFlipped = idx < currentFlip;
-            sheet.style.zIndex = isFlipped ? (idx + 1) : (totalSheets - idx);
-          });
-        }, 420);
+      } else if (hand.hoveredEl) {
+        hand.hoveredEl.classList.remove('air-hover');
+        hand.hoveredEl = null;
       }
 
-      // Update status pill & nav button disabled states
-      const N = photos.length;
-      if (currentFlip === 0) {
-        statusPill.textContent = 'Front Cover';
-      } else if (currentFlip === totalSheets) {
-        statusPill.textContent = 'Back Cover';
-      } else {
-        statusPill.textContent = `Photo ${currentFlip} of ${N}`;
-      }
-
-      prevPageBtn.disabled = currentFlip === 0;
-      nextPageBtn.disabled = currentFlip === totalSheets;
+      drawHoloMap(t);
+      drawSynthVisualizer(t);
     }
 
-    function flipNext() {
-      if (currentFlip >= totalSheets) return;
-      const sheetIdx = currentFlip;
-      currentFlip++;
-      updateBookVisuals(sheetIdx);
-    }
-
-    function flipPrev() {
-      if (currentFlip <= 0) return;
-      currentFlip--;
-      const sheetIdx = currentFlip;
-      updateBookVisuals(sheetIdx);
-    }
-
-    // =========================================================================
-    // 7. CONTROLS: CREATE, RESTART, NEW BOOK, CLEAN VIEW, KEYBOARD & SWIPE
-    // =========================================================================
-    createBookBtn.addEventListener('click', () => {
-      if (photos.length === 0) return;
-      build3DBook();
-      setupScreen.style.display = 'none';
-      bookStage.classList.add('active');
+    window.addEventListener('resize', () => {
+      resizeMapCanvas();
+      resizeSynthCanvas();
     });
 
-    prevPageBtn.addEventListener('click', () => {
-      if (!isRestarting) flipPrev();
-    });
-
-    nextPageBtn.addEventListener('click', () => {
-      if (!isRestarting) flipNext();
-    });
-
-    // Restart Book: Smooth cascading flip back to Front Cover with same photos
-    restartBookBtn.addEventListener('click', () => {
-      if (currentFlip === 0 || isRestarting) return;
-      isRestarting = true;
-      const stepBack = () => {
-        if (currentFlip > 0) {
-          flipPrev();
-          setTimeout(stepBack, 140);
-        } else {
-          isRestarting = false;
-        }
-      };
-      stepBack();
-    });
-
-    // New Book: Return to upload screen and reset photos for a fresh book
-    newBookBtn.addEventListener('click', () => {
-      document.body.classList.remove('clean-view');
-      bookStage.classList.remove('active');
-      setupScreen.style.display = 'flex';
-      photos = [];
-      renderThumbnails();
-    });
-
-    // Clean View toggle for screen recording
-    cleanViewBtn.addEventListener('click', () => {
-      document.body.classList.add('clean-view');
-    });
-    restoreUiBtn.addEventListener('click', () => {
-      document.body.classList.remove('clean-view');
-    });
-
-    // Keyboard Left / Right arrow support
-    window.addEventListener('keydown', (e) => {
-      if (!bookStage.classList.contains('active') || isRestarting) return;
-      if (e.key === 'ArrowRight') flipNext();
-      else if (e.key === 'ArrowLeft') flipPrev();
-    });
-
-    // Touch Swipe support on mobile
-    let touchStartX = 0;
-    bookStage.addEventListener('touchstart', (e) => {
-      if (e.touches.length) touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-
-    bookStage.addEventListener('touchend', (e) => {
-      if (!e.changedTouches.length || isRestarting) return;
-      const diff = e.changedTouches[0].clientX - touchStartX;
-      if (diff < -45) flipNext();
-      else if (diff > 45) flipPrev();
-    }, { passive: true });
-
-    // =========================================================================
-    // 8. AMBIENT GOLDEN BOKEH & STARDUST BACKGROUND
-    // =========================================================================
-    const bokehCanvas = document.getElementById('bokehCanvas');
-    const bCtx = bokehCanvas.getContext('2d');
-    let bokehParticles = [];
-
-    function resizeBokeh() {
-      bokehCanvas.width = window.innerWidth;
-      bokehCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeBokeh);
-    resizeBokeh();
-
-    for (let i = 0; i < 42; i++) {
-      bokehParticles.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: Math.random() < 0.25 ? (16 + Math.random() * 28) : (1.2 + Math.random() * 2.4),
-        isOrb: Math.random() < 0.25,
-        vy: -(0.15 + Math.random() * 0.4),
-        vx: (Math.random() - 0.5) * 0.25,
-        alpha: 0.08 + Math.random() * 0.35,
-        phase: Math.random() * Math.PI * 2
-      });
-    }
-
-    function animateBokeh() {
-      bCtx.clearRect(0, 0, bokehCanvas.width, bokehCanvas.height);
-      const t = performance.now() * 0.001;
-
-      for (let i = 0; i < bokehParticles.length; i++) {
-        const p = bokehParticles[i];
-        p.x += p.vx + Math.sin(t + p.phase) * 0.15;
-        p.y += p.vy;
-
-        if (p.y < -40) {
-          p.y = bokehCanvas.height + 40;
-          p.x = Math.random() * bokehCanvas.width;
-        }
-
-        const glow = p.alpha * (0.75 + Math.sin(t * 2 + p.phase) * 0.25);
-
-        if (p.isOrb) {
-          const grad = bCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-          grad.addColorStop(0, `rgba(232, 199, 130, ${glow * 0.45})`);
-          grad.addColorStop(1, 'rgba(232, 199, 130, 0)');
-          bCtx.fillStyle = grad;
-          bCtx.beginPath();
-          bCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          bCtx.fill();
-        } else {
-          bCtx.fillStyle = `rgba(250, 227, 176, ${glow})`;
-          bCtx.beginPath();
-          bCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          bCtx.fill();
-        }
-      }
-      requestAnimationFrame(animateBokeh);
-    }
-    animateBokeh();
+    window.onload = function () {
+      resizeMapCanvas();
+      resizeSynthCanvas();
+      updateZoomReadouts();
+      requestAnimationFrame(mainLoop);
+    };
   </script>
 </body>
 </html>
