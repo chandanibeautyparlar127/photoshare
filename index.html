@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title> TryEasyGame  by @surajprocreater </title>
+  <title>LEVEL DEVIL // ENDLESS HARDCORE</title>
   <style>
     :root {
       --bg-choco: #2B1410;
@@ -11,6 +11,8 @@
       --wall: #54291D;
       --seam: #3D1C13;
       --cream: #FFF4D6;
+      --danger: #E04856;
+      --ok: #22C55E;
     }
 
     * {
@@ -37,108 +39,146 @@
     }
 
     /* =========================================================================
-       1. HOME PAGE (CLEAN FLAT-VECTOR LEVEL DEVIL AESTHETIC)
+       1. HOME SCREEN (CLEAN LEVEL DEVIL MINIMALIST AESTHETIC)
     ========================================================================= */
-    #homePage {
+    #homeScreen {
       position: fixed;
       inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: var(--bg-choco);
+      padding: 18px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(233, 180, 98, 0.14) 0%, transparent 60%),
+        var(--bg-choco);
       z-index: 10;
+      overflow-y: auto;
     }
 
     .home-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 460px;
       background: var(--wall);
       border: 4px solid var(--seam);
       border-radius: 16px;
-      padding: 28px 22px 22px;
+      padding: 24px 22px 20px;
       text-align: center;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .home-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(61, 28, 19, 0.7);
+    }
+
+    .pin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(20, 8, 6, 0.55);
+      border: 2px solid var(--seam);
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--sand);
+      letter-spacing: 0.08em;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .sync-dot.local {
+      background: var(--sand);
     }
 
     .home-eyebrow {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
-      letter-spacing: 0.16em;
-      color: var(--cream);
-      opacity: 0.8;
-      margin-bottom: 6px;
+      letter-spacing: 0.18em;
+      color: rgba(255, 244, 214, 0.78);
+      margin-bottom: 4px;
     }
 
     .home-title {
-      font-size: clamp(34px, 9vw, 46px);
+      font-size: clamp(32px, 7vw, 46px);
       font-weight: 900;
       letter-spacing: 0.06em;
       color: var(--sand);
       text-shadow: 0 4px 0 var(--seam);
-      line-height: 1.02;
-      margin-bottom: 16px;
+      line-height: 1.05;
+      margin-bottom: 14px;
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .stat-box {
       background: rgba(20, 8, 6, 0.45);
       border: 2px solid var(--seam);
       border-radius: 10px;
-      padding: 10px 6px;
+      padding: 9px 6px;
     }
 
     .stat-lbl {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       letter-spacing: 0.1em;
-      color: rgba(255, 244, 214, 0.72);
-      margin-bottom: 3px;
+      color: rgba(255, 244, 214, 0.68);
+      margin-bottom: 2px;
     }
 
     .stat-val {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
       color: var(--sand);
     }
 
-    .play-btn {
+    .primary-btn {
       width: 100%;
-      padding: 16px 20px;
+      padding: 15px 18px;
       border-radius: 12px;
       border: 3px solid var(--seam);
       background: var(--sand);
       color: var(--bg-choco);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 5px 0 var(--seam);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
-    .play-btn:active {
+    .primary-btn:hover { filter: brightness(1.04); }
+    .primary-btn:active {
       transform: translateY(3px);
       box-shadow: 0 2px 0 var(--seam);
     }
 
-    .home-sec-row {
+    .btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .sec-btn {
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 10px;
       border: 2px solid var(--seam);
       background: rgba(255, 244, 214, 0.12);
@@ -147,23 +187,174 @@
       font-weight: 800;
       letter-spacing: 0.06em;
       cursor: pointer;
+      transition: background 0.14s ease;
     }
 
-    .sec-btn:hover {
-      background: rgba(233, 180, 98, 0.25);
+    .sec-btn:hover { background: rgba(233, 180, 98, 0.24); }
+
+    .small-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 2px solid var(--seam);
+      background: rgba(255, 244, 214, 0.12);
+      color: var(--cream);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
     }
+    .small-btn:hover { background: rgba(233, 180, 98, 0.25); }
 
     .home-note {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 2px solid rgba(61, 28, 19, 0.65);
-      font-size: 11px;
-      color: rgba(255, 244, 214, 0.75);
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 2px solid rgba(61, 28, 19, 0.6);
+      font-size: 10.5px;
+      color: rgba(255, 244, 214, 0.72);
       line-height: 1.5;
     }
 
     /* =========================================================================
-       2. FULLSCREEN VERTICAL GAME OVERLAY (3 CLEAN ZONES)
+       2. INTERACTIVE LEVEL MAP SCREEN (DOOR GRID)
+    ========================================================================= */
+    #mapScreen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-choco);
+      z-index: 20;
+    }
+
+    #mapScreen.active { display: flex; }
+
+    .map-header {
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--wall);
+      border-bottom: 3px solid var(--seam);
+      gap: 10px;
+    }
+
+    .map-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--sand);
+    }
+
+    .map-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .world-section {
+      border-radius: 14px;
+      padding: 14px;
+      border: 3px solid rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .world-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #1A0B08;
+    }
+
+    .doors-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .doors-row { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    }
+
+    .door-card {
+      position: relative;
+      height: 86px;
+      border-radius: 10px 10px 4px 4px;
+      border: 3px solid #1A0B08;
+      background: #1A0B08;
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .door-card:hover:not(.locked) {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .door-card.cleared {
+      background: #2D1810;
+      border-color: #FFF4D6;
+    }
+
+    .door-card.cleared::after {
+      content: '✓';
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ok);
+    }
+
+    .door-card.current {
+      background: #0D0B0A;
+      border-color: #FFF4D6;
+      box-shadow: 0 0 0 3px rgba(255, 244, 214, 0.55);
+      animation: doorPulse 1.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes doorPulse {
+      from { transform: scale(1); }
+      to   { transform: scale(1.05); }
+    }
+
+    .door-card.locked {
+      background: rgba(15, 8, 6, 0.55);
+      border-color: rgba(0, 0, 0, 0.4);
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .door-num {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .door-sub {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+    }
+
+    /* =========================================================================
+       3. HORIZONTAL FULLSCREEN GAME OVERLAY + AUTHENTIC TOUCH CONTROLS
     ========================================================================= */
     #gameOverlay {
       display: none;
@@ -172,7 +363,6 @@
       width: 100vw;
       height: 100dvh;
       background: #1A0C0A;
-      flex-direction: column;
       z-index: 100;
       touch-action: none;
       overflow: hidden;
@@ -180,130 +370,102 @@
 
     #gameOverlay.active {
       display: flex;
-    }
-
-    /* ZONE 1: TOP HUD BAR (~52px) */
-    .top-hud {
-      height: 52px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 0 10px;
-      background: rgba(18, 9, 7, 0.94);
-      border-bottom: 2px solid rgba(255, 244, 214, 0.14);
-    }
-
-    .hud-left, .hud-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .lvl-pill {
-      font-size: 13px;
-      font-weight: 900;
-      color: #1A0D0A;
-      background: var(--sand);
-      padding: 4px 9px;
-      border-radius: 6px;
-      letter-spacing: 0.05em;
-    }
-
-    .tier-dot {
-      font-size: 10px;
-      font-weight: 900;
-      padding: 3px 6px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--cream);
-      display: none;
-    }
-    @media (min-width: 420px) { .tier-dot { display: inline-block; } }
-
-    .mini-stat {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--cream);
-      padding: 4px 7px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .hud-icon-btn {
-      height: 34px;
-      min-width: 34px;
-      padding: 0 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 244, 214, 0.24);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--cream);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .hud-icon-btn:active { transform: scale(0.93); }
-
-    .skip-btn {
-      display: none;
-      font-size: 10.5px;
-      background: rgba(239, 68, 68, 0.25);
-      border-color: rgba(239, 68, 68, 0.7);
-      color: #fecaca;
-    }
-    .skip-btn.visible { display: inline-flex; }
-
-    /* Prominent Top-Right Cross (✕) Button */
-    #closeGameBtn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 2px solid var(--sand);
-      background: rgba(239, 68, 68, 0.25);
-      color: #ffffff;
-      font-size: 17px;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-left: 2px;
-    }
-    #closeGameBtn:active { transform: scale(0.9); }
-
-    /* ZONE 2: LARGE PLAYABLE GAME CANVAS AREA (flex: 1) */
-    .canvas-zone {
-      flex: 1;
-      min-height: 0;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #1A0C0A;
-      transition: background-color 0.3s ease;
     }
 
     #gameCanvas {
       display: block;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.65);
       touch-action: none;
     }
 
-    /* Checkpoint / World Toast Banner */
+    /* Translucent Top HUD inside Game */
+    .game-hud {
+      position: fixed;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      z-index: 110;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(18, 9, 7, 0.82);
+      border: 2px solid rgba(255, 244, 214, 0.22);
+      color: var(--cream);
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .hud-pill.lvl {
+      background: var(--sand);
+      color: #1A0B08;
+      border-color: var(--seam);
+    }
+
+    .hud-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 244, 214, 0.25);
+      background: rgba(18, 9, 7, 0.82);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hud-btn:hover { background: rgba(233, 180, 98, 0.28); }
+    .hud-btn:active { transform: scale(0.93); }
+
+    .hud-btn.close-btn {
+      border-color: var(--sand);
+      background: rgba(224, 72, 86, 0.35);
+      color: #ffffff;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+    }
+
+    .hud-btn.skip-btn {
+      display: none;
+      border-color: var(--danger);
+      background: rgba(224, 72, 86, 0.3);
+      color: #fecaca;
+    }
+    .hud-btn.skip-btn.visible { display: inline-flex; }
+
+    /* Toast Banner */
     #toastBanner {
-      position: absolute;
-      top: 10px;
+      position: fixed;
+      top: 52px;
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
+      z-index: 115;
       padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(18, 9, 7, 0.88);
+      background: rgba(18, 9, 7, 0.9);
       border: 2px solid var(--sand);
       color: var(--cream);
       font-size: 11px;
@@ -313,217 +475,335 @@
       opacity: 0;
       transition: opacity 0.2s ease, transform 0.2s ease;
       white-space: nowrap;
-      z-index: 15;
     }
+    #toastBanner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    #toastBanner.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* ZONE 3: BOTTOM ERGONOMIC TOUCH CONTROL DECK (~125px) */
-    .control-deck {
-      height: 125px;
-      flex-shrink: 0;
+    /* AUTHENTIC LEVEL DEVIL HORIZONTAL TOUCH OVERLAY */
+    .touch-overlay {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 112;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      padding: 0 20px 10px;
-      background: #23100C;
-      border-top: 2px solid rgba(255, 244, 214, 0.12);
+      pointer-events: none;
     }
 
-    .dir-cluster {
+    .touch-dpad {
       display: flex;
-      gap: 14px;
+      gap: 12px;
+      pointer-events: auto;
+      touch-action: none;
     }
 
-    .pad-btn {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      border: 3px solid rgba(233, 180, 98, 0.65);
-      background: #472117;
-      color: var(--cream);
+    .t-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      border: 3px solid rgba(255, 244, 214, 0.55);
+      background: rgba(26, 12, 10, 0.46);
+      color: rgba(255, 244, 214, 0.92);
       font-size: 28px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 5px 0 #1A0B08;
       touch-action: none;
       transition: transform 0.06s ease, background 0.06s ease;
     }
 
-    .pad-btn.pressed {
-      transform: translateY(3px) scale(0.95);
-      box-shadow: 0 2px 0 #1A0B08;
-      background: var(--sand);
-      color: #1A0B08;
-      border-color: #FFF4D6;
+    .t-btn.jump {
+      width: 78px;
+      height: 78px;
+      border-radius: 16px;
+      pointer-events: auto;
+      font-size: 30px;
     }
 
-    .pad-btn.jump-btn {
-      width: 112px;
-      height: 78px;
-      border-radius: 18px;
-      font-size: 15px;
-      letter-spacing: 0.1em;
-      flex-direction: column;
-      gap: 2px;
-      background: #5C2B1E;
+    .t-btn.pressed {
+      transform: scale(0.92);
+      background: rgba(233, 180, 98, 0.72);
+      border-color: #FFF4D6;
+      color: #1A0B08;
     }
 
     /* =========================================================================
-       CONFIRM RESET MODAL
+       4. 6-DIGIT PIN + PASSWORD LOGIN / REGISTER MODAL
     ========================================================================= */
-    .modal-overlay {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 200;
       background: rgba(14, 6, 4, 0.85);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
     }
-    .modal-overlay.open { display: flex; }
+    .modal-backdrop.open { display: flex; }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--wall);
+      border: 4px solid var(--seam);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 16px;
+      background: rgba(20, 8, 6, 0.45);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .auth-tab {
+      padding: 9px 6px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 244, 214, 0.65);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--sand);
+      color: var(--bg-choco);
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: rgba(255, 244, 214, 0.78);
+      margin-bottom: 5px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 2px solid var(--seam);
+      background: rgba(18, 8, 6, 0.7);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .text-input:focus { border-color: var(--sand); }
+
+    .auth-msg {
+      min-height: 18px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fecaca;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .auth-msg.ok { color: #86efac; }
   </style>
 </head>
 <body>
   <!-- =========================================================================
-       1. HOME PAGE
+       1. HOME SCREEN
   ========================================================================= -->
-  <section id="homePage">
+  <section id="homeScreen">
     <div class="home-card">
-      <div class="home-eyebrow mono">VERTICAL FULLSCREEN • 1-STEP CHECKPOINT</div>
+      <div class="home-top-bar">
+        <div class="pin-badge mono">
+          <span id="syncDot" class="sync-dot local"></span>
+          <span id="homePinLabel">GUEST MODE</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="openAuthBtn" class="small-btn mono" type="button">🔑 PIN LOGIN</button>
+          <button id="logoutBtn" class="small-btn mono" type="button" style="display:none;">LOGOUT</button>
+        </div>
+      </div>
+
+      <div class="home-eyebrow mono">HORIZONTAL HARDCORE • ENDLESS EDITION</div>
       <h1 class="home-title mono">LEVEL DEVIL</h1>
 
       <div class="stats-grid">
         <div class="stat-box">
-          <div class="stat-lbl mono">CURRENT</div>
-          <div id="homeCurLvl" class="stat-val mono">LV 1</div>
+          <div class="stat-lbl mono">UNLOCKED</div>
+          <div id="homeBestVal" class="stat-val mono">LV 1</div>
         </div>
         <div class="stat-box">
-          <div class="stat-lbl mono">BEST</div>
-          <div id="homeBestLvl" class="stat-val mono">LV 1</div>
+          <div class="stat-lbl mono">CLEARED</div>
+          <div id="homeClearedVal" class="stat-val mono">0</div>
         </div>
         <div class="stat-box">
           <div class="stat-lbl mono">DEATHS</div>
-          <div id="homeDeaths" class="stat-val mono">0</div>
+          <div id="homeDeathsVal" class="stat-val mono">0</div>
         </div>
       </div>
 
-      <button id="playBtn" class="play-btn mono" type="button">▶ PLAY</button>
+      <button id="playBtn" class="primary-btn mono" type="button">▶ PLAY LEVEL 1</button>
 
-      <div class="home-sec-row">
+      <div class="btn-row">
+        <button id="openMapBtn" class="sec-btn mono" type="button">🗺 LEVEL MAP</button>
         <button id="homeSoundBtn" class="sec-btn mono" type="button">🔊 SOUND: ON</button>
-        <button id="homeResetBtn" class="sec-btn mono" type="button">↺ NEW RUN</button>
       </div>
 
       <div class="home-note mono">
-        Desktop: A/D or Arrows to Move • W / Up / Space to Jump • R to Restart<br />
-        Mobile: Auto Fullscreen Portrait with Bottom Touch Deck
+        A/D or Arrows: Move • W / Up / Space: Jump • R: Restart • Esc: Map<br />
+        Login with a 6-Digit PIN to resume your exact level anytime.
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       2. FULLSCREEN VERTICAL GAME OVERLAY
+       2. INTERACTIVE LEVEL MAP (DOOR GRID)
+  ========================================================================= -->
+  <section id="mapScreen">
+    <header class="map-header">
+      <button id="mapBackBtn" class="small-btn mono" type="button">← HOME</button>
+      <div class="map-title mono">🗺 LEVEL MAP</div>
+      <div id="mapPinBadge" class="pin-badge mono">GUEST</div>
+    </header>
+    <div id="mapBody" class="map-body"></div>
+  </section>
+
+  <!-- =========================================================================
+       3. HORIZONTAL FULLSCREEN GAME OVERLAY
   ========================================================================= -->
   <section id="gameOverlay">
-    <!-- ZONE 1: TOP HUD BAR -->
-    <header class="top-hud">
-      <div class="hud-left">
-        <span id="hudLv" class="lvl-pill mono">LV 1</span>
-        <span id="hudTier" class="tier-dot mono">TRICKY</span>
-        <span class="mini-stat mono">BEST <span id="hudBest">1</span></span>
-        <span class="mini-stat mono">💀 <span id="hudDeaths">0</span></span>
+    <header class="game-hud">
+      <div class="hud-cluster">
+        <span id="hudLv" class="hud-pill lvl mono">LEVEL 1</span>
+        <span class="hud-pill mono">BEST <span id="hudBest">1</span></span>
+        <span class="hud-pill mono">💀 <span id="hudDeaths">0</span></span>
+        <span id="hudPin" class="hud-pill mono">PIN: GUEST</span>
       </div>
-
-      <div class="hud-right">
-        <button id="skipBtn" class="hud-icon-btn skip-btn mono" type="button" title="Skip Level">SKIP ⏭</button>
-        <button id="restartBtn" class="hud-icon-btn mono" type="button" title="Full Level Restart (R)">↺</button>
-        <button id="hudSoundBtn" class="hud-icon-btn mono" type="button" title="Toggle Sound">🔊</button>
-        <button id="closeGameBtn" type="button" title="Exit to Home">✕</button>
+      <div class="hud-cluster">
+        <button id="skipBtn" class="hud-btn skip-btn mono" type="button" title="Skip Level">SKIP ⏭</button>
+        <button id="hudMapBtn" class="hud-btn mono" type="button" title="Level Map">MAP 🗺</button>
+        <button id="hudSoundBtn" class="hud-btn mono" type="button" title="Toggle Sound">🔊</button>
+        <button id="hudRestartBtn" class="hud-btn mono" type="button" title="Restart Level (R)">↻</button>
+        <button id="closeGameBtn" class="hud-btn close-btn" type="button" title="Exit to Home">✕</button>
       </div>
     </header>
 
-    <!-- ZONE 2: PLAYABLE GAME CANVAS -->
-    <div id="canvasZone" class="canvas-zone">
-      <div id="toastBanner" class="mono">+1 CHECKPOINT</div>
-      <canvas id="gameCanvas" width="520" height="420"></canvas>
-    </div>
+    <div id="toastBanner" class="mono">+1 CHECKPOINT</div>
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
 
-    <!-- ZONE 3: BOTTOM ERGONOMIC TOUCH CONTROL DECK -->
-    <footer class="control-deck">
-      <div class="dir-cluster">
-        <button id="btnLeft" class="pad-btn" type="button" aria-label="Move Left">◀</button>
-        <button id="btnRight" class="pad-btn" type="button" aria-label="Move Right">▶</button>
+    <!-- Authentic Level Devil Bottom-Corner Horizontal Touch Controls -->
+    <div class="touch-overlay">
+      <div id="touchDpad" class="touch-dpad">
+        <button id="btnLeft" class="t-btn" type="button" aria-label="Left">◀</button>
+        <button id="btnRight" class="t-btn" type="button" aria-label="Right">▶</button>
       </div>
-      <button id="btnJump" class="pad-btn jump-btn mono" type="button" aria-label="Jump">
-        <span>▲</span>
-        <span>JUMP</span>
-      </button>
-    </footer>
+      <button id="btnJump" class="t-btn jump" type="button" aria-label="Jump">▲</button>
+    </div>
   </section>
 
-  <!-- NEW RUN CONFIRM MODAL -->
-  <div id="confirmModal" class="modal-overlay">
-    <div class="home-card" style="max-width: 340px;">
-      <h2 class="home-title mono" style="font-size: 26px; margin-bottom: 10px;">NEW RUN?</h2>
-      <p style="font-size: 13px; color: rgba(255,244,214,0.82); margin-bottom: 18px;">
-        Reset back to LV 1 and 0 deaths? Your BEST level stays saved.
-      </p>
-      <div class="home-sec-row" style="margin-top: 0;">
-        <button id="cancelResetBtn" class="sec-btn mono" type="button">CANCEL</button>
-        <button id="confirmResetBtn" class="play-btn mono" style="padding: 10px; font-size: 13px;" type="button">RESET</button>
+  <!-- =========================================================================
+       4. 6-DIGIT PIN + PASSWORD LOGIN / REGISTER MODAL
+  ========================================================================= -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="auth-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span class="mono" style="font-size:13px; font-weight:900; color:var(--sand); letter-spacing:0.1em;">PLAYER ACCOUNT</span>
+        <button id="closeAuthBtn" class="small-btn mono" type="button">✕</button>
       </div>
+
+      <div class="auth-tabs">
+        <button id="tabNew" class="auth-tab active mono" type="button">NEW 6-DIGIT PIN</button>
+        <button id="tabLogin" class="auth-tab mono" type="button">LOGIN WITH PIN</button>
+      </div>
+
+      <!-- NEW PLAYER TAB -->
+      <div id="paneNew">
+        <div class="field-group">
+          <label class="field-lbl mono" for="regPin">YOUR 6-DIGIT PIN</label>
+          <div class="input-row">
+            <input id="regPin" class="text-input mono" type="text" maxlength="6" inputmode="numeric" placeholder="123456" />
+            <button id="regenPinBtn" class="small-btn mono" type="button" title="Generate Random PIN">🎲</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-lbl mono" for="regPass">SET PASSWORD (MIN 4 CHARS)</label>
+          <input id="regPass" class="text-input mono" type="password" placeholder="••••" />
+        </div>
+        <div id="regMsg" class="auth-msg mono"></div>
+        <button id="createAccBtn" class="primary-btn mono" type="button" style="font-size:14px; padding:12px;">CREATE &amp; PLAY</button>
+      </div>
+
+      <!-- LOGIN TAB -->
+      <div id="paneLogin" style="display:none;">
+        <div class="field-group">
+          <label class="field-lbl mono" for="loginPin">ENTER 6-DIGIT PIN</label>
+          <input id="loginPin" class="text-input mono" type="text" maxlength="6" inputmode="numeric" placeholder="123456" />
+        </div>
+        <div class="field-group">
+          <label class="field-lbl mono" for="loginPass">PASSWORD</label>
+          <input id="loginPass" class="text-input mono" type="password" placeholder="••••" />
+        </div>
+        <div id="loginMsg" class="auth-msg mono"></div>
+        <button id="loginAccBtn" class="primary-btn mono" type="button" style="font-size:14px; padding:12px;">LOGIN &amp; RESUME</button>
+      </div>
+
+      <button id="guestBtn" class="sec-btn mono" type="button" style="width:100%; margin-top:10px;">PLAY AS GUEST</button>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS, 6 WORLD PALETTES & PERSISTENCE
+    // 1. FIREBASE REALTIME DATABASE CONFIG (PASTE YOUR URL HERE)
     // =========================================================================
-    const CW = 520; // Crisp vertical-friendly camera viewport width
-    const CH = 420; // Crisp vertical-friendly camera viewport height
-    const FLOOR_Y = 320;
+    const FIREBASE_DB_URL = "https://surajschoolai-default-rtdb.firebaseio.com/"; // Paste your Firebase RTDB URL here e.g. https://your-project-default-rtdb.firebaseio.com
+
+    // =========================================================================
+    // 2. CONSTANTS & 6 WORLD PALETTES
+    // =========================================================================
+    const VW = 960;
+    const VH = 540;
+    const FLOOR_Y = 420;
 
     const WORLDS = [
-      { name: 'SANDY GOLD',    bg: '#E9B462', wall: '#54291D', seam: '#3D1C13', dark: '#2B1410' },
-      { name: 'DUSTY CORAL',   bg: '#E08E79', wall: '#4A202A', seam: '#31121A', dark: '#230C12' },
-      { name: 'SAGE FOREST',   bg: '#B5C99A', wall: '#2C3E2D', seam: '#1B281C', dark: '#131D14' },
-      { name: 'SLATE NAVY',    bg: '#8FA8C8', wall: '#1E2B3E', seam: '#121B28', dark: '#0C121B' },
-      { name: 'OCHRE CHARCOAL',bg: '#D4A359', wall: '#2D2A2E', seam: '#1C1A1D', dark: '#121113' },
-      { name: 'CRIMSON VOID',  bg: '#D9786C', wall: '#261C1C', seam: '#140E0E', dark: '#0D0808' }
+      { name: 'SANDY GOLD',       bg: '#E9B462', wall: '#54291D', seam: '#3D1C13', dark: '#2B1410' },
+      { name: 'DUSTY CORAL',      bg: '#E08E79', wall: '#4A202A', seam: '#31121A', dark: '#230C12' },
+      { name: 'MINT SLATE',       bg: '#9EC5AB', wall: '#253D34', seam: '#162620', dark: '#101C18' },
+      { name: 'AMBER RUST',       bg: '#D99B52', wall: '#4F2618', seam: '#36180E', dark: '#241009' },
+      { name: 'VIOLET DUSK',      bg: '#B59EC9', wall: '#312342', seam: '#1E142B', dark: '#140D1D' },
+      { name: 'OBSIDIAN CRIMSON', bg: '#D4746A', wall: '#26181A', seam: '#140B0C', dark: '#0D0708' }
     ];
 
-    // Razor-Sharp Zero-Slip Physics
-    const PW = 22;
-    const PH = 30;
-    const RUN_SPEED = 290;
-    const JUMP_VEL = -540;
-    const GRAVITY = 1580;
-    const MAX_FALL = 880;
+    const PW = 22, PH = 30;
+    const RUN_SPEED = 305;
+    const JUMP_VEL = -555;
+    const GRAVITY = 1600;
+    const MAX_FALL = 900;
     const COYOTE_TIME = 0.085;
     const JUMP_BUFFER_TIME = 0.10;
     const RESPAWN_DELAY = 0.35;
-
-    const STORE_KEY = 'level_devil_vertical_v1';
-    let saveData = { currentLevel: 1, bestLevel: 1, totalDeaths: 0 };
-    try {
-      const parsed = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-      if (parsed && typeof parsed.currentLevel === 'number') {
-        saveData.currentLevel = Math.max(1, Math.floor(parsed.currentLevel));
-        saveData.bestLevel = Math.max(saveData.currentLevel, Math.floor(parsed.bestLevel || 1));
-        saveData.totalDeaths = Math.max(0, Math.floor(parsed.totalDeaths || 0));
-      }
-    } catch (e) {}
-
-    function persistSave() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(saveData)); } catch (e) {}
-    }
 
     function mulberry32(seed) {
       let a = seed >>> 0;
@@ -536,8 +816,109 @@
       };
     }
 
+    // Simple deterministic password hash (for PIN + Password verification)
+    function hashPassword(pin, pass) {
+      const str = `${pin}::${pass}::LD_HARDCORE`;
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
     // =========================================================================
-    // 2. PROCEDURAL WEB AUDIO API SOUND ENGINE
+    // 3. 6-DIGIT PIN + PASSWORD STORAGE ENGINE (FIREBASE RTDB + LOCALSTORAGE)
+    // =========================================================================
+    const LOCAL_PLAYERS_KEY = 'ld_players_v1';
+    const ACTIVE_SESSION_KEY = 'ld_active_session_v1';
+
+    let account = {
+      isGuest: true,
+      pin: null,
+      passwordHash: null,
+      highestLevel: 1,
+      deaths: 0,
+      clearedLevels: []
+    };
+
+    function getLocalPlayers() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_PLAYERS_KEY) || '{}') || {}; }
+      catch (e) { return {}; }
+    }
+
+    function saveLocalPlayer(data) {
+      if (!data.pin) return;
+      const all = getLocalPlayers();
+      all[data.pin] = data;
+      try { localStorage.setItem(LOCAL_PLAYERS_KEY, JSON.stringify(all)); } catch (e) {}
+    }
+
+    function saveActiveSession() {
+      try { localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(account)); } catch (e) {}
+    }
+
+    function loadActiveSession() {
+      try {
+        const s = JSON.parse(localStorage.getItem(ACTIVE_SESSION_KEY) || 'null');
+        if (s && typeof s.highestLevel === 'number') {
+          account = {
+            isGuest: !!s.isGuest,
+            pin: s.pin || null,
+            passwordHash: s.passwordHash || null,
+            highestLevel: Math.max(1, s.highestLevel),
+            deaths: Math.max(0, s.deaths || 0),
+            clearedLevels: Array.isArray(s.clearedLevels) ? s.clearedLevels : []
+          };
+        }
+      } catch (e) {}
+    }
+
+    function firebaseUrl(pin) {
+      const base = FIREBASE_DB_URL.trim().replace(/\/+$/, '');
+      return base ? `${base}/players/${pin}.json` : null;
+    }
+
+    async function fetchRemotePlayer(pin) {
+      const url = firebaseUrl(pin);
+      if (!url) return null;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function syncPlayerToCloud() {
+      saveActiveSession();
+      if (account.isGuest || !account.pin) return;
+      const payload = {
+        pin: account.pin,
+        passwordHash: account.passwordHash,
+        highestLevel: account.highestLevel,
+        deaths: account.deaths,
+        clearedLevels: account.clearedLevels
+      };
+      saveLocalPlayer(payload);
+      const url = firebaseUrl(account.pin);
+      if (!url) return;
+      try {
+        await fetch(url, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
+
+    function randomSixDigitPin() {
+      return String(100000 + Math.floor(Math.random() * 900000));
+    }
+
+    // =========================================================================
+    // 4. PROCEDURAL WEB AUDIO API SOUND ENGINE
     // =========================================================================
     const SFX = {
       ctx: null,
@@ -586,249 +967,188 @@
     };
 
     // =========================================================================
-    // 3. WIDE SIDE-SCROLLING LEVEL BUILDER (10 HANDCRAFTED + LV 11+ INFINITE)
+    // 5. 10 HANDCRAFTED HARDCORE LEVELS + LV 11+ INFINITE GENERATOR (960x540)
     // =========================================================================
     function getWorldPalette(lvlNum) {
       const idx = Math.floor((lvlNum - 1) / 5);
       return { ...WORLDS[idx % WORLDS.length], worldNum: idx + 1 };
     }
 
-    function getTierName(lvlNum) {
-      if (lvlNum <= 10) return 'TRICKY';
-      if (lvlNum <= 20) return 'BRUTAL';
-      if (lvlNum <= 40) return 'DEVIL';
-      return 'NIGHTMARE';
-    }
-
     function buildLevel(lvlNum) {
       const pal = getWorldPalette(lvlNum);
-      let worldW = 1200;
-
-      const makeBase = (w) => {
-        worldW = w;
-        return {
-          num: lvlNum, pal, worldW: w,
-          spawn: { x: 76, y: FLOOR_Y - PH },
-          door: { x: w - 105, y: FLOOR_Y - 56, w: 38, h: 56, active: true },
-          fakeDoors: [],
-          platforms: [
-            { x: 0, y: 0, w: 32, h: CH, solid: true, isFrame: true },
-            { x: w - 32, y: 0, w: 32, h: CH, solid: true, isFrame: true },
-            { x: 0, y: 0, w: w, h: 28, solid: true, isFrame: true }
-          ],
-          spikes: [],
-          crushers: [],
-          saws: [],
-          darts: [],
-          zones: []
-        };
+      const base = {
+        num: lvlNum, pal,
+        spawn: { x: 74, y: FLOOR_Y - PH },
+        door: { x: 862, y: FLOOR_Y - 58, w: 38, h: 58, active: true },
+        fakeDoors: [],
+        platforms: [
+          { x: 0, y: 0, w: 36, h: VH, solid: true, isFrame: true },
+          { x: VW - 36, y: 0, w: 36, h: VH, solid: true, isFrame: true },
+          { x: 0, y: 0, w: VW, h: 32, solid: true, isFrame: true }
+        ],
+        spikes: [],
+        crushers: [],
+        saws: [],
+        darts: [],
+        zones: []
       };
 
-      // ---- LV 1: Drop floor + pop-up spike + runaway door over hidden pit ----
+      // LV 1: Drop floor + pop-up spike + runaway door over hidden pit
       if (lvlNum === 1) {
-        const b = makeBase(1180);
-        b.platforms.push(
-          { x: 32, y: FLOOR_Y, w: 228, h: 120, solid: true, safeGround: true },
-          { x: 260, y: FLOOR_Y, w: 94, h: 120, solid: true, dropTriggerX: 230, shake: 0.06, dropping: false, vy: 0 },
-          { x: 354, y: FLOOR_Y, w: 476, h: 120, solid: true, safeGround: true },
-          { x: 830, y: FLOOR_Y, w: 92, h: 120, solid: true, dropTriggerX: 775, shake: 0.06, dropping: false, vy: 0 },
-          { x: 922, y: FLOOR_Y, w: 226, h: 120, solid: true, safeGround: true }
+        base.platforms.push(
+          { x: 36, y: FLOOR_Y, w: 214, h: 120, solid: true, safeGround: true },
+          { x: 250, y: FLOOR_Y, w: 92, h: 120, solid: true, dropTriggerX: 224, shake: 0.06, dropping: false, vy: 0 },
+          { x: 342, y: FLOOR_Y, w: 338, h: 120, solid: true, safeGround: true },
+          { x: 680, y: FLOOR_Y, w: 88, h: 120, solid: true, dropTriggerX: 640, shake: 0.06, dropping: false, vy: 0 },
+          { x: 768, y: FLOOR_Y, w: 156, h: 120, solid: true, safeGround: true }
         );
-        b.spikes.push(
-          { x: 520, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 460, speed: 16 }
-        );
-        b.door = { x: 805, y: FLOOR_Y - 56, w: 38, h: 56, active: true, runawayX: 745, targetX: 1060, targetY: FLOOR_Y - 56, fled: false };
-        return b;
+        base.spikes.push({ x: 485, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 430, speed: 17 });
+        base.door = { x: 655, y: FLOOR_Y - 58, w: 38, h: 58, active: true, runawayX: 605, targetX: 860, targetY: FLOOR_Y - 58, fled: false };
+        return base;
       }
 
-      // ---- LV 2: Expanding chasm + invisible BONK block + pop-up spike ----
+      // LV 2: Expanding chasm + invisible BONK ceiling block + pop-up spike
       if (lvlNum === 2) {
-        const b = makeBase(1220);
-        b.platforms.push(
-          { x: 32, y: FLOOR_Y, w: 268, h: 120, solid: true, safeGround: true },
-          { x: 358, y: FLOOR_Y, w: 262, h: 120, solid: true, safeGround: true, slideTriggerX: 265, targetX: 408, sliding: false, speed: 460 },
-          { x: 715, y: FLOOR_Y, w: 473, h: 120, solid: true, safeGround: true },
-          { x: 632, y: FLOOR_Y - 108, w: 76, h: 28, solid: true, bonkBlock: true, revealed: false }
+        base.platforms.push(
+          { x: 36, y: FLOOR_Y, w: 224, h: 120, solid: true, safeGround: true },
+          { x: 318, y: FLOOR_Y, w: 230, h: 120, solid: true, safeGround: true, slideTriggerX: 225, targetX: 362, sliding: false, speed: 460 },
+          { x: 640, y: FLOOR_Y, w: 284, h: 120, solid: true, safeGround: true },
+          { x: 560, y: FLOOR_Y - 108, w: 72, h: 28, solid: true, bonkBlock: true, revealed: false }
         );
-        b.spikes.push(
-          { x: 910, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 845, speed: 16 }
-        );
-        return b;
+        base.spikes.push({ x: 745, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 690, speed: 17 });
+        return base;
       }
 
-      // ---- LV 3: Patrolling circular saw + crumbling stones + ceiling crusher ----
+      // LV 3: Patrolling circular saw + crumbling stones + ceiling crusher
       if (lvlNum === 3) {
-        const b = makeBase(1240);
-        b.platforms.push(
-          { x: 32, y: FLOOR_Y, w: 338, h: 120, solid: true, safeGround: true },
-          { x: 432, y: FLOOR_Y - 10, w: 66, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
-          { x: 562, y: FLOOR_Y - 20, w: 66, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
-          { x: 690, y: FLOOR_Y, w: 518, h: 120, solid: true, safeGround: true }
+        base.platforms.push(
+          { x: 36, y: FLOOR_Y, w: 274, h: 120, solid: true, safeGround: true },
+          { x: 368, y: FLOOR_Y - 8, w: 62, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
+          { x: 492, y: FLOOR_Y - 16, w: 62, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
+          { x: 616, y: FLOOR_Y, w: 308, h: 120, solid: true, safeGround: true }
         );
-        b.saws.push(
-          { x: 330, y: FLOOR_Y - 4, r: 16, vx: -175, minX: 160, maxX: 350, rot: 0 }
-        );
-        b.crushers.push(
-          { x: 870, y: 28, w: 72, h: 108, restY: 28, floorY: FLOOR_Y - 108, triggerX: 810, state: 'idle', timer: 0, fallSpeed: 820 }
-        );
-        return b;
+        base.saws.push({ x: 280, y: FLOOR_Y - 4, r: 16, vx: -170, minX: 150, maxX: 295, rot: 0 });
+        base.crushers.push({ x: 710, y: 32, w: 70, h: 112, restY: 32, floorY: FLOOR_Y - 112, triggerX: 655, state: 'idle', timer: 0, fallSpeed: 840 });
+        return base;
       }
 
-      // ---- LV 4: Horizontal spike dart volley + drop floor + pop-up spike ----
+      // LV 4: Horizontal spike dart volley + drop floor + pop-up spike
       if (lvlNum === 4) {
-        const b = makeBase(1260);
-        b.platforms.push(
-          { x: 32, y: FLOOR_Y, w: 378, h: 120, solid: true, safeGround: true },
-          { x: 410, y: FLOOR_Y, w: 94, h: 120, solid: true, dropTriggerX: 382, shake: 0.06, dropping: false, vy: 0 },
-          { x: 504, y: FLOOR_Y, w: 724, h: 120, solid: true, safeGround: true }
+        base.platforms.push(
+          { x: 36, y: FLOOR_Y, w: 314, h: 120, solid: true, safeGround: true },
+          { x: 350, y: FLOOR_Y, w: 92, h: 120, solid: true, dropTriggerX: 320, shake: 0.06, dropping: false, vy: 0 },
+          { x: 442, y: FLOOR_Y, w: 482, h: 120, solid: true, safeGround: true }
         );
-        b.darts.push(
-          { x: 1228, y: FLOOR_Y - 18, w: 34, h: 12, vx: -560, triggerX: 210, fired: false },
-          { x: 1228, y: FLOOR_Y - 18, w: 34, h: 12, vx: -600, triggerX: 620, fired: false }
+        base.darts.push(
+          { x: VW - 36, y: FLOOR_Y - 18, w: 34, h: 12, vx: -570, triggerX: 210, fired: false },
+          { x: VW - 36, y: FLOOR_Y - 18, w: 34, h: 12, vx: -610, triggerX: 520, fired: false }
         );
-        b.spikes.push(
-          { x: 960, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 895, speed: 17 }
-        );
-        return b;
+        base.spikes.push({ x: 750, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 695, speed: 18 });
+        return base;
       }
 
-      // ---- LV 5: Fake Exit Door -> turns into spikes, real door unlocks further right ----
+      // LV 5: Fake Exit Door -> turns into spikes, real door unlocks at far right
       if (lvlNum === 5) {
-        const b = makeBase(1280);
-        b.platforms.push(
-          { x: 32, y: FLOOR_Y, w: 668, h: 120, solid: true, safeGround: true },
-          { x: 762, y: FLOOR_Y, w: 486, h: 120, solid: true, safeGround: true, slideTriggerX: 685, targetX: 812, sliding: false, speed: 480 }
+        base.platforms.push(
+          { x: 36, y: FLOOR_Y, w: 514, h: 120, solid: true, safeGround: true },
+          { x: 610, y: FLOOR_Y, w: 314, h: 120, solid: true, safeGround: true, slideTriggerX: 540, targetX: 655, sliding: false, speed: 480 }
         );
-        b.fakeDoors.push(
-          { x: 520, y: FLOOR_Y - 56, w: 38, h: 56, triggerX: 465, sprung: false }
+        base.fakeDoors.push({ x: 440, y: FLOOR_Y - 58, w: 38, h: 58, triggerX: 390, sprung: false });
+        base.spikes.push(
+          { x: 442, y: FLOOR_Y, w: 34, h: 28, dir: 'up', progress: 0, triggerX: 390, speed: 18 },
+          { x: 760, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 705, speed: 17 }
         );
-        b.spikes.push(
-          { x: 522, y: FLOOR_Y, w: 34, h: 28, dir: 'up', progress: 0, triggerX: 465, speed: 18 },
-          { x: 990, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 930, speed: 16 }
-        );
-        b.door = { x: 1160, y: FLOOR_Y - 56, w: 38, h: 56, active: false };
-        return b;
+        base.door = { x: 862, y: FLOOR_Y - 58, w: 38, h: 58, active: false };
+        return base;
       }
 
-      // ---- LV 6: Reverse Controls Zone (◀⇄▶) + twin pits + pop-up spike ----
+      // LV 6: Reverse Controls Zone (◀⇄▶) + twin pits
       if (lvlNum === 6) {
-        const b = makeBase(1260);
-        b.platforms.push(
-          { x: 32, y: FLOOR_Y, w: 388, h: 120, solid: true, safeGround: true },
-          { x: 500, y: FLOOR_Y, w: 220, h: 120, solid: true, safeGround: true },
-          { x: 800, y: FLOOR_Y, w: 428, h: 120, solid: true, safeGround: true }
+        base.platforms.push(
+          { x: 36, y: FLOOR_Y, w: 304, h: 120, solid: true, safeGround: true },
+          { x: 416, y: FLOOR_Y, w: 180, h: 120, solid: true, safeGround: true },
+          { x: 672, y: FLOOR_Y, w: 252, h: 120, solid: true, safeGround: true }
         );
-        b.zones.push(
-          { type: 'invert', x: 340, y: 60, w: 28, h: FLOOR_Y - 60, triggered: false }
-        );
-        b.spikes.push(
-          { x: 980, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 920, speed: 16 }
-        );
-        return b;
+        base.zones.push({ type: 'invert', x: 280, y: 60, w: 26, h: FLOOR_Y - 60, triggered: false });
+        base.spikes.push({ x: 775, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 720, speed: 16 });
+        return base;
       }
 
-      // ---- LV 7: Crumble Gauntlet + spike dart + runaway door ----
+      // LV 7: Gravity Flip Zone (▲▼) + ceiling run + flip back
       if (lvlNum === 7) {
-        const b = makeBase(1300);
-        b.platforms.push(
-          { x: 32, y: FLOOR_Y, w: 228, h: 120, solid: true, safeGround: true },
-          { x: 322, y: FLOOR_Y - 8, w: 62, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
-          { x: 448, y: FLOOR_Y - 16, w: 62, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
-          { x: 574, y: FLOOR_Y - 8, w: 62, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
-          { x: 700, y: FLOOR_Y, w: 568, h: 120, solid: true, safeGround: true }
+        base.platforms.push(
+          { x: 36, y: FLOOR_Y, w: 244, h: 120, solid: true, safeGround: true },
+          { x: 650, y: FLOOR_Y, w: 274, h: 120, solid: true, safeGround: true }
         );
-        b.darts.push(
-          { x: 1268, y: FLOOR_Y - 26, w: 34, h: 12, vx: -600, triggerX: 440, fired: false }
+        base.zones.push(
+          { type: 'gravity', x: 240, y: 32, w: 26, h: FLOOR_Y - 32, triggered: false },
+          { type: 'gravity', x: 660, y: 32, w: 26, h: FLOOR_Y - 32, triggered: false }
         );
-        b.door = { x: 1090, y: FLOOR_Y - 56, w: 38, h: 56, active: true, runawayX: 1020, targetX: 1190, targetY: FLOOR_Y - 56, fled: false };
-        b.spikes.push(
-          { x: 1092, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 1020, speed: 18 }
+        base.spikes.push(
+          { x: 440, y: 32, w: 36, h: 26, dir: 'down', progress: 0, triggerX: 385, speed: 16 },
+          { x: 770, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 715, speed: 17 }
         );
-        return b;
+        return base;
       }
 
-      // ---- LV 8: Crusher Corridor (3 staggered crushers + bonkBlock + saw) ----
+      // LV 8: Crusher Corridor + invisible bonk + saw
       if (lvlNum === 8) {
-        const b = makeBase(1340);
-        b.platforms.push(
-          { x: 32, y: FLOOR_Y, w: 1276, h: 120, solid: true, safeGround: true },
-          { x: 760, y: FLOOR_Y - 108, w: 72, h: 28, solid: true, bonkBlock: true, revealed: false }
+        base.platforms.push(
+          { x: 36, y: FLOOR_Y, w: 888, h: 120, solid: true, safeGround: true },
+          { x: 620, y: FLOOR_Y - 108, w: 70, h: 28, solid: true, bonkBlock: true, revealed: false }
         );
-        b.crushers.push(
-          { x: 310, y: 28, w: 68, h: 108, restY: 28, floorY: FLOOR_Y - 108, triggerX: 255, state: 'idle', timer: 0, fallSpeed: 820 },
-          { x: 465, y: 28, w: 68, h: 108, restY: 28, floorY: FLOOR_Y - 108, triggerX: 410, state: 'idle', timer: 0, fallSpeed: 860 },
-          { x: 620, y: 28, w: 68, h: 108, restY: 28, floorY: FLOOR_Y - 108, triggerX: 565, state: 'idle', timer: 0, fallSpeed: 900 }
+        base.crushers.push(
+          { x: 240, y: 32, w: 64, h: 112, restY: 32, floorY: FLOOR_Y - 112, triggerX: 190, state: 'idle', timer: 0, fallSpeed: 840 },
+          { x: 380, y: 32, w: 64, h: 112, restY: 32, floorY: FLOOR_Y - 112, triggerX: 330, state: 'idle', timer: 0, fallSpeed: 880 },
+          { x: 520, y: 32, w: 64, h: 112, restY: 32, floorY: FLOOR_Y - 112, triggerX: 470, state: 'idle', timer: 0, fallSpeed: 920 }
         );
-        b.saws.push(
-          { x: 1080, y: FLOOR_Y - 4, r: 16, vx: -210, minX: 890, maxX: 1110, rot: 0 }
-        );
-        return b;
+        base.saws.push({ x: 810, y: FLOOR_Y - 4, r: 16, vx: -195, minX: 690, maxX: 830, rot: 0 });
+        return base;
       }
 
-      // ---- LV 9: Twin Saws + Drop Floors + Fake Door ----
+      // LV 9: Crumble Gauntlet + Spike Dart + Runaway Door
       if (lvlNum === 9) {
-        const b = makeBase(1380);
-        b.platforms.push(
-          { x: 32, y: FLOOR_Y, w: 308, h: 120, solid: true, safeGround: true },
-          { x: 340, y: FLOOR_Y, w: 92, h: 120, solid: true, dropTriggerX: 312, shake: 0.06, dropping: false, vy: 0 },
-          { x: 432, y: FLOOR_Y, w: 468, h: 120, solid: true, safeGround: true },
-          { x: 900, y: FLOOR_Y, w: 92, h: 120, solid: true, dropTriggerX: 870, shake: 0.06, dropping: false, vy: 0 },
-          { x: 992, y: FLOOR_Y, w: 356, h: 120, solid: true, safeGround: true }
+        base.platforms.push(
+          { x: 36, y: FLOOR_Y, w: 184, h: 120, solid: true, safeGround: true },
+          { x: 282, y: FLOOR_Y - 8, w: 60, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
+          { x: 404, y: FLOOR_Y - 16, w: 60, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
+          { x: 526, y: FLOOR_Y - 8, w: 60, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
+          { x: 648, y: FLOOR_Y, w: 276, h: 120, solid: true, safeGround: true }
         );
-        b.saws.push(
-          { x: 760, y: FLOOR_Y - 4, r: 16, vx: -190, minX: 490, maxX: 820, rot: 0 }
-        );
-        b.fakeDoors.push(
-          { x: 1120, y: FLOOR_Y - 56, w: 38, h: 56, triggerX: 1065, sprung: false }
-        );
-        b.spikes.push(
-          { x: 1122, y: FLOOR_Y, w: 34, h: 28, dir: 'up', progress: 0, triggerX: 1065, speed: 18 }
-        );
-        b.door = { x: 1260, y: FLOOR_Y - 56, w: 38, h: 56, active: false };
-        return b;
+        base.darts.push({ x: VW - 36, y: FLOOR_Y - 24, w: 34, h: 12, vx: -600, triggerX: 380, fired: false });
+        base.door = { x: 755, y: FLOOR_Y - 58, w: 38, h: 58, active: true, runawayX: 700, targetX: 865, targetY: FLOOR_Y - 58, fled: false };
+        base.spikes.push({ x: 757, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 700, speed: 18 });
+        return base;
       }
 
-      // ---- LV 10: Devil's Finale (All Traps Combined) ----
+      // LV 10: Devil's Finale
       if (lvlNum === 10) {
-        const b = makeBase(1440);
-        b.platforms.push(
-          { x: 32, y: FLOOR_Y, w: 238, h: 120, solid: true, safeGround: true },
-          { x: 270, y: FLOOR_Y, w: 92, h: 120, solid: true, dropTriggerX: 242, shake: 0.06, dropping: false, vy: 0 },
-          { x: 362, y: FLOOR_Y, w: 348, h: 120, solid: true, safeGround: true },
-          { x: 772, y: FLOOR_Y - 10, w: 66, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
-          { x: 900, y: FLOOR_Y, w: 508, h: 120, solid: true, safeGround: true }
+        base.platforms.push(
+          { x: 36, y: FLOOR_Y, w: 194, h: 120, solid: true, safeGround: true },
+          { x: 230, y: FLOOR_Y, w: 88, h: 120, solid: true, dropTriggerX: 204, shake: 0.06, dropping: false, vy: 0 },
+          { x: 318, y: FLOOR_Y, w: 242, h: 120, solid: true, safeGround: true },
+          { x: 622, y: FLOOR_Y - 10, w: 60, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 },
+          { x: 744, y: FLOOR_Y, w: 180, h: 120, solid: true, safeGround: true }
         );
-        b.crushers.push(
-          { x: 520, y: 28, w: 70, h: 108, restY: 28, floorY: FLOOR_Y - 108, triggerX: 465, state: 'idle', timer: 0, fallSpeed: 880 }
-        );
-        b.darts.push(
-          { x: 1408, y: FLOOR_Y - 18, w: 34, h: 12, vx: -620, triggerX: 600, fired: false }
-        );
-        b.saws.push(
-          { x: 1180, y: FLOOR_Y - 4, r: 16, vx: -200, minX: 960, maxX: 1210, rot: 0 }
-        );
-        b.door = { x: 1265, y: FLOOR_Y - 56, w: 38, h: 56, active: true, runawayX: 1200, targetX: 1350, targetY: FLOOR_Y - 56, fled: false };
-        b.spikes.push(
-          { x: 1267, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 1200, speed: 18 }
-        );
-        return b;
+        base.crushers.push({ x: 420, y: 32, w: 66, h: 112, restY: 32, floorY: FLOOR_Y - 112, triggerX: 370, state: 'idle', timer: 0, fallSpeed: 880 });
+        base.darts.push({ x: VW - 36, y: FLOOR_Y - 18, w: 34, h: 12, vx: -620, triggerX: 490, fired: false });
+        base.fakeDoors.push({ x: 775, y: FLOOR_Y - 58, w: 38, h: 58, triggerX: 730, sprung: false });
+        base.spikes.push({ x: 777, y: FLOOR_Y, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 730, speed: 18 });
+        base.door = { x: 868, y: FLOOR_Y - 58, w: 38, h: 58, active: false };
+        return base;
       }
 
       // =======================================================================
-      // LV 11+ DETERMINISTIC INFINITE PROCEDURAL GENERATOR (1250px - 1500px)
+      // LV 11+ INFINITE SEEDED HARDCORE GENERATOR (960x540)
       // =======================================================================
       const rand = mulberry32(lvlNum * 7919);
       const diff = Math.min(1, (lvlNum - 10) / 35);
-      const modCount = lvlNum <= 20 ? 5 : (lvlNum <= 35 ? 6 : 7);
-      const totalW = 1220 + Math.min(280, (modCount - 5) * 140);
-      const b = makeBase(totalW);
+      const modCount = lvlNum <= 22 ? 4 : 5;
 
-      // Safe spawn zone (32..210)
-      b.platforms.push({ x: 32, y: FLOOR_Y, w: 178, h: 120, solid: true, safeGround: true });
-
-      const usableW = (totalW - 190) - 210;
+      base.platforms.push({ x: 36, y: FLOOR_Y, w: 144, h: 120, solid: true, safeGround: true });
+      const usableW = 790 - 180;
       const segW = Math.floor(usableW / modCount);
-      let curX = 210;
+      let curX = 180;
 
       const pool = ['dropFloor', 'expandPit', 'popupSpike', 'bonkJump', 'crusher', 'patrolSaw', 'crumbleStone'];
       let lastType = '';
@@ -838,155 +1158,139 @@
         if (type === lastType) type = pool[(pool.indexOf(type) + 1) % pool.length];
         lastType = type;
 
-        const w = (m === modCount - 1) ? ((totalW - 190) - curX) : segW;
+        const w = (m === modCount - 1) ? (790 - curX) : segW;
         const fastSpd = 16 + diff * 8;
 
         if (type === 'dropFloor') {
-          const pitW = Math.min(100, Math.max(70, Math.floor(w * 0.48)));
-          const leadW = Math.max(36, Math.floor((w - pitW) * 0.45));
+          const pitW = Math.min(92, Math.max(66, Math.floor(w * 0.5)));
+          const leadW = Math.max(26, Math.floor((w - pitW) * 0.42));
           const trailW = w - leadW - pitW;
-          b.platforms.push({ x: curX, y: FLOOR_Y, w: leadW, h: 120, solid: true, safeGround: true });
-          b.platforms.push({
+          base.platforms.push({ x: curX, y: FLOOR_Y, w: leadW, h: 120, solid: true, safeGround: true });
+          base.platforms.push({
             x: curX + leadW, y: FLOOR_Y, w: pitW, h: 120, solid: true,
-            dropTriggerX: curX + leadW - 26 - diff * 12, shake: 0.06, dropping: false, vy: 0
+            dropTriggerX: curX + leadW - 24 - diff * 12, shake: 0.06, dropping: false, vy: 0
           });
-          if (trailW > 0) b.platforms.push({ x: curX + leadW + pitW, y: FLOOR_Y, w: trailW, h: 120, solid: true, safeGround: true });
+          if (trailW > 0) base.platforms.push({ x: curX + leadW + pitW, y: FLOOR_Y, w: trailW, h: 120, solid: true, safeGround: true });
         } else if (type === 'expandPit') {
-          const initGap = 56;
-          const expand = Math.min(44, 26 + Math.floor(diff * 18));
-          const leadW = Math.max(36, Math.floor((w - initGap - expand) * 0.4));
+          const initGap = 52;
+          const expand = Math.min(38, 24 + Math.floor(diff * 14));
+          const leadW = Math.max(24, Math.floor((w - initGap - expand) * 0.38));
           const trailStart = curX + leadW + initGap;
-          const trailW = Math.max(60, (curX + w) - trailStart);
-          b.platforms.push({ x: curX, y: FLOOR_Y, w: leadW, h: 120, solid: true, safeGround: true });
-          b.platforms.push({
+          const trailW = Math.max(46, (curX + w) - trailStart);
+          base.platforms.push({ x: curX, y: FLOOR_Y, w: leadW, h: 120, solid: true, safeGround: true });
+          base.platforms.push({
             x: trailStart, y: FLOOR_Y, w: trailW, h: 120, solid: true, safeGround: true,
-            slideTriggerX: curX + leadW - 16, targetX: trailStart + expand, sliding: false, speed: 460 + diff * 160
+            slideTriggerX: curX + leadW - 14, targetX: trailStart + expand, sliding: false, speed: 460 + diff * 150
           });
         } else if (type === 'popupSpike') {
-          b.platforms.push({ x: curX, y: FLOOR_Y, w, h: 120, solid: true, safeGround: true });
+          base.platforms.push({ x: curX, y: FLOOR_Y, w, h: 120, solid: true, safeGround: true });
           const spX = curX + Math.floor(w * 0.5);
-          b.spikes.push({
-            x: spX, y: FLOOR_Y, w: 32, h: 26, dir: 'up', progress: 0,
-            triggerX: spX - 52 - diff * 14, speed: fastSpd
-          });
+          base.spikes.push({ x: spX, y: FLOOR_Y, w: 32, h: 26, dir: 'up', progress: 0, triggerX: spX - 50 - diff * 12, speed: fastSpd });
         } else if (type === 'bonkJump') {
-          const gapW = Math.min(92, Math.floor(w * 0.48));
-          const leadW = Math.max(36, Math.floor((w - gapW) * 0.45));
+          const gapW = Math.min(86, Math.floor(w * 0.48));
+          const leadW = Math.max(26, Math.floor((w - gapW) * 0.42));
           const trailW = w - leadW - gapW;
-          b.platforms.push({ x: curX, y: FLOOR_Y, w: leadW, h: 120, solid: true, safeGround: true });
-          if (trailW > 0) b.platforms.push({ x: curX + leadW + gapW, y: FLOOR_Y, w: trailW, h: 120, solid: true, safeGround: true });
-          b.platforms.push({
-            x: curX + leadW + 6, y: FLOOR_Y - 108, w: Math.max(48, gapW - 12), h: 28,
-            solid: true, bonkBlock: true, revealed: false
-          });
+          base.platforms.push({ x: curX, y: FLOOR_Y, w: leadW, h: 120, solid: true, safeGround: true });
+          if (trailW > 0) base.platforms.push({ x: curX + leadW + gapW, y: FLOOR_Y, w: trailW, h: 120, solid: true, safeGround: true });
+          base.platforms.push({ x: curX + leadW + 6, y: FLOOR_Y - 108, w: Math.max(44, gapW - 12), h: 28, solid: true, bonkBlock: true, revealed: false });
         } else if (type === 'crusher') {
-          b.platforms.push({ x: curX, y: FLOOR_Y, w, h: 120, solid: true, safeGround: true });
-          const crW = Math.min(64, Math.max(46, Math.floor(w * 0.42)));
+          base.platforms.push({ x: curX, y: FLOOR_Y, w, h: 120, solid: true, safeGround: true });
+          const crW = Math.min(60, Math.max(44, Math.floor(w * 0.42)));
           const crX = curX + Math.floor((w - crW) * 0.5);
-          b.crushers.push({
-            x: crX, y: 28, w: crW, h: 108, restY: 28, floorY: FLOOR_Y - 108,
-            triggerX: crX - 48 - diff * 14, state: 'idle', timer: 0, fallSpeed: 800 + diff * 220
-          });
+          base.crushers.push({ x: crX, y: 32, w: crW, h: 112, restY: 32, floorY: FLOOR_Y - 112, triggerX: crX - 46 - diff * 12, state: 'idle', timer: 0, fallSpeed: 820 + diff * 200 });
         } else if (type === 'patrolSaw') {
-          b.platforms.push({ x: curX, y: FLOOR_Y, w, h: 120, solid: true, safeGround: true });
-          const minX = curX + 20, maxX = curX + w - 20;
-          if (maxX > minX + 28) {
-            b.saws.push({ x: maxX, y: FLOOR_Y - 4, r: 15, vx: -(150 + diff * 100), minX, maxX, rot: 0 });
+          base.platforms.push({ x: curX, y: FLOOR_Y, w, h: 120, solid: true, safeGround: true });
+          const minX = curX + 18, maxX = curX + w - 18;
+          if (maxX > minX + 24) {
+            base.saws.push({ x: maxX, y: FLOOR_Y - 4, r: 15, vx: -(150 + diff * 95), minX, maxX, rot: 0 });
           }
         } else {
-          const stW = Math.max(54, Math.min(70, w - 76));
+          const stW = Math.max(50, Math.min(64, w - 68));
           const stX = curX + Math.floor((w - stW) * 0.5);
-          b.platforms.push({
-            x: stX, y: FLOOR_Y - (rand() < 0.4 ? 14 : 0), w: stW, h: 22, solid: true,
-            crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0
-          });
+          base.platforms.push({ x: stX, y: FLOOR_Y - (rand() < 0.4 ? 12 : 0), w: stW, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.18, dropping: false, vy: 0 });
         }
 
         curX += w;
       }
 
-      // Safe exit platform
-      b.platforms.push({ x: totalW - 190, y: FLOOR_Y, w: 158, h: 120, solid: true, safeGround: true });
+      base.platforms.push({ x: 790, y: FLOOR_Y, w: 134, h: 120, solid: true, safeGround: true });
 
-      // Global Hardcore Modifiers
-      if (rand() < 0.48) {
-        b.darts.push({
-          x: totalW - 32, y: FLOOR_Y - 18, w: 34, h: 12, vx: -(560 + diff * 150),
-          triggerX: 280 + Math.floor(rand() * 340), fired: false
-        });
+      if (rand() < 0.45) {
+        base.darts.push({ x: VW - 36, y: FLOOR_Y - 18, w: 34, h: 12, vx: -(560 + diff * 150), triggerX: 250 + Math.floor(rand() * 280), fired: false });
       }
-      if (lvlNum >= 14 && rand() < 0.24) {
-        b.zones.push({
-          type: 'invert', x: 420 + Math.floor(rand() * 240), y: 60, w: 26, h: FLOOR_Y - 60, triggered: false
-        });
+      if (lvlNum >= 14 && rand() < 0.22) {
+        base.zones.push({ type: 'invert', x: 340 + Math.floor(rand() * 200), y: 60, w: 26, h: FLOOR_Y - 60, triggered: false });
       }
-      if (rand() < 0.36) {
-        b.door = { x: totalW - 175, y: FLOOR_Y - 56, w: 38, h: 56, active: true, runawayX: totalW - 230, targetX: totalW - 95, targetY: FLOOR_Y - 56, fled: false };
-        b.spikes.push({
-          x: totalW - 173, y: FLOOR_Y, w: 32, h: 24, dir: 'up', progress: 0, triggerX: totalW - 230, speed: 17 + diff * 6
-        });
+      if (rand() < 0.35) {
+        base.door = { x: 792, y: FLOOR_Y - 58, w: 38, h: 58, active: true, runawayX: 740, targetX: 868, targetY: FLOOR_Y - 58, fled: false };
+        base.spikes.push({ x: 794, y: FLOOR_Y, w: 32, h: 24, dir: 'up', progress: 0, triggerX: 740, speed: 18 });
       }
 
-      return b;
+      return base;
     }
 
     // =========================================================================
-    // 4. DOM REFERENCES & GAME STATE
+    // 6. DOM REFERENCES & GAME STATE
     // =========================================================================
-    const homePage = document.getElementById('homePage');
+    const homeScreen = document.getElementById('homeScreen');
+    const mapScreen = document.getElementById('mapScreen');
+    const mapBody = document.getElementById('mapBody');
     const gameOverlay = document.getElementById('gameOverlay');
-    const canvasZone = document.getElementById('canvasZone');
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const toastBanner = document.getElementById('toastBanner');
-    const confirmModal = document.getElementById('confirmModal');
+    const authModal = document.getElementById('authModal');
 
-    const homeCurLvl = document.getElementById('homeCurLvl');
-    const homeBestLvl = document.getElementById('homeBestLvl');
-    const homeDeaths = document.getElementById('homeDeaths');
+    const homePinLabel = document.getElementById('homePinLabel');
+    const syncDot = document.getElementById('syncDot');
+    const homeBestVal = document.getElementById('homeBestVal');
+    const homeClearedVal = document.getElementById('homeClearedVal');
+    const homeDeathsVal = document.getElementById('homeDeathsVal');
+    const playBtn = document.getElementById('playBtn');
+    const openAuthBtn = document.getElementById('openAuthBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
     const homeSoundBtn = document.getElementById('homeSoundBtn');
 
     const hudLv = document.getElementById('hudLv');
-    const hudTier = document.getElementById('hudTier');
     const hudBest = document.getElementById('hudBest');
     const hudDeaths = document.getElementById('hudDeaths');
+    const hudPin = document.getElementById('hudPin');
     const hudSoundBtn = document.getElementById('hudSoundBtn');
     const skipBtn = document.getElementById('skipBtn');
 
     let isPlaying = false;
     let enteredFullscreen = false;
-    let currentLevelNum = saveData.currentLevel;
-    let level = buildLevel(currentLevelNum);
+    let currentLevelNum = 1;
+    let level = buildLevel(1);
     let levelDeaths = 0;
 
     // Smart '1-Step-Back' Checkpoint State
-    let checkpoint = { x: 76, y: FLOOR_Y - PH, active: false };
-    let furthestSafeX = 76;
-    let safeHistory = [{ x: 76, y: FLOOR_Y - PH }];
+    let checkpoint = { x: 74, y: FLOOR_Y - PH, active: false };
+    let furthestSafeX = 74;
+    let safeHistory = [{ x: 74, y: FLOOR_Y - PH }];
     let rapidDeathCount = 0;
     let lastRespawnTime = 0;
 
     const player = {
-      x: 76, y: FLOOR_Y - PH,
+      x: 74, y: FLOOR_Y - PH,
       vx: 0, vy: 0,
       w: PW, h: PH,
       grounded: false, wasGrounded: false,
       coyoteTimer: 0, jumpBuffer: 0,
       facing: 1,
+      gravityDir: 1,
       invertControls: false,
       scaleX: 1, scaleY: 1,
       runCycle: 0,
       alive: true, respawnTimer: 0
     };
 
-    const cam = { x: 0 };
     const wipe = { active: false, phase: 'close', r: 0, nextLevel: 2 };
     let pixels = [];
     let popups = [];
     let shakeTime = 0, shakeMag = 0;
     let flashAlpha = 0;
     let toastTimeout = null;
-
     const input = { left: false, right: false, jumpHeld: false };
 
     function showToast(msg) {
@@ -996,20 +1300,88 @@
       toastTimeout = setTimeout(() => toastBanner.classList.remove('show'), 1400);
     }
 
-    function syncHomeStats() {
-      homeCurLvl.textContent = `LV ${saveData.currentLevel}`;
-      homeBestLvl.textContent = `LV ${saveData.bestLevel}`;
-      homeDeaths.textContent = String(saveData.totalDeaths);
-      document.getElementById('playBtn').textContent = saveData.currentLevel > 1
-        ? `▶ RESUME LV ${saveData.currentLevel}`
-        : '▶ PLAY';
+    function syncUI() {
+      const pinText = account.isGuest ? 'GUEST MODE' : `PIN: ${account.pin}`;
+      homePinLabel.textContent = pinText;
+      document.getElementById('mapPinBadge').textContent = pinText;
+      hudPin.textContent = account.isGuest ? 'PIN: GUEST' : `PIN: ${account.pin}`;
+
+      const hasCloud = !account.isGuest && !!firebaseUrl(account.pin);
+      syncDot.className = 'sync-dot' + (hasCloud ? '' : ' local');
+
+      openAuthBtn.style.display = account.isGuest ? 'inline-block' : 'none';
+      logoutBtn.style.display = account.isGuest ? 'none' : 'inline-block';
+
+      homeBestVal.textContent = `LV ${account.highestLevel}`;
+      homeClearedVal.textContent = String(account.clearedLevels.length);
+      homeDeathsVal.textContent = String(account.deaths);
+      playBtn.textContent = account.highestLevel > 1 ? `▶ RESUME LEVEL ${account.highestLevel}` : '▶ PLAY LEVEL 1';
     }
 
     // =========================================================================
-    // 5. SMART '1-STEP-BACK' CHECKPOINT LOGIC
+    // 7. INTERACTIVE LEVEL MAP (DOOR GRID)
+    // =========================================================================
+    function renderLevelMap() {
+      mapBody.innerHTML = '';
+      const totalDoors = Math.max(15, account.highestLevel + 5);
+      const totalWorlds = Math.ceil(totalDoors / 5);
+
+      for (let w = 0; w < totalWorlds; w++) {
+        const pal = WORLDS[w % WORLDS.length];
+        const sec = document.createElement('div');
+        sec.className = 'world-section';
+        sec.style.backgroundColor = pal.bg;
+
+        const startLv = w * 5 + 1;
+        const endLv = Math.min(totalDoors, startLv + 4);
+
+        const head = document.createElement('div');
+        head.className = 'world-heading mono';
+        head.innerHTML = `<span>WORLD ${w + 1} // ${pal.name}</span><span>LV ${startLv}–${endLv}</span>`;
+        sec.appendChild(head);
+
+        const row = document.createElement('div');
+        row.className = 'doors-row';
+
+        for (let lv = startLv; lv <= endLv; lv++) {
+          const isCleared = account.clearedLevels.includes(lv);
+          const isCurrent = lv === account.highestLevel;
+          const isUnlocked = lv <= account.highestLevel;
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'door-card mono ' + (isCurrent ? 'current' : (isCleared ? 'cleared' : (isUnlocked ? '' : 'locked')));
+          card.disabled = !isUnlocked;
+
+          if (!isUnlocked) {
+            card.innerHTML = `<span style="font-size:18px;">🔒</span><span class="door-sub">LV ${lv}</span>`;
+          } else {
+            card.innerHTML = `
+              <span class="door-num">${lv}</span>
+              <span class="door-sub">${isCurrent ? 'PLAY' : (isCleared ? 'REPLAY' : 'OPEN')}</span>
+            `;
+            card.addEventListener('click', () => enterGameAtLevel(lv));
+          }
+          row.appendChild(card);
+        }
+
+        sec.appendChild(row);
+        mapBody.appendChild(sec);
+      }
+    }
+
+    function openMapScreen() {
+      exitToHome(false);
+      homeScreen.style.display = 'none';
+      renderLevelMap();
+      mapScreen.classList.add('active');
+    }
+
+    // =========================================================================
+    // 8. SMART '1-STEP-BACK' CHECKPOINT LOGIC
     // =========================================================================
     function isSafeStandingSpot(testX, testY) {
-      // Must stand solidly on a non-collapsing, non-frame safeGround platform
+      if (player.gravityDir !== 1) return false;
       let onSolid = false;
       for (const p of level.platforms) {
         if (!p.solid || !p.safeGround || p.dropping || p.crumbleStone || p.dropTriggerX !== undefined) continue;
@@ -1019,8 +1391,6 @@
         }
       }
       if (!onSolid) return false;
-
-      // Never place checkpoint directly on a spike
       for (const sp of level.spikes) {
         if (testX + PW > sp.x - 10 && testX < sp.x + sp.w + 10) return false;
       }
@@ -1028,20 +1398,17 @@
     }
 
     function tryAdvanceCheckpoint() {
-      if (!player.grounded || !player.alive) return;
-      if (player.x <= furthestSafeX + 46) return;
+      if (!player.grounded || !player.alive || player.gravityDir !== 1) return;
+      if (player.x <= furthestSafeX + 60) return;
       if (!isSafeStandingSpot(player.x, player.y)) return;
 
       furthestSafeX = player.x;
-
-      // Compute 1-step-back (~48px behind) and clamp onto verified solid floor
-      let cpX = player.x - 48;
+      let cpX = player.x - 60;
       let cpY = player.y;
 
       if (!isSafeStandingSpot(cpX, cpY)) {
-        // Fallback: try slight offsets toward current safe position
         let found = false;
-        for (let off = 36; off >= 0; off -= 12) {
+        for (let off = 45; off >= 0; off -= 15) {
           if (isSafeStandingSpot(player.x - off, player.y)) {
             cpX = player.x - off;
             found = true;
@@ -1051,10 +1418,10 @@
         if (!found) return;
       }
 
-      if (cpX > checkpoint.x + 28) {
+      if (cpX > checkpoint.x + 30) {
         checkpoint = { x: cpX, y: cpY, active: true };
         safeHistory.push({ x: cpX, y: cpY });
-        if (safeHistory.length > 12) safeHistory.shift();
+        if (safeHistory.length > 10) safeHistory.shift();
         rapidDeathCount = 0;
         SFX.checkpoint();
         showToast('+1 CHECKPOINT');
@@ -1062,26 +1429,20 @@
     }
 
     // =========================================================================
-    // 6. LEVEL LOADING, RESPAWN & FULLSCREEN FLOW
+    // 9. LEVEL LOADING, RESPAWN & LANDSCAPE FULLSCREEN FLOW
     // =========================================================================
     function loadLevel(lvlNum, resetCheckpoint = true) {
       currentLevelNum = lvlNum;
       if (resetCheckpoint) levelDeaths = 0;
 
-      saveData.currentLevel = currentLevelNum;
-      if (currentLevelNum > saveData.bestLevel) saveData.bestLevel = currentLevelNum;
-      persistSave();
-      syncHomeStats();
-
       level = buildLevel(currentLevelNum);
       const pal = level.pal;
 
-      canvasZone.style.backgroundColor = pal.dark;
-      hudLv.textContent = `LV ${currentLevelNum}`;
+      gameOverlay.style.backgroundColor = pal.dark;
+      hudLv.textContent = `LEVEL ${currentLevelNum}`;
       hudLv.style.backgroundColor = pal.bg;
-      hudTier.textContent = getTierName(currentLevelNum);
-      hudBest.textContent = String(saveData.bestLevel);
-      hudDeaths.textContent = String(saveData.totalDeaths);
+      hudBest.textContent = String(account.highestLevel);
+      hudDeaths.textContent = String(account.deaths);
       skipBtn.classList.toggle('visible', levelDeaths >= 15);
 
       if (resetCheckpoint) {
@@ -1089,18 +1450,15 @@
         furthestSafeX = level.spawn.x;
         safeHistory = [{ x: level.spawn.x, y: level.spawn.y }];
         rapidDeathCount = 0;
-        if (currentLevelNum > 1 && (currentLevelNum - 1) % 5 === 0) {
-          showToast(`WORLD ${pal.worldNum} // ${pal.name}`);
-        }
       }
 
-      // Respawn player at active 1-step-back checkpoint
       player.x = checkpoint.x;
       player.y = checkpoint.y;
       player.vx = 0; player.vy = 0;
       player.grounded = false; player.wasGrounded = false;
       player.coyoteTimer = 0; player.jumpBuffer = 0;
       player.facing = 1;
+      player.gravityDir = 1;
       player.invertControls = false;
       player.scaleX = 1; player.scaleY = 1;
       player.runCycle = 0;
@@ -1108,16 +1466,9 @@
       player.respawnTimer = 0;
       lastRespawnTime = performance.now();
 
-      // Ensure invert zones behind checkpoint don't stay un-triggered or trap player
-      level.zones.forEach(z => {
-        if (z.x + z.w < checkpoint.x) z.triggered = true;
-      });
-      // Ensure darts triggered far behind checkpoint don't fire instantly on spawn
-      level.darts.forEach(d => {
-        if (d.triggerX < checkpoint.x - 10) d.triggerX = checkpoint.x + 28;
-      });
+      level.zones.forEach(z => { if (z.x + z.w < checkpoint.x) z.triggered = true; });
+      level.darts.forEach(d => { if (d.triggerX < checkpoint.x - 10) d.triggerX = checkpoint.x + 28; });
 
-      cam.x = Math.max(0, Math.min(level.worldW - CW, player.x - CW * 0.35));
       pixels = [];
       popups = [];
       flashAlpha = 0;
@@ -1128,13 +1479,11 @@
       player.alive = false;
       player.respawnTimer = RESPAWN_DELAY;
       levelDeaths++;
-      saveData.totalDeaths++;
-      persistSave();
-
-      hudDeaths.textContent = String(saveData.totalDeaths);
+      account.deaths++;
+      hudDeaths.textContent = String(account.deaths);
       skipBtn.classList.toggle('visible', levelDeaths >= 15);
+      syncPlayerToCloud();
 
-      // Anti-softlock failsafe: 3 rapid deaths (<1.5s) at same checkpoint -> step back
       if (performance.now() - lastRespawnTime < 1500) {
         rapidDeathCount++;
         if (rapidDeathCount >= 3 && safeHistory.length > 1) {
@@ -1153,35 +1502,39 @@
       shakeTime = 0.20;
       shakeMag = 8;
 
-      // 14-pixel shatter burst
       const cx = player.x + player.w / 2;
       const cy = player.y + player.h / 2;
       for (let i = 0; i < 14; i++) {
         const a = Math.random() * Math.PI * 2;
         const s = 90 + Math.random() * 250;
-        pixels.push({
-          x: cx, y: cy,
-          vx: Math.cos(a) * s,
-          vy: Math.sin(a) * s - 95,
-          size: 5 + Math.random() * 3.5,
-          life: 0.40
-        });
+        pixels.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 95, size: 5 + Math.random() * 3.5, life: 0.40 });
       }
     }
 
     function triggerDoorClear() {
       if (wipe.active) return;
       SFX.win();
+
+      if (!account.clearedLevels.includes(currentLevelNum)) {
+        account.clearedLevels.push(currentLevelNum);
+      }
+      if (currentLevelNum + 1 > account.highestLevel) {
+        account.highestLevel = currentLevelNum + 1;
+      }
+      syncPlayerToCloud();
+      syncUI();
+
       wipe.active = true;
       wipe.phase = 'close';
-      wipe.r = Math.hypot(CW, CH) * 0.65;
+      wipe.r = Math.hypot(VW, VH) * 0.65;
       wipe.nextLevel = currentLevelNum + 1;
     }
 
-    async function enterGame() {
+    async function enterGameAtLevel(lvlNum) {
       SFX.init();
       SFX.jump();
-      homePage.style.display = 'none';
+      homeScreen.style.display = 'none';
+      mapScreen.classList.remove('active');
       gameOverlay.classList.add('active');
       isPlaying = true;
       enteredFullscreen = false;
@@ -1195,23 +1548,23 @@
 
       try {
         if (screen.orientation && screen.orientation.lock) {
-          await screen.orientation.lock('portrait');
+          await screen.orientation.lock('landscape');
         }
       } catch (e) {}
 
       resizeCanvas();
-      loadLevel(currentLevelNum, true);
+      loadLevel(lvlNum, true);
     }
 
-    function exitToHome() {
-      if (!isPlaying) return;
+    function exitToHome(showHome = true) {
       isPlaying = false;
       input.left = false;
       input.right = false;
       input.jumpHeld = false;
       gameOverlay.classList.remove('active');
-      homePage.style.display = 'flex';
-      syncHomeStats();
+      mapScreen.classList.remove('active');
+      if (showHome) homeScreen.style.display = 'flex';
+      syncUI();
 
       if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
@@ -1220,22 +1573,22 @@
     }
 
     // =========================================================================
-    // 7. FIXED-TIMESTEP PHYSICS & TRAP UPDATE
+    // 10. FIXED-TIMESTEP PHYSICS & UPDATE LOOP
     // =========================================================================
     function rectsOverlap(a, b) {
       return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
     }
 
     function update(dt) {
-      if (!isPlaying || confirmModal.classList.contains('open')) return;
+      if (!isPlaying) return;
 
       if (wipe.active) {
-        const maxR = Math.hypot(CW, CH) * 0.65;
+        const maxR = Math.hypot(VW, VH) * 0.65;
         if (wipe.phase === 'close') {
-          wipe.r = Math.max(0, wipe.r - 1700 * dt);
+          wipe.r = Math.max(0, wipe.r - 1900 * dt);
           if (wipe.r <= 0) { loadLevel(wipe.nextLevel, true); wipe.phase = 'open'; }
         } else {
-          wipe.r += 1700 * dt;
+          wipe.r += 1900 * dt;
           if (wipe.r >= maxR) wipe.active = false;
         }
         return;
@@ -1263,7 +1616,6 @@
         return;
       }
 
-      // 1. Movement
       let dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
       if (player.invertControls) dir = -dir;
       if (dir !== 0) {
@@ -1274,13 +1626,12 @@
       }
       player.runCycle = (player.grounded && dir !== 0) ? player.runCycle + dt * 18 : 0;
 
-      // 2. Coyote Time, Jump Buffering & Variable Jump
       if (player.grounded) player.coyoteTimer = COYOTE_TIME;
       else player.coyoteTimer = Math.max(0, player.coyoteTimer - dt);
       if (player.jumpBuffer > 0) player.jumpBuffer = Math.max(0, player.jumpBuffer - dt);
 
       if (player.jumpBuffer > 0 && player.coyoteTimer > 0) {
-        player.vy = JUMP_VEL;
+        player.vy = JUMP_VEL * player.gravityDir;
         player.grounded = false;
         player.coyoteTimer = 0;
         player.jumpBuffer = 0;
@@ -1289,10 +1640,14 @@
         SFX.jump();
       }
 
-      if (!input.jumpHeld && player.vy < -200) player.vy *= 0.60;
-      player.vy = Math.min(MAX_FALL, player.vy + GRAVITY * dt);
+      if (!input.jumpHeld && player.vy * player.gravityDir < -200) {
+        player.vy *= 0.60;
+      }
 
-      // 3. Update All Trap Mechanics
+      player.vy += GRAVITY * player.gravityDir * dt;
+      if (player.gravityDir === 1) player.vy = Math.min(MAX_FALL, player.vy);
+      else player.vy = Math.max(-MAX_FALL, player.vy);
+
       const pxC = player.x + player.w / 2;
 
       level.zones.forEach(z => {
@@ -1300,8 +1655,14 @@
           z.triggered = true;
           SFX.warp();
           flashAlpha = 0.6;
-          player.invertControls = !player.invertControls;
-          popups.push({ x: pxC, y: player.y - 16, text: '◀⇄▶', life: 0.9 });
+          if (z.type === 'gravity') {
+            player.gravityDir *= -1;
+            player.grounded = false;
+            popups.push({ x: pxC, y: player.y - 14, text: player.gravityDir === -1 ? '▲ FLIP!' : '▼ NORMAL', life: 0.9 });
+          } else {
+            player.invertControls = !player.invertControls;
+            popups.push({ x: pxC, y: player.y - 14, text: '◀⇄▶', life: 0.9 });
+          }
         }
       });
 
@@ -1380,7 +1741,7 @@
         if (d.fired) d.x += d.vx * dt;
       });
 
-      // 4. Collision Resolution
+      // X Collision
       player.x += player.vx * dt;
       for (const plat of level.platforms) {
         if (!plat.solid) continue;
@@ -1390,6 +1751,7 @@
         }
       }
 
+      // Y Collision
       player.wasGrounded = player.grounded;
       player.grounded = false;
       player.y += player.vy * dt;
@@ -1400,12 +1762,16 @@
           if (player.vy > 0) {
             player.y = plat.y - player.h;
             player.vy = 0;
-            player.grounded = true;
-            if (plat.crumbleStone && !plat.stepped) plat.stepped = true;
+            if (player.gravityDir === 1) {
+              player.grounded = true;
+              if (plat.crumbleStone && !plat.stepped) plat.stepped = true;
+            }
           } else if (player.vy < 0) {
             player.y = plat.y + plat.h;
             player.vy = 0;
-            if (plat.bonkBlock && !plat.revealed) {
+            if (player.gravityDir === -1) {
+              player.grounded = true;
+            } else if (plat.bonkBlock && !plat.revealed) {
               plat.revealed = true;
               SFX.bonk();
               shakeTime = 0.14; shakeMag = 6;
@@ -1422,20 +1788,16 @@
       player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 16);
       player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 16);
 
-      // Update Smart 1-Step-Back Checkpoint when safely grounded
       tryAdvanceCheckpoint();
 
-      // Smooth Horizontal Side-Scrolling Camera
-      const targetCamX = Math.max(0, Math.min(level.worldW - CW, player.x - CW * 0.36));
-      cam.x += (targetCamX - cam.x) * Math.min(1, dt * 10);
-
-      // 5. Hazard & Door Checks
-      if (player.y > CH + 40) { killPlayer(); return; }
+      if (player.y > VH + 40 || player.y < -60) { killPlayer(); return; }
 
       for (const sp of level.spikes) {
         if (sp.progress < 0.35) continue;
         const h = sp.h * sp.progress;
-        const box = { x: sp.x + 5, y: sp.y - h + 4, w: sp.w - 10, h: h - 4 };
+        const box = sp.dir === 'down'
+          ? { x: sp.x + 5, y: sp.y, w: sp.w - 10, h: h - 4 }
+          : { x: sp.x + 5, y: sp.y - h + 4, w: sp.w - 10, h: h - 4 };
         if (rectsOverlap(player, box)) { killPlayer(); return; }
       }
 
@@ -1463,7 +1825,7 @@
     }
 
     // =========================================================================
-    // 8. FLAT 2D VECTOR RENDERER (WITH SIDE-SCROLLING CAMERA & CHECKPOINT FLAG)
+    // 11. FLAT 2D VECTOR RENDERER (960x540)
     // =========================================================================
     function drawDoor(d) {
       ctx.fillStyle = '#0D0B0A';
@@ -1481,18 +1843,14 @@
       const pal = level.pal;
       ctx.save();
 
-      // Background Fill
       ctx.fillStyle = pal.bg;
-      ctx.fillRect(0, 0, CW, CH);
+      ctx.fillRect(0, 0, VW, VH);
 
       if (shakeTime > 0) {
         ctx.translate((Math.random() - 0.5) * shakeMag, (Math.random() - 0.5) * shakeMag);
       }
 
-      // Apply Side-Scrolling Camera Transform
-      ctx.translate(-Math.round(cam.x), 0);
-
-      // 1. Minimalist Active Checkpoint Flag
+      // Checkpoint Flag
       if (checkpoint.active) {
         const fx = checkpoint.x + PW / 2;
         const fy = checkpoint.y + PH;
@@ -1507,11 +1865,10 @@
         ctx.fill();
       }
 
-      // 2. Doors (Real + Fake)
       if (level.door.active) drawDoor(level.door);
       level.fakeDoors.forEach(fd => { if (!fd.sprung) drawDoor(fd); });
 
-      // 3. Spikes
+      // Spikes
       level.spikes.forEach(sp => {
         if (sp.progress <= 0.02) return;
         const h = sp.h * sp.progress;
@@ -1521,15 +1878,21 @@
         for (let i = 0; i < teeth; i++) {
           const tx = sp.x + i * tw;
           ctx.beginPath();
-          ctx.moveTo(tx, sp.y);
-          ctx.lineTo(tx + tw / 2, sp.y - h);
-          ctx.lineTo(tx + tw, sp.y);
+          if (sp.dir === 'down') {
+            ctx.moveTo(tx, sp.y);
+            ctx.lineTo(tx + tw / 2, sp.y + h);
+            ctx.lineTo(tx + tw, sp.y);
+          } else {
+            ctx.moveTo(tx, sp.y);
+            ctx.lineTo(tx + tw / 2, sp.y - h);
+            ctx.lineTo(tx + tw, sp.y);
+          }
           ctx.closePath();
           ctx.fill();
         }
       });
 
-      // 4. Platforms & Revealed Bonk Blocks
+      // Platforms
       level.platforms.forEach(p => {
         if (p.bonkBlock && !p.revealed) return;
         const jitter = ((p.crumbleStone && p.stepped && !p.dropping) || (p.dropping && p.shake > 0))
@@ -1549,7 +1912,7 @@
         }
       });
 
-      // 5. Ceiling Crushers
+      // Crushers
       level.crushers.forEach(cr => {
         ctx.fillStyle = pal.wall;
         ctx.fillRect(cr.x, cr.y, cr.w, cr.h);
@@ -1560,7 +1923,7 @@
         }
       });
 
-      // 6. Patrolling Circular Saws
+      // Saws
       level.saws.forEach(s => {
         ctx.save();
         ctx.translate(s.x, s.y);
@@ -1581,7 +1944,7 @@
         ctx.restore();
       });
 
-      // 7. Horizontal Spike Darts
+      // Darts
       level.darts.forEach(d => {
         if (!d.fired) return;
         ctx.fillStyle = '#0D0B0A';
@@ -1594,24 +1957,25 @@
         ctx.fill();
       });
 
-      // 8. Minimalist Solid-Black Runner Character
+      // Minimalist Solid-Black Runner
       if (player.alive) {
         ctx.save();
         const cx = player.x + player.w / 2;
-        ctx.translate(cx, player.y + player.h);
-        ctx.scale(player.scaleX, player.scaleY);
+        const cy = player.y + player.h / 2;
+        ctx.translate(cx, cy);
+        ctx.scale(player.scaleX, player.scaleY * player.gravityDir);
 
         ctx.fillStyle = '#0D0B0A';
-        ctx.fillRect(-7, -30, 14, 13);
-        ctx.fillRect(-5, -17, 10, 10);
+        ctx.fillRect(-7, -15, 14, 13);
+        ctx.fillRect(-5, -2, 10, 10);
         const swing = Math.sin(player.runCycle) * 5;
-        ctx.fillRect(-5 + swing, -7, 4, 7);
-        ctx.fillRect(1 - swing, -7, 4, 7);
+        ctx.fillRect(-5 + swing, 8, 4, 7);
+        ctx.fillRect(1 - swing, 8, 4, 7);
 
         const eyeX = player.facing * 2.5;
         ctx.fillStyle = '#FFF4D6';
-        ctx.fillRect(-4 + eyeX, -26, 2.8, 3.5);
-        ctx.fillRect(1.5 + eyeX, -26, 2.8, 3.5);
+        ctx.fillRect(-4 + eyeX, -11, 2.8, 3.5);
+        ctx.fillRect(1.5 + eyeX, -11, 2.8, 3.5);
         ctx.restore();
 
         if (player.invertControls) {
@@ -1622,7 +1986,7 @@
         }
       }
 
-      // 9. Shatter Particles & Popups
+      // Particles & Popups
       ctx.fillStyle = '#0D0B0A';
       pixels.forEach(p => ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size));
 
@@ -1635,50 +1999,126 @@
       });
       ctx.globalAlpha = 1;
 
-      ctx.restore();
-
-      // Screen-Space Flash & Iris Wipe
       if (flashAlpha > 0) {
         ctx.fillStyle = `rgba(255, 244, 214, ${flashAlpha * 0.45})`;
-        ctx.fillRect(0, 0, CW, CH);
+        ctx.fillRect(0, 0, VW, VH);
       }
 
       if (wipe.active) {
         ctx.save();
         ctx.fillStyle = pal.dark;
         ctx.beginPath();
-        ctx.rect(0, 0, CW, CH);
-        ctx.arc(CW / 2, CH / 2, Math.max(0, wipe.r), 0, Math.PI * 2, true);
+        ctx.rect(0, 0, VW, VH);
+        ctx.arc(VW / 2, VH / 2, Math.max(0, wipe.r), 0, Math.PI * 2, true);
         ctx.fill('evenodd');
         ctx.restore();
       }
+
+      ctx.restore();
     }
 
     // =========================================================================
-    // 9. RESPONSIVE CANVAS SCALING & INPUT BINDINGS
+    // 12. RESPONSIVE 16:9 LANDSCAPE SCALING & AUTHENTIC MULTI-TOUCH CONTROLS
     // =========================================================================
     function resizeCanvas() {
-      const rect = canvasZone.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const aspect = CW / CH;
-      let dw = rect.width;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const aspect = VW / VH;
+      let dw = vw;
       let dh = dw / aspect;
-      if (dh > rect.height) {
-        dh = rect.height;
+      if (dh > vh) {
+        dh = vh;
         dw = dh * aspect;
       }
       canvas.style.width = `${Math.floor(dw)}px`;
       canvas.style.height = `${Math.floor(dh)}px`;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(CW * dpr);
-      canvas.height = Math.floor(CH * dpr);
+      canvas.width = Math.floor(VW * dpr);
+      canvas.height = Math.floor(VH * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    // Smooth Slide-Between Left/Right Multi-Touch D-Pad
+    const dpad = document.getElementById('touchDpad');
+    const btnLeft = document.getElementById('btnLeft');
+    const btnRight = document.getElementById('btnRight');
+    const btnJump = document.getElementById('btnJump');
+    let dpadTouchId = null;
+
+    function updateDpadFromClientX(clientX) {
+      const lRect = btnLeft.getBoundingClientRect();
+      const rRect = btnRight.getBoundingClientRect();
+      const mid = (lRect.right + rRect.left) / 2;
+      if (clientX < mid) {
+        input.left = true; input.right = false;
+        btnLeft.classList.add('pressed'); btnRight.classList.remove('pressed');
+      } else {
+        input.right = true; input.left = false;
+        btnRight.classList.add('pressed'); btnLeft.classList.remove('pressed');
+      }
+    }
+
+    function releaseDpad() {
+      dpadTouchId = null;
+      input.left = false; input.right = false;
+      btnLeft.classList.remove('pressed');
+      btnRight.classList.remove('pressed');
+    }
+
+    dpad.addEventListener('touchstart', e => {
+      e.preventDefault();
+      SFX.init();
+      const t = e.changedTouches[0];
+      dpadTouchId = t.identifier;
+      updateDpadFromClientX(t.clientX);
+    }, { passive: false });
+
+    dpad.addEventListener('touchmove', e => {
+      e.preventDefault();
+      for (const t of e.touches) {
+        if (t.identifier === dpadTouchId) { updateDpadFromClientX(t.clientX); break; }
+      }
+    }, { passive: false });
+
+    dpad.addEventListener('touchend', e => {
+      e.preventDefault();
+      for (const t of e.changedTouches) {
+        if (t.identifier === dpadTouchId) { releaseDpad(); break; }
+      }
+    }, { passive: false });
+    dpad.addEventListener('touchcancel', releaseDpad);
+
+    // Mouse fallback for desktop testing of touch buttons
+    btnLeft.addEventListener('mousedown', () => { input.left = true; btnLeft.classList.add('pressed'); });
+    btnRight.addEventListener('mousedown', () => { input.right = true; btnRight.classList.add('pressed'); });
+    window.addEventListener('mouseup', () => {
+      input.left = false; input.right = false; input.jumpHeld = false;
+      btnLeft.classList.remove('pressed'); btnRight.classList.remove('pressed'); btnJump.classList.remove('pressed');
+    });
+
+    btnJump.addEventListener('touchstart', e => {
+      e.preventDefault(); SFX.init();
+      btnJump.classList.add('pressed');
+      player.jumpBuffer = JUMP_BUFFER_TIME;
+      input.jumpHeld = true;
+    }, { passive: false });
+    btnJump.addEventListener('touchend', e => {
+      e.preventDefault();
+      btnJump.classList.remove('pressed');
+      input.jumpHeld = false;
+    }, { passive: false });
+    btnJump.addEventListener('mousedown', () => {
+      SFX.init();
+      btnJump.classList.add('pressed');
+      player.jumpBuffer = JUMP_BUFFER_TIME;
+      input.jumpHeld = true;
+    });
+
+    // Keyboard Controls
     window.addEventListener('keydown', e => {
-      if (!isPlaying || confirmModal.classList.contains('open')) return;
-      if (e.key === 'Escape') { exitToHome(); return; }
+      if (!isPlaying || authModal.classList.contains('open')) return;
+      if (e.key === 'Escape') { openMapScreen(); return; }
       const k = e.key.toLowerCase();
       if (k === 'a' || e.key === 'ArrowLeft') input.left = true;
       if (k === 'd' || e.key === 'ArrowRight') input.right = true;
@@ -1697,21 +2137,127 @@
       if (k === 'w' || e.key === 'ArrowUp' || e.code === 'Space') input.jumpHeld = false;
     });
 
-    function bindPad(id, onDown, onUp) {
-      const el = document.getElementById(id);
-      const down = e => { e.preventDefault(); el.classList.add('pressed'); onDown(); };
-      const up = e => { e.preventDefault(); el.classList.remove('pressed'); onUp(); };
-      el.addEventListener('touchstart', down, { passive: false });
-      el.addEventListener('touchend', up, { passive: false });
-      el.addEventListener('touchcancel', up, { passive: false });
-      el.addEventListener('mousedown', down);
-      el.addEventListener('mouseup', up);
-      el.addEventListener('mouseleave', up);
+    // =========================================================================
+    // 13. AUTH MODAL & NAVIGATION EVENTS
+    // =========================================================================
+    const tabNew = document.getElementById('tabNew');
+    const tabLogin = document.getElementById('tabLogin');
+    const paneNew = document.getElementById('paneNew');
+    const paneLogin = document.getElementById('paneLogin');
+    const regPin = document.getElementById('regPin');
+    const regPass = document.getElementById('regPass');
+    const regMsg = document.getElementById('regMsg');
+    const loginPin = document.getElementById('loginPin');
+    const loginPass = document.getElementById('loginPass');
+    const loginMsg = document.getElementById('loginMsg');
+
+    function openAuthModal(showLoginTab = false) {
+      regPin.value = randomSixDigitPin();
+      regPass.value = '';
+      regMsg.textContent = '';
+      loginMsg.textContent = '';
+      tabNew.classList.toggle('active', !showLoginTab);
+      tabLogin.classList.toggle('active', showLoginTab);
+      paneNew.style.display = showLoginTab ? 'none' : 'block';
+      paneLogin.style.display = showLoginTab ? 'block' : 'none';
+      authModal.classList.add('open');
     }
 
-    bindPad('btnLeft', () => { input.left = true; }, () => { input.left = false; });
-    bindPad('btnRight', () => { input.right = true; }, () => { input.right = false; });
-    bindPad('btnJump', () => { player.jumpBuffer = JUMP_BUFFER_TIME; input.jumpHeld = true; }, () => { input.jumpHeld = false; });
+    tabNew.addEventListener('click', () => {
+      tabNew.classList.add('active'); tabLogin.classList.remove('active');
+      paneNew.style.display = 'block'; paneLogin.style.display = 'none';
+    });
+    tabLogin.addEventListener('click', () => {
+      tabLogin.classList.add('active'); tabNew.classList.remove('active');
+      paneLogin.style.display = 'block'; paneNew.style.display = 'none';
+    });
+
+    document.getElementById('regenPinBtn').addEventListener('click', () => { regPin.value = randomSixDigitPin(); });
+    document.getElementById('closeAuthBtn').addEventListener('click', () => authModal.classList.remove('open'));
+    openAuthBtn.addEventListener('click', () => openAuthModal(false));
+
+    document.getElementById('createAccBtn').addEventListener('click', async () => {
+      const pin = regPin.value.trim();
+      const pass = regPass.value.trim();
+      if (!/^\d{6}$/.test(pin)) { regMsg.textContent = 'PIN must be exactly 6 digits.'; return; }
+      if (pass.length < 4) { regMsg.textContent = 'Password must be at least 4 characters.'; return; }
+
+      regMsg.className = 'auth-msg ok mono';
+      regMsg.textContent = 'Creating PIN account...';
+
+      const existingRemote = await fetchRemotePlayer(pin);
+      const existingLocal = getLocalPlayers()[pin];
+      if (existingRemote || existingLocal) {
+        regMsg.className = 'auth-msg mono';
+        regMsg.textContent = 'PIN already taken! Tap 🎲 for a new PIN or Login.';
+        return;
+      }
+
+      account = {
+        isGuest: false,
+        pin,
+        passwordHash: hashPassword(pin, pass),
+        highestLevel: 1,
+        deaths: 0,
+        clearedLevels: []
+      };
+      await syncPlayerToCloud();
+      syncUI();
+      authModal.classList.remove('open');
+      enterGameAtLevel(account.highestLevel);
+    });
+
+    document.getElementById('loginAccBtn').addEventListener('click', async () => {
+      const pin = loginPin.value.trim();
+      const pass = loginPass.value.trim();
+      if (!/^\d{6}$/.test(pin)) { loginMsg.textContent = 'Enter a valid 6-digit PIN.'; return; }
+      if (!pass) { loginMsg.textContent = 'Enter your password.'; return; }
+
+      loginMsg.className = 'auth-msg ok mono';
+      loginMsg.textContent = 'Checking PIN...';
+
+      const remote = await fetchRemotePlayer(pin);
+      const local = getLocalPlayers()[pin];
+      const found = remote || local;
+
+      if (!found) {
+        loginMsg.className = 'auth-msg mono';
+        loginMsg.textContent = 'PIN not found. Create a New 6-Digit PIN!';
+        return;
+      }
+
+      if (found.passwordHash !== hashPassword(pin, pass)) {
+        loginMsg.className = 'auth-msg mono';
+        loginMsg.textContent = 'Incorrect password.';
+        return;
+      }
+
+      account = {
+        isGuest: false,
+        pin: found.pin,
+        passwordHash: found.passwordHash,
+        highestLevel: Math.max(1, found.highestLevel || 1),
+        deaths: Math.max(0, found.deaths || 0),
+        clearedLevels: Array.isArray(found.clearedLevels) ? found.clearedLevels : []
+      };
+      saveActiveSession();
+      syncUI();
+      authModal.classList.remove('open');
+      enterGameAtLevel(account.highestLevel);
+    });
+
+    document.getElementById('guestBtn').addEventListener('click', () => {
+      account = { isGuest: true, pin: null, passwordHash: null, highestLevel: 1, deaths: 0, clearedLevels: [] };
+      saveActiveSession();
+      syncUI();
+      authModal.classList.remove('open');
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      account = { isGuest: true, pin: null, passwordHash: null, highestLevel: 1, deaths: 0, clearedLevels: [] };
+      saveActiveSession();
+      syncUI();
+    });
 
     function toggleSound() {
       SFX.muted = !SFX.muted;
@@ -1719,33 +2265,24 @@
       hudSoundBtn.textContent = SFX.muted ? '🔇' : '🔊';
     }
 
-    document.getElementById('playBtn').addEventListener('click', enterGame);
-    document.getElementById('closeGameBtn').addEventListener('click', exitToHome);
-    document.getElementById('restartBtn').addEventListener('click', () => loadLevel(currentLevelNum, true));
-    skipBtn.addEventListener('click', () => triggerDoorClear());
+    playBtn.addEventListener('click', () => enterGameAtLevel(account.highestLevel));
+    document.getElementById('openMapBtn').addEventListener('click', openMapScreen);
+    document.getElementById('mapBackBtn').addEventListener('click', () => exitToHome(true));
+    document.getElementById('hudMapBtn').addEventListener('click', openMapScreen);
+    document.getElementById('closeGameBtn').addEventListener('click', () => exitToHome(true));
+    document.getElementById('hudRestartBtn').addEventListener('click', () => loadLevel(currentLevelNum, true));
+    skipBtn.addEventListener('click', triggerDoorClear);
     homeSoundBtn.addEventListener('click', toggleSound);
     hudSoundBtn.addEventListener('click', toggleSound);
 
-    document.getElementById('homeResetBtn').addEventListener('click', () => confirmModal.classList.add('open'));
-    document.getElementById('cancelResetBtn').addEventListener('click', () => confirmModal.classList.remove('open'));
-    document.getElementById('confirmResetBtn').addEventListener('click', () => {
-      confirmModal.classList.remove('open');
-      saveData.currentLevel = 1;
-      saveData.totalDeaths = 0;
-      persistSave();
-      currentLevelNum = 1;
-      syncHomeStats();
-    });
-
-    // Return to Home Page when user exits fullscreen (only if fullscreen was entered)
     document.addEventListener('fullscreenchange', () => {
       if (enteredFullscreen && !document.fullscreenElement && isPlaying) {
-        exitToHome();
+        exitToHome(true);
       }
     });
 
     // =========================================================================
-    // 10. FIXED-TIMESTEP 60FPS LOOP
+    // 14. 60FPS FIXED-TIMESTEP MAIN LOOP
     // =========================================================================
     let lastTime = performance.now();
     let accum = 0;
@@ -1767,7 +2304,8 @@
 
     window.addEventListener('resize', resizeCanvas);
     window.onload = function () {
-      syncHomeStats();
+      loadActiveSession();
+      syncUI();
       requestAnimationFrame(loop);
     };
   </script>
