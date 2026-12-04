@@ -3,1547 +3,1564 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AURA // SPATIAL GESTURE OS</title>
-
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- MediaPipe Hands & Camera Utils -->
-  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
-
+  <title>LEVEL DEVIL // ENDLESS (HARDCORE EDITION)</title>
   <style>
     :root {
-      --bg-obsidian: #05070d;
-      --glass-bg: rgba(12, 16, 28, 0.68);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --cyan: #22d3ee;
-      --violet: #a78bfa;
-      --emerald: #34d399;
-      --amber: #fbbf24;
+      --bg-letterbox: #2B130C;
+      --accent: #E9B462;
+      --wall: #54291D;
+      --cream: #FFF4D6;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: var(--bg-obsidian);
-      color: #f1f5f9;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      user-select: none;
+      background-color: var(--bg-letterbox);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
-    .font-mono-os {
-      font-family: 'JetBrains Mono', monospace;
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Animated Subtle Radial Aurora Background */
-    .aurora-bg {
+    .viewport {
       position: fixed;
       inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 65% 55% at 18% 15%, rgba(34, 211, 238, 0.12) 0%, transparent 60%),
-        radial-gradient(ellipse 55% 50% at 82% 80%, rgba(167, 139, 250, 0.12) 0%, transparent 60%),
-        radial-gradient(ellipse 45% 40% at 50% 50%, rgba(15, 23, 42, 0.5) 0%, transparent 70%),
-        #05070d;
-      animation: auroraPulse 14s ease-in-out infinite alternate;
-    }
-
-    @keyframes auroraPulse {
-      0% { filter: hue-rotate(0deg) brightness(1); }
-      100% { filter: hue-rotate(14deg) brightness(1.08); }
-    }
-
-    /* Spatial Glassmorphism */
-    .spatial-glass {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    }
-
-    .spatial-card {
-      background: rgba(18, 24, 40, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(16px);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .spatial-card:hover,
-    .spatial-card.air-hover {
-      border-color: rgba(34, 211, 238, 0.55);
-      background: rgba(24, 34, 56, 0.78);
-      box-shadow: 0 0 24px rgba(34, 211, 238, 0.16);
-    }
-
-    .air-hover {
-      outline: 1.5px solid rgba(34, 211, 238, 0.75) !important;
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35) !important;
-    }
-
-    /* Custom Scrollbars */
-    .spatial-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .spatial-scroll::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 999px;
-    }
-    .spatial-scroll::-webkit-scrollbar-thumb {
-      background: rgba(34, 211, 238, 0.28);
-      border-radius: 999px;
-    }
-
-    /* Mirrored Live Webcam Video (Full Brightness, Face + Hands Clear) */
-    #webcamVideo {
-      transform: scaleX(-1);
-      object-fit: cover;
-    }
-
-    /* Floating Holographic Air Cursor */
-    #airCursor {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 9999;
-      pointer-events: none;
-      transform: translate3d(-100px, -100px, 0);
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    #airCursor.visible {
-      opacity: 1;
-    }
-
-    .air-cursor-ring {
-      width: 36px;
-      height: 36px;
-      margin-left: -18px;
-      margin-top: -18px;
-      border-radius: 9999px;
-      border: 2px solid rgba(34, 211, 238, 0.9);
-      background: rgba(34, 211, 238, 0.1);
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.65), inset 0 0 10px rgba(34, 211, 238, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+      background-color: var(--bg-letterbox);
+      transition: background-color 0.35s ease;
     }
 
-    #airCursor.pinching .air-cursor-ring {
-      transform: scale(0.62);
-      border-color: #fbbf24;
-      background: rgba(251, 191, 36, 0.38);
-      box-shadow: 0 0 24px rgba(251, 191, 36, 0.95);
+    #gameCanvas {
+      display: block;
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.6);
+      touch-action: none;
     }
 
-    #airCursor.scrolling .air-cursor-ring {
-      transform: scale(1.15);
-      border-color: #a78bfa;
-      background: rgba(167, 139, 250, 0.22);
-      box-shadow: 0 0 22px rgba(167, 139, 250, 0.85);
+    /* ==================== TOP HARDCORE HUD BAR ==================== */
+    .hud-bar {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      width: min(940px, 96vw);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(20, 10, 8, 0.88);
+      border: 2px solid rgba(255, 244, 214, 0.18);
+      flex-wrap: wrap;
     }
 
-    .air-cursor-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background: #ffffff;
-      box-shadow: 0 0 8px #ffffff;
+    .hud-left, .hud-center, .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
-    /* Active Dock App Button */
-    .dock-app-btn {
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .dock-app-btn.active {
-      background: rgba(34, 211, 238, 0.18);
-      border-color: rgba(34, 211, 238, 0.6);
-      color: #ffffff;
-      box-shadow: 0 0 20px rgba(34, 211, 238, 0.24);
+    .lvl-badge {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #1A0D0A;
+      background: var(--accent);
+      padding: 4px 11px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
     }
 
-    /* Custom Range Sliders */
-    input[type="range"].aura-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      outline: none;
+    .tier-badge {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 244, 214, 0.25);
+      background: rgba(255, 255, 255, 0.07);
+      color: #FFF4D6;
     }
-    input[type="range"].aura-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
+
+    .tier-badge.brutal { border-color: #f59e0b; color: #fcd34d; background: rgba(245, 158, 11, 0.16); }
+    .tier-badge.devil  { border-color: #ef4444; color: #fca5a5; background: rgba(239, 68, 68, 0.18); }
+    .tier-badge.nightmare { border-color: #c084fc; color: #e9d5ff; background: rgba(168, 85, 247, 0.22); }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cream);
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      letter-spacing: 0.04em;
+    }
+
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 244, 214, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+
+    .hud-btn:hover { background: rgba(255, 244, 214, 0.22); }
+    .hud-btn:active { transform: scale(0.95); }
+
+    .hud-btn.skip-btn {
+      display: none;
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fecaca;
+    }
+    .hud-btn.skip-btn.visible { display: inline-flex; }
+
+    /* ==================== WORLD BANNER ==================== */
+    .world-banner {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 22;
+      padding: 5px 16px;
+      border-radius: 8px;
+      background: rgba(20, 10, 8, 0.9);
+      border: 2px solid var(--accent);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .world-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==================== MOBILE MULTI-TOUCH CONTROLS ==================== */
+    .touch-controls {
+      position: fixed;
+      bottom: 16px;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      display: none;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 18px;
+      pointer-events: none;
+    }
+    .touch-controls.active { display: flex; }
+
+    .touch-group {
+      display: flex;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .t-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 244, 214, 0.45);
+      background: rgba(24, 12, 10, 0.68);
+      color: var(--cream);
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      transition: transform 0.06s ease, background 0.06s ease;
+    }
+    .t-btn.pressed {
+      transform: scale(0.92);
+      background: rgba(255, 244, 214, 0.35);
+      border-color: #FFF4D6;
+    }
+    .t-btn.jump {
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* ==================== OVERLAYS ==================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(20, 8, 6, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 14px;
+      padding: 28px 24px 24px;
+      background: #54291D;
+      border: 4px solid #3D1C13;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+      text-align: center;
+    }
+
+    .title-logo {
+      font-size: clamp(32px, 8vw, 46px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #E9B462;
+      text-shadow: 0 4px 0 #3D1C13;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: rgba(255, 244, 214, 0.85);
+      margin-bottom: 18px;
+      letter-spacing: 0.08em;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: 3px solid #3D1C13;
+      background: #E9B462;
+      color: #2B130C;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #3D1C13;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .primary-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #3D1C13; }
+
+    .sec-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .sec-btn {
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 2px solid #3D1C13;
+      background: rgba(255, 244, 214, 0.12);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       cursor: pointer;
     }
+    .sec-btn:hover { background: rgba(233, 180, 98, 0.26); }
 
-    /* Camera Live Pulsing Dot */
-    .cam-pulse {
-      animation: camPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes camPulse {
-      0%, 100% { opacity: 0.6; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.2); }
+    .controls-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 2px solid rgba(61, 28, 19, 0.65);
+      font-size: 11px;
+      color: rgba(255, 244, 214, 0.74);
+      line-height: 1.5;
     }
 
-    /* Side Panel Collapse */
-    #cameraPanel.collapsed {
-      display: none;
+    @media (max-width: 640px) {
+      .hud-bar { padding: 5px 8px; top: 6px; }
+      .lvl-badge { font-size: 12px; padding: 3px 8px; }
+      .tier-badge { font-size: 9px; padding: 2px 6px; }
+      .stat-pill, .hud-btn { font-size: 10px; padding: 3px 6px; }
     }
   </style>
 </head>
-<body class="h-[100dvh] w-screen overflow-hidden flex flex-col">
+<body>
+  <div id="viewport" class="viewport">
+    <!-- TOP HARDCORE HUD BAR -->
+    <header class="hud-bar">
+      <div class="hud-left">
+        <span id="hudLevel" class="lvl-badge mono">LEVEL 1</span>
+        <span id="hudTier" class="tier-badge mono">🔥 TRICKY</span>
+      </div>
+      <div class="hud-center">
+        <span class="stat-pill mono">BEST: <span id="hudBest">1</span></span>
+        <span class="stat-pill mono" title="Total Deaths">💀 <span id="hudDeaths">0</span></span>
+      </div>
+      <div class="hud-right">
+        <button id="skipBtn" class="hud-btn skip-btn mono" type="button" title="Skip this level">SKIP ⏭</button>
+        <button id="restartBtn" class="hud-btn mono" type="button" title="Restart Level (R)">↺</button>
+        <button id="newRunBtn" class="hud-btn mono" type="button" title="New Run from Level 1">NEW</button>
+        <button id="padBtn" class="hud-btn mono" type="button" title="Toggle Mobile Pad">🎮</button>
+        <button id="muteBtn" class="hud-btn mono" type="button" title="Toggle Sound">🔊</button>
+      </div>
+    </header>
 
-  <!-- Animated Aurora Background -->
-  <div class="aurora-bg" aria-hidden="true"></div>
+    <div id="worldBanner" class="world-banner mono">WORLD 2 // DUSTY CORAL</div>
 
-  <!-- Holographic Air Cursor (Controlled by Hand Index Finger) -->
-  <div id="airCursor" aria-hidden="true">
-    <div class="air-cursor-ring">
-      <div class="air-cursor-dot"></div>
-    </div>
-    <div id="airCursorTag" class="hidden absolute top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-violet-500/90 text-[9px] font-mono-os text-white whitespace-nowrap shadow-lg">
-      SCROLL
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+    <!-- MULTI-TOUCH CONTROLS -->
+    <div id="touchControls" class="touch-controls">
+      <div class="touch-group">
+        <button id="tLeft" class="t-btn" type="button" aria-label="Move Left">◀</button>
+        <button id="tRight" class="t-btn" type="button" aria-label="Move Right">▶</button>
+      </div>
+      <div class="touch-group">
+        <button id="tJump" class="t-btn jump mono" type="button" aria-label="Jump"><span>▲</span><span>JUMP</span></button>
+      </div>
     </div>
   </div>
 
-  <!-- =========================================================================
-       MAIN OS SHELL: LEFT WORKSPACE (~72%) + RIGHT LIVE CAMERA PANEL (~28%)
-  ========================================================================= -->
-  <div class="relative z-10 flex-1 min-h-0 flex flex-col lg:flex-row gap-3 p-2.5 sm:p-3.5">
-
-    <!-- =======================================================================
-         LEFT / CENTER: MAIN SPATIAL WORKSPACE
-    ======================================================================= -->
-    <section class="flex-1 min-w-0 min-h-0 flex flex-col gap-3">
-
-      <!-- TOP STATUS BAR -->
-      <header class="spatial-glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shrink-0 flex-wrap">
-        <div class="flex items-center gap-2.5">
-          <div class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></div>
-          <span class="font-mono-os text-xs sm:text-sm font-semibold tracking-[0.14em] text-white">
-            AURA // SPATIAL OS
-          </span>
-          <span class="hidden sm:inline-block h-3.5 w-[1px] bg-white/15"></span>
-          <span id="liveClock" class="hidden sm:inline-block font-mono-os text-xs text-slate-400">12:00 PM</span>
-        </div>
-
-        <div class="flex items-center gap-2 flex-wrap">
-          <span id="topModeBadge" class="px-2.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/35 font-mono-os text-[10px] tracking-[0.12em] text-cyan-300 uppercase">
-            MOUSE / TOUCH
-          </span>
-
-          <span id="topZoomBadge" class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 font-mono-os text-[10px] tracking-[0.1em] text-slate-200">
-            ZOOM: 100%
-          </span>
-
-          <button id="audioFxBtn" type="button"
-            class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 font-mono-os text-[10px] tracking-[0.1em] text-slate-300 transition">
-            🔊 SFX: ON
-          </button>
-
-          <button id="toggleCamPanelBtn" type="button"
-            class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 font-mono-os text-[10px] tracking-[0.1em] text-cyan-300 transition">
-            📷 PANEL
-          </button>
-        </div>
-      </header>
-
-      <!-- ACTIVE APP VIEWPORT -->
-      <main id="appViewport" class="relative flex-1 min-h-0 spatial-glass rounded-3xl overflow-hidden flex flex-col">
-
-        <!-- ===================================================================
-             APP 1: 📸 SPATIAL GALLERY
-        =================================================================== -->
-        <div id="app-gallery" class="app-view flex-1 min-h-0 flex flex-col">
-          <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
-            <div>
-              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">📸 Spatial Gallery</h2>
-              <p class="text-[11px] text-slate-400">Peace sign ✌️ to scroll • Pinch 👌 any photo to inspect &amp; 2-hand zoom 👐</p>
-            </div>
-            <label for="galleryUploadInput"
-              class="cursor-pointer px-3.5 py-2 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/40 text-cyan-200 text-xs font-medium transition whitespace-nowrap">
-              + Upload Photo
-            </label>
-            <input id="galleryUploadInput" type="file" accept="image/*" multiple class="hidden" />
-          </div>
-
-          <div id="galleryScroll" class="spatial-scroll flex-1 overflow-y-auto p-4 sm:p-5">
-            <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
-          </div>
-
-          <!-- Interactive Photo Zoom & Pan Lightbox -->
-          <div id="photoViewerModal" class="hidden absolute inset-0 z-30 bg-[#04060c]/92 backdrop-blur-xl flex flex-col">
-            <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span id="viewerTitle" class="text-xs sm:text-sm font-semibold text-white truncate">Artwork</span>
-                <span id="viewerZoomPill" class="font-mono-os text-[10px] px-2 py-0.5 rounded-full bg-cyan-400/15 border border-cyan-400/35 text-cyan-300">
-                  100%
-                </span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button id="viewerZoomOutBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold">−</button>
-                <button id="viewerZoomInBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold">+</button>
-                <button id="viewerResetBtn" type="button" class="px-2.5 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-mono-os">RESET</button>
-                <button id="closeViewerBtn" type="button" class="px-3 h-8 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 text-xs font-semibold">✕ Close</button>
-              </div>
-            </div>
-            <div id="viewerStage" class="relative flex-1 overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing">
-              <img id="viewerImg" src="" alt="Inspect" class="max-w-[82%] max-h-[82%] rounded-xl shadow-2xl border border-white/15 pointer-events-none select-none transition-transform duration-75" />
-              <div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 border border-white/10 font-mono-os text-[10px] text-slate-300">
-                PINCH-DRAG TO PAN • 2-HANDS OR SCROLL TO ZOOM
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===================================================================
-             APP 2: 🗺️ HOLO-MAP
-        =================================================================== -->
-        <div id="app-map" class="app-view hidden flex-1 min-h-0 flex flex-col">
-          <div class="px-5 py-3 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
-            <div>
-              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">🗺️ Holo-Map // Neo-Sector Radar</h2>
-              <p class="text-[11px] text-slate-400">Pinch-drag 👌 to pan • 2-hand zoom 👐 (0.8x–3.5x) • Click glowing POIs</p>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button id="mapZoomOutBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">−</button>
-              <button id="mapZoomInBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">+</button>
-              <button id="mapResetBtn" type="button" class="px-2.5 h-8 rounded-lg bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/35 text-cyan-200 text-[11px] font-mono-os">CENTER</button>
-            </div>
-          </div>
-
-          <div id="mapContainer" class="relative flex-1 min-h-0 overflow-hidden cursor-grab active:cursor-grabbing">
-            <canvas id="mapCanvas" class="w-full h-full block"></canvas>
-
-            <!-- Selected POI Telemetry Card -->
-            <div id="poiInfoCard" class="hidden absolute bottom-4 left-4 z-10 spatial-glass rounded-2xl p-3.5 max-w-xs border-cyan-400/40">
-              <div class="flex items-center justify-between gap-3 mb-1">
-                <span id="poiSectorTag" class="font-mono-os text-[10px] tracking-[0.14em] text-cyan-300 uppercase">SECTOR 01</span>
-                <button id="closePoiBtn" type="button" class="text-slate-400 hover:text-white text-xs">✕</button>
-              </div>
-              <h3 id="poiTitle" class="text-sm font-semibold text-white">Quantum Tower</h3>
-              <p id="poiDesc" class="text-xs text-slate-300/85 mt-1 leading-relaxed"></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===================================================================
-             APP 3: 🎵 AIR-WAVE SYNTH
-        =================================================================== -->
-        <div id="app-synth" class="app-view hidden flex-1 min-h-0 flex flex-col">
-          <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between shrink-0">
-            <div>
-              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">🎵 Air-Wave Synth Deck</h2>
-              <p class="text-[11px] text-slate-400">Procedural Web Audio Lo-Fi / Ambient engine • Pinch-click tracks &amp; drag sliders</p>
-            </div>
-            <span id="synthStateBadge" class="font-mono-os text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 uppercase">
-              STANDBY
-            </span>
-          </div>
-
-          <div class="spatial-scroll flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col gap-5 max-w-3xl mx-auto w-full">
-            <!-- Live Frequency Visualizer -->
-            <div class="relative h-40 sm:h-48 rounded-2xl bg-[#04060c] border border-white/10 overflow-hidden">
-              <canvas id="synthCanvas" class="w-full h-full block"></canvas>
-              <div class="pointer-events-none absolute top-3 left-3.5 font-mono-os text-[10px] tracking-[0.14em] text-cyan-300/80 uppercase">
-                SPECTRUM ANALYZER // WEB AUDIO API
-              </div>
-            </div>
-
-            <!-- Play / Pause & 3 Synth Track Buttons -->
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-              <button id="synthPlayBtn" type="button"
-                class="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 text-slate-950 font-semibold text-sm shadow-lg shadow-cyan-500/20 transition">
-                ▶ Play Deck
-              </button>
-              <button type="button" data-track="0" class="synth-track-btn py-3 px-3 rounded-xl spatial-card border-cyan-400/60 text-white text-xs font-medium">
-                01 // Midnight Drift
-              </button>
-              <button type="button" data-track="1" class="synth-track-btn py-3 px-3 rounded-xl spatial-card text-slate-300 text-xs font-medium">
-                02 // Neon Rain
-              </button>
-              <button type="button" data-track="2" class="synth-track-btn py-3 px-3 rounded-xl spatial-card text-slate-300 text-xs font-medium">
-                03 // Solar Pulse
-              </button>
-            </div>
-
-            <!-- Draggable Volume & Low-Pass Filter Sliders -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="spatial-card rounded-2xl p-4">
-                <div class="flex items-center justify-between mb-2.5">
-                  <span class="font-mono-os text-[11px] text-slate-300 uppercase tracking-wider">Master Volume</span>
-                  <span id="volVal" class="font-mono-os text-xs text-cyan-300">65%</span>
-                </div>
-                <input id="synthVolSlider" type="range" min="0" max="100" value="65" class="aura-slider w-full" />
-              </div>
-
-              <div class="spatial-card rounded-2xl p-4">
-                <div class="flex items-center justify-between mb-2.5">
-                  <span class="font-mono-os text-[11px] text-slate-300 uppercase tracking-wider">Warmth Filter</span>
-                  <span id="filterVal" class="font-mono-os text-xs text-violet-300">1200 Hz</span>
-                </div>
-                <input id="synthFilterSlider" type="range" min="220" max="4200" value="1200" class="aura-slider w-full" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===================================================================
-             APP 4: 📰 PULSE FEED (HAND-SCROLL SHOWCASE)
-        =================================================================== -->
-        <div id="app-feed" class="app-view hidden flex-1 min-h-0 flex flex-col">
-          <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between shrink-0">
-            <div>
-              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">📰 Pulse Feed // Spatial Briefings</h2>
-              <p class="text-[11px] text-slate-400">Show Peace Sign ✌️ &amp; move hand up/down to scroll • Pinch 👌 to Like, Save, or Expand</p>
-            </div>
-            <span class="font-mono-os text-[10px] px-2.5 py-1 rounded-full bg-violet-500/15 border border-violet-400/35 text-violet-300">
-              6 STORIES
-            </span>
-          </div>
-
-          <div id="feedScroll" class="spatial-scroll flex-1 overflow-y-auto p-4 sm:p-5">
-            <div id="feedList" class="max-w-2xl mx-auto space-y-3.5 pb-6"></div>
-          </div>
-        </div>
-
-      </main>
-
-      <!-- FLOATING BOTTOM SPATIAL APP DOCK -->
-      <nav class="spatial-glass rounded-2xl px-2.5 py-2 flex items-center justify-between gap-2 shrink-0 overflow-x-auto">
-        <div class="flex items-center gap-1.5">
-          <button type="button" data-app="gallery" class="dock-app-btn active px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 whitespace-nowrap">
-            📸 Spatial Gallery
-          </button>
-          <button type="button" data-app="map" class="dock-app-btn px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
-            🗺️ Holo-Map
-          </button>
-          <button type="button" data-app="synth" class="dock-app-btn px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
-            🎵 Air-Wave Synth
-          </button>
-          <button type="button" data-app="feed" class="dock-app-btn px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
-            📰 Pulse Feed
-          </button>
-        </div>
-
-        <!-- Backup Zoom +/- Controls -->
-        <div class="hidden sm:flex items-center gap-1 pl-2 border-l border-white/10">
-          <button id="dockZoomOut" type="button" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-sm font-bold" title="Zoom Out">−</button>
-          <button id="dockZoomIn" type="button" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-sm font-bold" title="Zoom In">+</button>
-        </div>
-      </nav>
-    </section>
-
-    <!-- =======================================================================
-         RIGHT SIDE: DEDICATED LIVE CAMERA & GESTURE TELEMETRY PANEL (~28%)
-    ======================================================================= -->
-    <aside id="cameraPanel" class="w-full lg:w-[310px] xl:w-[340px] shrink-0 spatial-glass rounded-3xl p-3.5 flex flex-col gap-3">
-      <!-- Panel Header -->
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span id="camLed" class="w-2 h-2 rounded-full bg-slate-500"></span>
-          <span id="camHeaderLabel" class="font-mono-os text-[11px] font-semibold tracking-[0.14em] text-slate-300 uppercase">
-            OPTICAL SENSOR
-          </span>
-        </div>
-        <button id="stopCamBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/35 font-mono-os text-[10px] text-rose-300 transition">
-          STOP CAM
-        </button>
+  <!-- START / RESUME OVERLAY -->
+  <div id="titleOverlay" class="overlay open">
+    <div class="card">
+      <h1 class="title-logo mono">LEVEL DEVIL</h1>
+      <p class="subtitle mono">ENDLESS HARDCORE EDITION • NO MERCY</p>
+      <button id="playBtn" class="primary-btn mono" type="button">▶ PLAY LEVEL 1</button>
+      <div class="sec-row">
+        <button id="titleResetBtn" class="sec-btn mono" type="button">↺ NEW RUN</button>
+        <button id="titleMuteBtn" class="sec-btn mono" type="button">🔊 SOUND: ON</button>
       </div>
-
-      <!-- LIVE MIRRORED WEBCAM FEED (FACE & HANDS BRIGHT & CLEAR) + 21-LANDMARK SKELETON -->
-      <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#070b14] border border-white/15">
-        <video id="webcamVideo" class="w-full h-full block" playsinline muted autoplay></video>
-        <canvas id="skeletonCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
-
-        <!-- Live Indicator Badge -->
-        <div id="camLiveBadge" class="hidden absolute top-2.5 left-2.5 z-20 px-2.5 py-1 rounded-full bg-black/65 border border-emerald-400/50 backdrop-blur-md flex items-center gap-1.5">
-          <span class="cam-pulse w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-          <span class="font-mono-os text-[10px] font-semibold tracking-[0.14em] text-emerald-300">CAM LIVE</span>
-        </div>
-
-        <!-- Pre-Activation Camera Allow Overlay -->
-        <div id="camPromptOverlay" class="absolute inset-0 z-20 bg-[#070b14]/90 flex flex-col items-center justify-center p-4 text-center">
-          <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 border border-cyan-400/35 flex items-center justify-center text-2xl mb-3">
-            📷
-          </div>
-          <p class="text-xs text-slate-300 mb-3.5 leading-relaxed">
-            Allow camera to see your face &amp; hands live with contactless gesture control.
-          </p>
-          <button id="allowCameraBtn" type="button"
-            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 text-slate-950 text-xs font-bold shadow-lg shadow-cyan-500/25 transition">
-            📷 Allow Camera &amp; Hand Control
-          </button>
-          <p id="camErrorMsg" class="hidden mt-2.5 text-[11px] text-amber-300 leading-snug"></p>
-        </div>
+      <div class="controls-note mono">
+        A / D or Arrows: Move • W / Up / Space: Jump (Tap = Short Hop!) • R: Restart
       </div>
+    </div>
+  </div>
 
-      <!-- REAL-TIME GESTURE TELEMETRY BOX -->
-      <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono-os text-[10px] tracking-[0.14em] text-slate-400 uppercase">ACTIVE GESTURE</span>
-          <span id="telemetryZoom" class="font-mono-os text-[11px] font-semibold text-cyan-300">ZOOM 100%</span>
-        </div>
-
-        <div id="gestureBadge"
-          class="w-full py-2 px-3 rounded-xl bg-cyan-500/10 border border-cyan-400/30 font-mono-os text-xs font-semibold tracking-[0.1em] text-cyan-200 text-center">
-          ✊ IDLE // MOUSE READY
-        </div>
+  <!-- NEW RUN CONFIRMATION MODAL -->
+  <div id="confirmOverlay" class="overlay">
+    <div class="card" style="max-width: 360px;">
+      <h2 class="title-logo mono" style="font-size: 26px;">NEW RUN?</h2>
+      <p class="subtitle" style="margin-bottom: 18px;">Reset back to LEVEL 1 and 0 deaths? Your BEST level stays saved.</p>
+      <div class="sec-row" style="margin-top: 0;">
+        <button id="confirmCancelBtn" class="sec-btn mono" type="button">CANCEL</button>
+        <button id="confirmOkBtn" class="primary-btn mono" style="padding: 10px; font-size: 13px;" type="button">RESET</button>
       </div>
-
-      <!-- COMPACT VISUAL GESTURE GUIDE -->
-      <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3 flex-1 min-h-0 overflow-y-auto spatial-scroll">
-        <div class="font-mono-os text-[10px] tracking-[0.16em] text-slate-400 uppercase mb-2">GESTURE CONTROLS</div>
-        <div class="space-y-2 text-[11px]">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-cyan-300 font-medium">👆 Index Finger</span>
-            <span class="text-slate-400">Move Air Cursor</span>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-amber-300 font-medium">👌 Pinch (Thumb+Index)</span>
-            <span class="text-slate-400">Click &amp; Drag</span>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-violet-300 font-medium">✌️ Peace Sign + Move</span>
-            <span class="text-slate-400">Scroll Page</span>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-emerald-300 font-medium">👐 Two Hands Apart</span>
-            <span class="text-slate-400">Zoom In / Out</span>
-          </div>
-        </div>
-      </div>
-    </aside>
+    </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. OS STATE & WEB AUDIO MICRO-SOUNDS
+    // 1. CONSTANTS, 6 CYCLING WORLDS & PERSISTENCE
     // =========================================================================
-    const osState = {
-      activeApp: 'gallery', // 'gallery' | 'map' | 'synth' | 'feed'
-      sfxEnabled: true,
-      cameraActive: false,
-      workspaceZoom: 1.0,
-      photoZoom: 1.0,
-      photoPanX: 0,
-      photoPanY: 0,
-      mapZoom: 1.35,
-      mapPanX: 0,
-      mapPanY: 0
+    const VW = 960;
+    const VH = 540;
+
+    const WORLDS = [
+      { name: 'SANDY GOLD',    bg: '#E9B462', wall: '#54291D', seam: '#3D1C13', letterbox: '#2B130C' },
+      { name: 'DUSTY CORAL',   bg: '#E08E79', wall: '#4A202A', seam: '#31121A', letterbox: '#230C12' },
+      { name: 'SAGE OLIVE',    bg: '#B5C99A', wall: '#2C3E2D', seam: '#1B281C', letterbox: '#131D14' },
+      { name: 'SLATE BLUE',    bg: '#8FA8C8', wall: '#1E2B3E', seam: '#121B28', letterbox: '#0C121B' },
+      { name: 'LAVENDER ASH',  bg: '#B8A2C8', wall: '#321F42', seam: '#20122B', letterbox: '#150B1C' },
+      { name: 'CRIMSON SAND',  bg: '#D9786C', wall: '#261C1C', seam: '#140E0E', letterbox: '#0D0808' }
+    ];
+
+    // Razor-Sharp Zero-Slip Physics
+    // Max jump height = 555^2 / (2 * 1600) = 96.2px
+    // Max flat jump distance = 310 * (2 * 555 / 1600) = 215px (72% safe limit = 154px)
+    const PW = 22;
+    const PH = 30;
+    const RUN_SPEED = 310;
+    const JUMP_VEL = -555;
+    const GRAVITY = 1600;
+    const MAX_FALL = 900;
+    const COYOTE_TIME = 0.085;
+    const JUMP_BUFFER_TIME = 0.10;
+    const RESPAWN_DELAY = 0.30;
+
+    const STORE_KEY = 'level_devil_hardcore_v1';
+    let saveData = { level: 1, best: 1, deaths: 0 };
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      if (parsed && typeof parsed.level === 'number') {
+        saveData.level = Math.max(1, Math.floor(parsed.level));
+        saveData.best = Math.max(saveData.level, Math.floor(parsed.best || 1));
+        saveData.deaths = Math.max(0, Math.floor(parsed.deaths || 0));
+      }
+    } catch (e) {}
+
+    function persistSave() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(saveData)); } catch (e) {}
+    }
+
+    // Deterministic Seeded PRNG (mulberry32)
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // =========================================================================
+    // 2. PROCEDURAL WEB AUDIO API SOUND ENGINE
+    // =========================================================================
+    const SFX = {
+      ctx: null,
+      muted: false,
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+
+      tone(freq, dur, type = 'square', vol = 0.08, delay = 0, endFreq = null) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(vol, now + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(g); g.connect(this.ctx.destination);
+          osc.start(now); osc.stop(now + dur + 0.02);
+        } catch (e) {}
+      },
+
+      jump()  { this.tone(280, 0.08, 'square', 0.06, 0, 580); },
+      snap()  { this.tone(220, 0.08, 'triangle', 0.11, 0, 72); },
+      bonk()  { this.tone(160, 0.11, 'triangle', 0.16, 0, 55); },
+      spike() { this.tone(920, 0.07, 'sawtooth', 0.07, 0, 240); },
+      dart()  { this.tone(760, 0.13, 'sawtooth', 0.06, 0, 180); },
+      slam()  { this.tone(110, 0.16, 'sawtooth', 0.14, 0, 34); },
+      warp()  { this.tone(240, 0.18, 'sine', 0.10, 0, 820); this.tone(620, 0.16, 'triangle', 0.07, 0.04, 210); },
+      death() {
+        this.tone(190, 0.10, 'sawtooth', 0.13, 0, 50);
+        this.tone(100, 0.18, 'square', 0.09, 0.04, 32);
+      },
+      win() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          this.tone(f, 0.22, 'square', 0.055, i * 0.055);
+        });
+      }
     };
 
-    let uiAudioCtx = null;
-    function getUiAudio() {
-      if (!uiAudioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) uiAudioCtx = new AC();
-      }
-      if (uiAudioCtx && uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
-      return uiAudioCtx;
-    }
-
-    function playUiSound(type) {
-      if (!osState.sfxEnabled) return;
-      try {
-        const ctx = getUiAudio();
-        if (!ctx) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        if (type === 'click') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(880, now);
-          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.055);
-          gain.gain.setValueAtTime(0.06, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.085);
-        } else if (type === 'switch') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(340, now);
-          osc.frequency.exponentialRampToValueAtTime(640, now + 0.11);
-          gain.gain.setValueAtTime(0.045, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.14);
-        } else if (type === 'hover') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(620, now);
-          gain.gain.setValueAtTime(0.016, now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.035);
-        }
-      } catch (e) {}
-    }
-
-    // Live Clock
-    function updateClock() {
-      const d = new Date();
-      document.getElementById('liveClock').textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    }
-    updateClock();
-    setInterval(updateClock, 15000);
-
-    // Top Bar Controls
-    const audioFxBtn = document.getElementById('audioFxBtn');
-    audioFxBtn.addEventListener('click', () => {
-      osState.sfxEnabled = !osState.sfxEnabled;
-      audioFxBtn.textContent = osState.sfxEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
-      if (osState.sfxEnabled) playUiSound('click');
-    });
-
-    const cameraPanel = document.getElementById('cameraPanel');
-    document.getElementById('toggleCamPanelBtn').addEventListener('click', () => {
-      cameraPanel.classList.toggle('collapsed');
-      playUiSound('switch');
-      setTimeout(() => { resizeMapCanvas(); resizeSynthCanvas(); }, 60);
-    });
-
     // =========================================================================
-    // 2. APP SWITCHER & UNIFIED ZOOM CONTROLLER
+    // 3. LEVEL BUILDER: 10 HANDCRAFTED DEVILISH LEVELS + LV 11+ PROCEDURAL
     // =========================================================================
-    const dockBtns = document.querySelectorAll('.dock-app-btn');
-    const appViews = {
-      gallery: document.getElementById('app-gallery'),
-      map: document.getElementById('app-map'),
-      synth: document.getElementById('app-synth'),
-      feed: document.getElementById('app-feed')
-    };
-
-    function switchApp(appName) {
-      osState.activeApp = appName;
-      Object.entries(appViews).forEach(([k, el]) => {
-        el.classList.toggle('hidden', k !== appName);
-      });
-      dockBtns.forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.app === appName);
-      });
-      playUiSound('switch');
-      if (appName === 'map') setTimeout(resizeMapCanvas, 30);
-      if (appName === 'synth') setTimeout(resizeSynthCanvas, 30);
-      updateZoomReadouts();
+    function getWorldPalette(lvlNum) {
+      const worldIndex = Math.floor((lvlNum - 1) / 5);
+      return { ...WORLDS[worldIndex % WORLDS.length], worldNumber: worldIndex + 1 };
     }
 
-    dockBtns.forEach(btn => {
-      btn.addEventListener('click', () => switchApp(btn.dataset.app));
-    });
-
-    const topZoomBadge = document.getElementById('topZoomBadge');
-    const telemetryZoom = document.getElementById('telemetryZoom');
-    const viewerZoomPill = document.getElementById('viewerZoomPill');
-    const photoViewerModal = document.getElementById('photoViewerModal');
-    const viewerImg = document.getElementById('viewerImg');
-
-    function isPhotoViewerOpen() {
-      return !photoViewerModal.classList.contains('hidden');
+    function getTierInfo(lvlNum) {
+      if (lvlNum <= 10) return { label: '🔥 TRICKY', cls: '' };
+      if (lvlNum <= 20) return { label: '💀 BRUTAL', cls: 'brutal' };
+      if (lvlNum <= 40) return { label: '😈 DEVIL', cls: 'devil' };
+      return { label: '☠ NIGHTMARE', cls: 'nightmare' };
     }
 
-    function updateZoomReadouts() {
-      let z = osState.workspaceZoom;
-      if (osState.activeApp === 'gallery' && isPhotoViewerOpen()) {
-        z = osState.photoZoom;
-      } else if (osState.activeApp === 'map') {
-        z = osState.mapZoom;
-      }
-      const pct = Math.round(z * 100);
-      topZoomBadge.textContent = `ZOOM: ${pct}%`;
-      telemetryZoom.textContent = `ZOOM ${pct}%`;
-      viewerZoomPill.textContent = `${pct}%`;
-    }
-
-    function applyZoomDelta(delta) {
-      if (osState.activeApp === 'gallery' && isPhotoViewerOpen()) {
-        osState.photoZoom = Math.max(0.8, Math.min(3.5, osState.photoZoom + delta));
-        applyPhotoTransform();
-      } else if (osState.activeApp === 'map') {
-        osState.mapZoom = Math.max(0.8, Math.min(3.5, osState.mapZoom + delta));
-      } else {
-        osState.workspaceZoom = Math.max(0.85, Math.min(1.25, osState.workspaceZoom + delta * 0.25));
-        document.getElementById('appViewport').style.transform = `scale(${osState.workspaceZoom})`;
-      }
-      updateZoomReadouts();
-    }
-
-    function setZoomAbsolute(target) {
-      if (osState.activeApp === 'gallery' && isPhotoViewerOpen()) {
-        osState.photoZoom = Math.max(0.8, Math.min(3.5, target));
-        applyPhotoTransform();
-      } else if (osState.activeApp === 'map') {
-        osState.mapZoom = Math.max(0.8, Math.min(3.5, target));
-      } else {
-        osState.workspaceZoom = Math.max(0.88, Math.min(1.18, 0.88 + ((target - 0.8) / 2.7) * 0.3));
-        document.getElementById('appViewport').style.transform = `scale(${osState.workspaceZoom})`;
-      }
-      updateZoomReadouts();
-    }
-
-    document.getElementById('dockZoomIn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(0.25); });
-    document.getElementById('dockZoomOut').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(-0.25); });
-
-    // =========================================================================
-    // 3. APP 1: 📸 SPATIAL GALLERY (8 PROCEDURAL HIGH-ART THUMBNAILS + UPLOAD)
-    // =========================================================================
-    const galleryItems = [];
-    const galleryGrid = document.getElementById('galleryGrid');
-
-    function createProceduralArt(idx) {
-      const c = document.createElement('canvas');
-      c.width = 640;
-      c.height = 480;
-      const g = c.getContext('2d');
-
-      const configs = [
-        { c1: '#0f172a', c2: '#0e7490', acc: '#22d3ee', title: 'Cyber Horizon' },
-        { c1: '#1e1b4b', c2: '#6d28d9', acc: '#f472b6', title: 'Violet Nebula' },
-        { c1: '#171717', c2: '#b45309', acc: '#fbbf24', title: 'Solar Monolith' },
-        { c1: '#042f2e', c2: '#0f766e', acc: '#34d399', title: 'Emerald Prism' },
-        { c1: '#1f1024', c2: '#9d174d', acc: '#fb7185', title: 'Crimson Eclipse' },
-        { c1: '#0c192c', c2: '#1d4ed8', acc: '#60a5fa', title: 'Glacial Arch' },
-        { c1: '#1c1917', c2: '#57534e', acc: '#e7e5e4', title: 'Obsidian Study' },
-        { c1: '#090d1a', c2: '#312e81', acc: '#a78bfa', title: 'Quantum Wave' }
+    function buildLevel(lvlNum) {
+      const pal = getWorldPalette(lvlNum);
+      const frame = [
+        { x: 0, y: 0, w: 36, h: 540, solid: true, isFrame: true },
+        { x: 924, y: 0, w: 36, h: 540, solid: true, isFrame: true },
+        { x: 0, y: 0, w: 960, h: 36, solid: true, isFrame: true }
       ];
-      const cfg = configs[idx % configs.length];
 
-      const bg = g.createLinearGradient(0, 0, 640, 480);
-      bg.addColorStop(0, cfg.c1);
-      bg.addColorStop(1, cfg.c2);
-      g.fillStyle = bg;
-      g.fillRect(0, 0, 640, 480);
+      const base = {
+        num: lvlNum, pal,
+        spawn: { x: 74, y: 370 },
+        door: { x: 850, y: 344, w: 38, h: 56, active: true },
+        fakeDoors: [],
+        platforms: [...frame],
+        spikes: [],
+        crushers: [],
+        saws: [],
+        darts: [],
+        zones: []
+      };
 
-      // Glowing centerpiece orb / geometry
-      const rad = g.createRadialGradient(320, 230, 10, 320, 230, 220);
-      rad.addColorStop(0, cfg.acc + 'cc');
-      rad.addColorStop(0.5, cfg.acc + '33');
-      rad.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = rad;
-      g.fillRect(0, 0, 640, 480);
+      // ---- LV 1: Drop floor + fast pop-up spike on landing + runaway door over hidden pit ----
+      if (lvlNum === 1) {
+        base.platforms.push(
+          { x: 36, y: 400, w: 184, h: 140, solid: true },
+          { x: 220, y: 400, w: 96, h: 140, solid: true, dropTriggerX: 190, shake: 0.06, dropping: false, vy: 0 },
+          { x: 316, y: 400, w: 364, h: 140, solid: true },
+          { x: 680, y: 400, w: 96, h: 140, solid: true, dropTriggerX: 615, shake: 0.06, dropping: false, vy: 0 },
+          { x: 776, y: 400, w: 148, h: 140, solid: true }
+        );
+        base.spikes.push(
+          { x: 380, y: 400, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 315, speed: 16 }
+        );
+        base.door = { x: 660, y: 344, w: 38, h: 56, active: true, runawayX: 595, targetX: 852, targetY: 344, fled: false };
+        return base;
+      }
 
-      g.strokeStyle = 'rgba(255,255,255,0.28)';
-      g.lineWidth = 2;
-      g.beginPath();
-      g.arc(320, 230, 85 + (idx % 3) * 22, 0, Math.PI * 2);
-      g.stroke();
+      // ---- LV 2: Expanding chasm + invisible bonkBlock (requires short hop!) + pop-up spike ----
+      if (lvlNum === 2) {
+        base.platforms.push(
+          { x: 36, y: 400, w: 224, h: 140, solid: true, slideLeftTriggerX: 215, targetX: -6, slidingLeft: false, speed: 480 },
+          { x: 320, y: 400, w: 210, h: 140, solid: true, slideTriggerX: 215, targetX: 375, sliding: false, speed: 480 },
+          { x: 625, y: 400, w: 299, h: 140, solid: true },
+          // Invisible bonkBlock above second gap (leaves 78px underneath for clean short hop!)
+          { x: 540, y: 292, w: 80, h: 30, solid: true, bonkBlock: true, revealed: false }
+        );
+        base.spikes.push(
+          { x: 760, y: 400, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 700, speed: 16 }
+        );
+        return base;
+      }
 
-      g.fillStyle = 'rgba(255,255,255,0.14)';
-      g.fillRect(140, 360, 360, 2);
+      // ---- LV 3: Fast patrolling floor saw + crumbling stones + slamming ceiling crusher ----
+      if (lvlNum === 3) {
+        base.platforms.push(
+          { x: 36, y: 400, w: 274, h: 140, solid: true },
+          { x: 375, y: 388, w: 68, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.17, dropping: false, vy: 0 },
+          { x: 508, y: 376, w: 68, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.17, dropping: false, vy: 0 },
+          { x: 640, y: 400, w: 284, h: 140, solid: true }
+        );
+        base.saws.push(
+          { x: 260, y: 396, r: 16, vx: -190, vy: 0, minX: 120, maxX: 290, minY: 396, maxY: 396, rot: 0 }
+        );
+        base.crushers.push(
+          { x: 720, y: 36, w: 72, h: 112, restY: 36, floorY: 288, triggerX: 660, state: 'idle', timer: 0, fallSpeed: 840 }
+        );
+        return base;
+      }
 
-      return { src: c.toDataURL('image/jpeg', 0.9), title: cfg.title };
-    }
+      // ---- LV 4: Horizontal spikeDart volley + drop floor + pop-up spike combo ----
+      if (lvlNum === 4) {
+        base.platforms.push(
+          { x: 36, y: 400, w: 324, h: 140, solid: true },
+          { x: 360, y: 400, w: 98, h: 140, solid: true, dropTriggerX: 332, shake: 0.06, dropping: false, vy: 0 },
+          { x: 458, y: 400, w: 466, h: 140, solid: true }
+        );
+        base.darts.push(
+          { x: 924, y: 382, w: 34, h: 12, vx: -580, triggerX: 200, fired: false },
+          { x: 924, y: 382, w: 34, h: 12, vx: -620, triggerX: 500, fired: false }
+        );
+        base.spikes.push(
+          { x: 735, y: 400, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 675, speed: 17 }
+        );
+        return base;
+      }
 
-    for (let i = 0; i < 8; i++) {
-      galleryItems.push(createProceduralArt(i));
-    }
+      // ---- LV 5: Fake Door Trap -> explodes into spikes, real door unlocks behind expanding gap ----
+      if (lvlNum === 5) {
+        base.platforms.push(
+          { x: 36, y: 400, w: 504, h: 140, solid: true },
+          { x: 605, y: 400, w: 319, h: 140, solid: true, slideTriggerX: 520, targetX: 655, sliding: false, speed: 500 },
+          // Ceiling block with ceiling spike over second half
+          { x: 710, y: 36, w: 74, h: 244, solid: true }
+        );
+        base.fakeDoors.push(
+          { x: 420, y: 344, w: 38, h: 56, triggerX: 365, sprung: false }
+        );
+        base.spikes.push(
+          { x: 422, y: 400, w: 34, h: 28, dir: 'up', progress: 0, triggerX: 365, speed: 18 },
+          { x: 730, y: 280, w: 34, h: 24, dir: 'down', progress: 0, triggerX: 680, speed: 16 }
+        );
+        base.door = { x: 855, y: 344, w: 38, h: 56, active: false };
+        return base;
+      }
 
-    function renderGallery() {
-      galleryGrid.innerHTML = '';
-      galleryItems.forEach((item, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'spatial-card rounded-2xl overflow-hidden text-left group focus:outline-none';
-        btn.innerHTML = `
-          <div class="aspect-[4/3] w-full overflow-hidden bg-slate-950">
-            <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 pointer-events-none" />
-          </div>
-          <div class="p-2.5 flex items-center justify-between">
-            <span class="text-xs font-medium text-slate-100 truncate">${item.title}</span>
-            <span class="font-mono-os text-[10px] text-cyan-300/80">#0${idx + 1}</span>
-          </div>
-        `;
-        btn.addEventListener('click', () => openPhotoViewer(item));
-        galleryGrid.appendChild(btn);
-      });
-    }
-    renderGallery();
+      // ---- LV 6: Gravity Flip to ceiling, dodge upside-down pits & spikes, then flip back ----
+      if (lvlNum === 6) {
+        base.platforms.push(
+          { x: 36, y: 410, w: 254, h: 130, solid: true },
+          { x: 680, y: 410, w: 244, h: 130, solid: true },
+          // Ceiling walkway with an upside-down pit!
+          { x: 36, y: 36, w: 384, h: 84, solid: true },
+          { x: 510, y: 36, w: 414, h: 84, solid: true }
+        );
+        base.zones.push(
+          { type: 'gravity', x: 245, y: 120, w: 30, h: 290, targetDir: -1, triggered: false },
+          { type: 'gravity', x: 695, y: 120, w: 30, h: 290, targetDir: 1, triggered: false }
+        );
+        base.spikes.push(
+          { x: 585, y: 120, w: 34, h: 26, dir: 'down', progress: 0, triggerX: 530, speed: 16 }
+        );
+        base.spawn = { x: 74, y: 380 };
+        base.door = { x: 850, y: 354, w: 38, h: 56, active: true };
+        return base;
+      }
 
-    document.getElementById('galleryUploadInput').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          galleryItems.unshift({
-            src: ev.target.result,
-            title: file.name.replace(/\.[^/.]+$/, '').slice(0, 22)
+      // ---- LV 7: Reverse Controls mid-room before two narrow pits & a pop-up spike ----
+      if (lvlNum === 7) {
+        base.platforms.push(
+          { x: 36, y: 400, w: 314, h: 140, solid: true },
+          { x: 430, y: 400, w: 130, h: 140, solid: true },
+          { x: 645, y: 400, w: 279, h: 140, solid: true }
+        );
+        base.zones.push(
+          { type: 'invert', x: 290, y: 100, w: 28, h: 300, triggered: false }
+        );
+        base.spikes.push(
+          { x: 755, y: 400, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 695, speed: 16 }
+        );
+        return base;
+      }
+
+      // ---- LV 8: The Crumble Gauntlet + fast spikeDart + runaway door that jumps back! ----
+      if (lvlNum === 8) {
+        base.platforms.push(
+          { x: 36, y: 400, w: 134, h: 140, solid: true },
+          { x: 235, y: 392, w: 62, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.17, dropping: false, vy: 0 },
+          { x: 365, y: 384, w: 62, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.17, dropping: false, vy: 0 },
+          { x: 495, y: 392, w: 62, h: 22, solid: true, crumbleStone: true, stepped: false, timer: 0.17, dropping: false, vy: 0 },
+          { x: 625, y: 400, w: 299, h: 140, solid: true }
+        );
+        base.darts.push(
+          { x: 924, y: 374, w: 34, h: 12, vx: -640, triggerX: 370, fired: false }
+        );
+        base.door = { x: 840, y: 344, w: 38, h: 56, active: true, runawayX: 775, targetX: 655, targetY: 344, fled: false };
+        return base;
+      }
+
+      // ---- LV 9: Crusher Corridor (3 staggered crushers + bonkBlock + sliding saw) ----
+      if (lvlNum === 9) {
+        base.platforms.push(
+          { x: 36, y: 410, w: 888, h: 130, solid: true },
+          { x: 545, y: 300, w: 72, h: 28, solid: true, bonkBlock: true, revealed: false }
+        );
+        base.crushers.push(
+          { x: 215, y: 36, w: 66, h: 112, restY: 36, floorY: 298, triggerX: 165, state: 'idle', timer: 0, fallSpeed: 840 },
+          { x: 345, y: 36, w: 66, h: 112, restY: 36, floorY: 298, triggerX: 295, state: 'idle', timer: 0, fallSpeed: 880 },
+          { x: 475, y: 36, w: 66, h: 112, restY: 36, floorY: 298, triggerX: 425, state: 'idle', timer: 0, fallSpeed: 920 }
+        );
+        base.saws.push(
+          { x: 760, y: 406, r: 16, vx: -220, vy: 0, minX: 620, maxX: 800, minY: 406, maxY: 406, rot: 0 }
+        );
+        base.spawn = { x: 72, y: 380 };
+        base.door = { x: 852, y: 354, w: 38, h: 56, active: true };
+        return base;
+      }
+
+      // ---- LV 10: Devil's Trial (drop floor, spike dart, gravity flip, fake door bait) ----
+      if (lvlNum === 10) {
+        base.platforms.push(
+          { x: 36, y: 410, w: 144, h: 130, solid: true },
+          { x: 180, y: 410, w: 94, h: 130, solid: true, dropTriggerX: 152, shake: 0.06, dropping: false, vy: 0 },
+          { x: 274, y: 410, w: 166, h: 130, solid: true },
+          { x: 650, y: 410, w: 274, h: 130, solid: true },
+          // Ceiling bridge for gravity flip section
+          { x: 36, y: 36, w: 888, h: 84, solid: true }
+        );
+        base.darts.push(
+          { x: 924, y: 392, w: 34, h: 12, vx: -620, triggerX: 120, fired: false }
+        );
+        base.zones.push(
+          { type: 'gravity', x: 400, y: 120, w: 28, h: 290, targetDir: -1, triggered: false },
+          { type: 'gravity', x: 660, y: 120, w: 28, h: 290, targetDir: 1, triggered: false }
+        );
+        base.spikes.push(
+          { x: 525, y: 120, w: 36, h: 26, dir: 'down', progress: 0, triggerX: 470, speed: 17 },
+          { x: 745, y: 410, w: 34, h: 26, dir: 'up', progress: 0, triggerX: 700, speed: 18 }
+        );
+        base.fakeDoors.push(
+          { x: 743, y: 354, w: 38, h: 56, triggerX: 700, sprung: false }
+        );
+        base.spawn = { x: 72, y: 380 };
+        base.door = { x: 856, y: 354, w: 38, h: 56, active: false };
+        return base;
+      }
+
+      // =======================================================================
+      // LEVEL 11+ INFINITE BRUTAL PROCEDURAL GENERATOR (mulberry32(level * 7919))
+      // =======================================================================
+      const rand = mulberry32(lvlNum * 7919);
+      const diff = Math.min(1, (lvlNum - 10) / 35);
+      const floorY = 400;
+
+      // Guaranteed safe spawn platform (x: 36..145)
+      base.platforms.push({ x: 36, y: floorY, w: 109, h: 140, solid: true });
+
+      // 4 to 6 modular hazard segments across x: 145..805 (total 660px)
+      const modCount = lvlNum <= 20 ? 4 : (lvlNum <= 35 ? 5 : 6);
+      const segW = Math.floor(660 / modCount);
+      let curX = 145;
+
+      const pool = ['dropFloor', 'expandPit', 'popupSpike', 'bonkJump', 'crusher', 'patrolSaw', 'crumbleStone'];
+      let lastType = '';
+
+      for (let m = 0; m < modCount; m++) {
+        let type = pool[Math.floor(rand() * pool.length)];
+        if (type === lastType) type = pool[(pool.indexOf(type) + 1) % pool.length];
+        lastType = type;
+
+        const w = (m === modCount - 1) ? (805 - curX) : segW;
+        const fastSpd = 16 + diff * 8;
+
+        if (type === 'dropFloor') {
+          const pitW = Math.min(108, Math.max(68, Math.floor(w * 0.56)));
+          const leadW = Math.max(18, Math.floor((w - pitW) * 0.45));
+          const trailW = w - leadW - pitW;
+          base.platforms.push({ x: curX, y: floorY, w: leadW, h: 140, solid: true });
+          base.platforms.push({
+            x: curX + leadW, y: floorY, w: pitW, h: 140, solid: true,
+            dropTriggerX: curX + leadW - 26 - diff * 14, shake: 0.06, dropping: false, vy: 0
           });
-          renderGallery();
-        };
-        reader.readAsDataURL(file);
-      });
-      e.target.value = '';
-    });
-
-    function openPhotoViewer(item) {
-      playUiSound('click');
-      osState.photoZoom = 1.0;
-      osState.photoPanX = 0;
-      osState.photoPanY = 0;
-      document.getElementById('viewerTitle').textContent = item.title;
-      viewerImg.src = item.src;
-      photoViewerModal.classList.remove('hidden');
-      applyPhotoTransform();
-      updateZoomReadouts();
-    }
-
-    function applyPhotoTransform() {
-      viewerImg.style.transform = `translate3d(${osState.photoPanX}px, ${osState.photoPanY}px, 0) scale(${osState.photoZoom})`;
-    }
-
-    document.getElementById('closeViewerBtn').addEventListener('click', () => {
-      playUiSound('click');
-      photoViewerModal.classList.add('hidden');
-      updateZoomReadouts();
-    });
-    document.getElementById('viewerZoomInBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(0.3); });
-    document.getElementById('viewerZoomOutBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(-0.3); });
-    document.getElementById('viewerResetBtn').addEventListener('click', () => {
-      playUiSound('click');
-      osState.photoZoom = 1.0; osState.photoPanX = 0; osState.photoPanY = 0;
-      applyPhotoTransform(); updateZoomReadouts();
-    });
-
-    // Mouse pan & wheel zoom inside Photo Viewer
-    const viewerStage = document.getElementById('viewerStage');
-    let viewerDragging = false, vLastX = 0, vLastY = 0;
-    viewerStage.addEventListener('mousedown', e => { viewerDragging = true; vLastX = e.clientX; vLastY = e.clientY; });
-    window.addEventListener('mousemove', e => {
-      if (!viewerDragging) return;
-      osState.photoPanX += e.clientX - vLastX;
-      osState.photoPanY += e.clientY - vLastY;
-      vLastX = e.clientX; vLastY = e.clientY;
-      applyPhotoTransform();
-    });
-    window.addEventListener('mouseup', () => { viewerDragging = false; });
-    viewerStage.addEventListener('wheel', e => {
-      e.preventDefault();
-      applyZoomDelta(e.deltaY < 0 ? 0.15 : -0.15);
-    }, { passive: false });
-
-    // =========================================================================
-    // 4. APP 2: 🗺️ HOLO-MAP (INTERACTIVE VECTOR RADAR / CITY MAP)
-    // =========================================================================
-    const mapContainer = document.getElementById('mapContainer');
-    const mapCanvas = document.getElementById('mapCanvas');
-    const mapCtx = mapCanvas.getContext('2d');
-    const poiInfoCard = document.getElementById('poiInfoCard');
-
-    const mapPois = [
-      { x: -130, y: -70, sector: 'SECTOR 01', name: 'Quantum Spire', desc: 'Central neural relay tower broadcasting low-latency spatial telemetry.' },
-      { x: 110, y: -95, sector: 'SECTOR 02', name: 'Aether Observatory', desc: 'Deep-space optical array and atmospheric aurora monitoring hub.' },
-      { x: 145, y: 85, sector: 'SECTOR 03', name: 'Synth Harbor', desc: 'Autonomous waterfront district powered by harmonic tidal grids.' },
-      { x: -115, y: 105, sector: 'SECTOR 04', name: 'Obsidian Labs', desc: 'Next-generation gesture interface and holographic optics foundry.' }
-    ];
-
-    function resizeMapCanvas() {
-      const rect = mapContainer.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      mapCanvas.width = Math.floor(rect.width * dpr);
-      mapCanvas.height = Math.floor(rect.height * dpr);
-      mapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function drawHoloMap(t) {
-      if (osState.activeApp !== 'map') return;
-      const w = mapContainer.clientWidth;
-      const h = mapContainer.clientHeight;
-      if (!w || !h) return;
-
-      mapCtx.clearRect(0, 0, w, h);
-      mapCtx.fillStyle = '#040812';
-      mapCtx.fillRect(0, 0, w, h);
-
-      mapCtx.save();
-      mapCtx.translate(w / 2 + osState.mapPanX, h / 2 + osState.mapPanY);
-      mapCtx.scale(osState.mapZoom, osState.mapZoom);
-
-      // Neon Grid Lines
-      mapCtx.strokeStyle = 'rgba(34, 211, 238, 0.08)';
-      mapCtx.lineWidth = 1 / osState.mapZoom;
-      for (let gx = -500; gx <= 500; gx += 40) {
-        mapCtx.beginPath(); mapCtx.moveTo(gx, -400); mapCtx.lineTo(gx, 400); mapCtx.stroke();
-      }
-      for (let gy = -400; gy <= 400; gy += 40) {
-        mapCtx.beginPath(); mapCtx.moveTo(-500, gy); mapCtx.lineTo(500, gy); mapCtx.stroke();
-      }
-
-      // Radar Concentric Rings
-      [80, 160, 240, 320].forEach(r => {
-        mapCtx.strokeStyle = 'rgba(34, 211, 238, 0.16)';
-        mapCtx.beginPath();
-        mapCtx.arc(0, 0, r, 0, Math.PI * 2);
-        mapCtx.stroke();
-      });
-
-      // Sweeping Radar Beam
-      const sweepAngle = (t * 0.7) % (Math.PI * 2);
-      mapCtx.fillStyle = 'rgba(34, 211, 238, 0.06)';
-      mapCtx.beginPath();
-      mapCtx.moveTo(0, 0);
-      mapCtx.arc(0, 0, 320, sweepAngle, sweepAngle + 0.45);
-      mapCtx.closePath();
-      mapCtx.fill();
-
-      // Glowing Neon Arterial Roads connecting POIs
-      mapCtx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
-      mapCtx.lineWidth = 2 / osState.mapZoom;
-      mapCtx.beginPath();
-      mapPois.forEach((p, idx) => {
-        const next = mapPois[(idx + 1) % mapPois.length];
-        mapCtx.moveTo(p.x, p.y);
-        mapCtx.lineTo(next.x, next.y);
-      });
-      mapCtx.stroke();
-
-      // Draw Clickable POIs
-      mapPois.forEach(p => {
-        const pulse = 7 + Math.sin(t * 4) * 2.5;
-        mapCtx.fillStyle = 'rgba(34, 211, 238, 0.22)';
-        mapCtx.beginPath(); mapCtx.arc(p.x, p.y, pulse * 1.6, 0, Math.PI * 2); mapCtx.fill();
-
-        mapCtx.fillStyle = '#22d3ee';
-        mapCtx.beginPath(); mapCtx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); mapCtx.fill();
-
-        mapCtx.fillStyle = '#f8fafc';
-        mapCtx.font = `600 ${Math.max(9, 11 / Math.sqrt(osState.mapZoom))}px "JetBrains Mono", monospace`;
-        mapCtx.fillText(p.name, p.x + 11, p.y + 4);
-      });
-
-      mapCtx.restore();
-    }
-
-    function checkMapPoiClick(clientX, clientY) {
-      const rect = mapCanvas.getBoundingClientRect();
-      const mx = (clientX - rect.left - rect.width / 2 - osState.mapPanX) / osState.mapZoom;
-      const my = (clientY - rect.top - rect.height / 2 - osState.mapPanY) / osState.mapZoom;
-
-      for (const p of mapPois) {
-        if (Math.hypot(mx - p.x, my - p.y) < 22) {
-          document.getElementById('poiSectorTag').textContent = p.sector;
-          document.getElementById('poiTitle').textContent = p.name;
-          document.getElementById('poiDesc').textContent = p.desc;
-          poiInfoCard.classList.remove('hidden');
-          playUiSound('click');
-          return true;
+          if (trailW > 0) base.platforms.push({ x: curX + leadW + pitW, y: floorY, w: trailW, h: 140, solid: true });
+        } else if (type === 'expandPit') {
+          const initGap = 58;
+          const expand = Math.min(48, 28 + Math.floor(diff * 20)); // Max final gap <= 106px (well under 154px!)
+          const leadW = Math.max(20, Math.floor((w - initGap - expand) * 0.4));
+          const trailStart = curX + leadW + initGap;
+          const trailW = Math.max(52, (curX + w) - trailStart);
+          base.platforms.push({ x: curX, y: floorY, w: leadW, h: 140, solid: true });
+          base.platforms.push({
+            x: trailStart, y: floorY, w: trailW, h: 140, solid: true,
+            slideTriggerX: curX + leadW - 18, targetX: trailStart + expand, sliding: false, speed: 460 + diff * 180
+          });
+        } else if (type === 'popupSpike') {
+          base.platforms.push({ x: curX, y: floorY, w, h: 140, solid: true });
+          const spX = curX + Math.floor(w * 0.45);
+          base.spikes.push({
+            x: spX, y: floorY, w: 32, h: 26, dir: 'up', progress: 0,
+            triggerX: spX - 52 - diff * 16, speed: fastSpd
+          });
+        } else if (type === 'bonkJump') {
+          const gapW = Math.min(96, Math.floor(w * 0.52));
+          const leadW = Math.max(20, Math.floor((w - gapW) * 0.45));
+          const trailW = w - leadW - gapW;
+          base.platforms.push({ x: curX, y: floorY, w: leadW, h: 140, solid: true });
+          if (trailW > 0) base.platforms.push({ x: curX + leadW + gapW, y: floorY, w: trailW, h: 140, solid: true });
+          // Leaves 78px clearance underneath for a clean short hop!
+          base.platforms.push({
+            x: curX + leadW + 6, y: floorY - 108, w: Math.max(48, gapW - 12), h: 28,
+            solid: true, bonkBlock: true, revealed: false
+          });
+        } else if (type === 'crusher') {
+          base.platforms.push({ x: curX, y: floorY, w, h: 140, solid: true });
+          const crW = Math.min(64, Math.max(46, Math.floor(w * 0.48)));
+          const crX = curX + Math.floor((w - crW) * 0.5);
+          base.crushers.push({
+            x: crX, y: 36, w: crW, h: 110, restY: 36, floorY: floorY - 110,
+            triggerX: crX - 48 - diff * 14, state: 'idle', timer: 0, fallSpeed: 800 + diff * 240
+          });
+        } else if (type === 'patrolSaw') {
+          base.platforms.push({ x: curX, y: floorY, w, h: 140, solid: true });
+          const minX = curX + 18;
+          const maxX = curX + w - 18;
+          if (maxX > minX + 24) {
+            base.saws.push({
+              x: maxX, y: floorY - 4, r: 15, vx: -(150 + diff * 110), vy: 0,
+              minX, maxX, minY: floorY - 4, maxY: floorY - 4, rot: 0
+            });
+          }
+        } else {
+          // crumbleStone: narrow 0.17s stepping stone (gaps <= 62px)
+          const stW = Math.max(52, Math.min(70, w - 76));
+          const stX = curX + Math.floor((w - stW) * 0.5);
+          base.platforms.push({
+            x: stX, y: floorY - (rand() < 0.4 ? 18 : 0), w: stW, h: 22, solid: true,
+            crumbleStone: true, stepped: false, timer: 0.17, dropping: false, vy: 0
+          });
         }
-      }
-      return false;
-    }
 
-    let mapDragging = false, mapMoved = false, mLastX = 0, mLastY = 0;
-    mapContainer.addEventListener('mousedown', e => {
-      if (e.target.closest('#poiInfoCard')) return;
-      mapDragging = true; mapMoved = false; mLastX = e.clientX; mLastY = e.clientY;
-    });
-    window.addEventListener('mousemove', e => {
-      if (!mapDragging) return;
-      const dx = e.clientX - mLastX, dy = e.clientY - mLastY;
-      if (Math.hypot(dx, dy) > 3) mapMoved = true;
-      osState.mapPanX += dx; osState.mapPanY += dy;
-      mLastX = e.clientX; mLastY = e.clientY;
-    });
-    window.addEventListener('mouseup', e => {
-      if (mapDragging && !mapMoved) checkMapPoiClick(e.clientX, e.clientY);
-      mapDragging = false;
-    });
-    mapContainer.addEventListener('wheel', e => {
-      e.preventDefault();
-      applyZoomDelta(e.deltaY < 0 ? 0.16 : -0.16);
-    }, { passive: false });
-
-    document.getElementById('closePoiBtn').addEventListener('click', () => poiInfoCard.classList.add('hidden'));
-    document.getElementById('mapZoomInBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(0.3); });
-    document.getElementById('mapZoomOutBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(-0.3); });
-    document.getElementById('mapResetBtn').addEventListener('click', () => {
-      playUiSound('click'); osState.mapZoom = 1.35; osState.mapPanX = 0; osState.mapPanY = 0; updateZoomReadouts();
-    });
-
-    // =========================================================================
-    // 5. APP 3: 🎵 AIR-WAVE SYNTH (PROCEDURAL WEB AUDIO DECK)
-    // =========================================================================
-    const synthCanvas = document.getElementById('synthCanvas');
-    const synthCtx = synthCanvas.getContext('2d');
-    const synthPlayBtn = document.getElementById('synthPlayBtn');
-    const synthStateBadge = document.getElementById('synthStateBadge');
-    const synthVolSlider = document.getElementById('synthVolSlider');
-    const synthFilterSlider = document.getElementById('synthFilterSlider');
-    const trackBtns = document.querySelectorAll('.synth-track-btn');
-
-    let synthPlaying = false;
-    let currentTrack = 0;
-    let synthStepTimer = null;
-    let synthMasterGain = null;
-    let synthFilterNode = null;
-    let synthAnalyser = null;
-    let synthFreqData = null;
-
-    const synthTracks = [
-      { tempo: 520, chords: [[220, 261.6, 329.6], [174.6, 220, 261.6], [196, 246.9, 293.7], [164.8, 220, 261.6]] },
-      { tempo: 420, chords: [[261.6, 329.6, 392], [293.7, 349.2, 440], [220, 261.6, 329.6], [196, 246.9, 392]] },
-      { tempo: 340, chords: [[146.8, 220, 293.7], [164.8, 246.9, 329.6], [174.6, 261.6, 349.2], [196, 293.7, 392]] }
-    ];
-    let chordIdx = 0;
-
-    function resizeSynthCanvas() {
-      const rect = synthCanvas.parentElement.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      synthCanvas.width = Math.floor(rect.width * dpr);
-      synthCanvas.height = Math.floor(rect.height * dpr);
-      synthCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function ensureSynthGraph() {
-      const ctx = getUiAudio();
-      if (!ctx || synthMasterGain) return;
-      synthMasterGain = ctx.createGain();
-      synthMasterGain.gain.value = (synthVolSlider.value / 100) * 0.25;
-
-      synthFilterNode = ctx.createBiquadFilter();
-      synthFilterNode.type = 'lowpass';
-      synthFilterNode.frequency.value = Number(synthFilterSlider.value);
-
-      synthAnalyser = ctx.createAnalyser();
-      synthAnalyser.fftSize = 64;
-      synthFreqData = new Uint8Array(synthAnalyser.frequencyBinCount);
-
-      synthFilterNode.connect(synthMasterGain);
-      synthMasterGain.connect(synthAnalyser);
-      synthAnalyser.connect(ctx.destination);
-    }
-
-    function triggerSynthStep() {
-      if (!synthPlaying) return;
-      const ctx = getUiAudio();
-      ensureSynthGraph();
-      if (!ctx || !synthFilterNode) return;
-
-      const track = synthTracks[currentTrack];
-      const notes = track.chords[chordIdx % track.chords.length];
-      chordIdx++;
-      const now = ctx.currentTime;
-
-      notes.forEach((f, i) => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = i === 0 ? 'triangle' : 'sine';
-        osc.frequency.setValueAtTime(f, now);
-
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(0.28, now + 0.08);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
-
-        osc.connect(g);
-        g.connect(synthFilterNode);
-        osc.start(now);
-        osc.stop(now + 1.45);
-      });
-    }
-
-    function toggleSynth() {
-      synthPlaying = !synthPlaying;
-      synthPlayBtn.textContent = synthPlaying ? '⏸ Pause Deck' : '▶ Play Deck';
-      synthStateBadge.textContent = synthPlaying ? 'PLAYING' : 'STANDBY';
-      synthStateBadge.classList.toggle('text-emerald-300', synthPlaying);
-      clearInterval(synthStepTimer);
-      if (synthPlaying) {
-        triggerSynthStep();
-        synthStepTimer = setInterval(triggerSynthStep, synthTracks[currentTrack].tempo * 2);
-      }
-    }
-
-    synthPlayBtn.addEventListener('click', toggleSynth);
-    trackBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentTrack = Number(btn.dataset.track);
-        trackBtns.forEach(b => b.classList.toggle('border-cyan-400/60', Number(b.dataset.track) === currentTrack));
-        playUiSound('click');
-        if (synthPlaying) {
-          clearInterval(synthStepTimer);
-          triggerSynthStep();
-          synthStepTimer = setInterval(triggerSynthStep, synthTracks[currentTrack].tempo * 2);
-        }
-      });
-    });
-
-    synthVolSlider.addEventListener('input', () => {
-      document.getElementById('volVal').textContent = `${synthVolSlider.value}%`;
-      if (synthMasterGain) synthMasterGain.gain.value = (synthVolSlider.value / 100) * 0.25;
-    });
-    synthFilterSlider.addEventListener('input', () => {
-      document.getElementById('filterVal').textContent = `${synthFilterSlider.value} Hz`;
-      if (synthFilterNode) synthFilterNode.frequency.value = Number(synthFilterSlider.value);
-    });
-
-    function drawSynthVisualizer(t) {
-      if (osState.activeApp !== 'synth') return;
-      const w = synthCanvas.parentElement.clientWidth;
-      const h = synthCanvas.parentElement.clientHeight;
-      if (!w || !h) return;
-
-      synthCtx.clearRect(0, 0, w, h);
-      const bars = 28;
-      const barW = (w - 40) / bars;
-
-      if (synthAnalyser && synthPlaying) {
-        synthAnalyser.getByteFrequencyData(synthFreqData);
+        curX += w;
       }
 
-      for (let i = 0; i < bars; i++) {
-        let val = synthPlaying && synthFreqData
-          ? synthFreqData[i % synthFreqData.length] / 255
-          : (0.12 + 0.08 * Math.sin(t * 2.5 + i * 0.4));
-        const bh = Math.max(6, val * (h - 36));
-        const x = 20 + i * barW;
-        const y = h - bh - 12;
+      // Guaranteed safe exit platform (x: 805..924)
+      base.platforms.push({ x: 805, y: floorY, w: 119, h: 140, solid: true });
 
-        const grad = synthCtx.createLinearGradient(x, y, x, h);
-        grad.addColorStop(0, '#22d3ee');
-        grad.addColorStop(1, '#a78bfa');
-        synthCtx.fillStyle = grad;
-        synthCtx.fillRect(x + 2, y, barW - 5, bh);
+      // Global Hardcore Modifiers (Spike Dart, Invert Controls, or Runaway/Fake Door)
+      if (rand() < 0.48) {
+        base.darts.push({
+          x: 924, y: floorY - 18, w: 34, h: 12, vx: -(580 + diff * 160),
+          triggerX: 240 + Math.floor(rand() * 260), fired: false
+        });
       }
+      if (lvlNum >= 14 && rand() < 0.25) {
+        base.zones.push({
+          type: 'invert', x: 340 + Math.floor(rand() * 140), y: 100, w: 26, h: 300, triggered: false
+        });
+      }
+      if (rand() < 0.35) {
+        base.door = { x: 810, y: floorY - 56, w: 38, h: 56, active: true, runawayX: 750, targetX: 866, targetY: floorY - 56, fled: false };
+        base.spikes.push({
+          x: 812, y: floorY, w: 32, h: 24, dir: 'up', progress: 0, triggerX: 750, speed: 17 + diff * 6
+        });
+      }
+
+      return base;
     }
 
     // =========================================================================
-    // 6. APP 4: 📰 PULSE FEED (HAND-SCROLLING SHOWCASE)
+    // 4. ENGINE STATE & DOM REFERENCES
     // =========================================================================
-    const feedStories = [
-      { tag: 'SPATIAL COMPUTING', title: 'Zero-Touch Interfaces Replace Traditional Cursors', body: 'Optical hand-tracking models now run at 60fps directly inside web browsers, enabling natural pinch, scroll, and two-hand zoom gestures without wearables.' },
-      { tag: 'INDUSTRIAL DESIGN', title: 'Obsidian Glass & Micro-Telemetry Aesthetics', body: 'Dark-glass spatial desktops reduce eye fatigue while keeping high-contrast neon indicators crisp and immediately legible.' },
-      { tag: 'AUDIO ENGINEERING', title: 'Procedural Web Audio Synthesizers in Real Time', body: 'By generating harmonic oscillators and resonant low-pass filters directly in JavaScript, web apps deliver studio-grade ambience with zero external audio downloads.' },
-      { tag: 'COMPUTER VISION', title: '21-Landmark Hand Skeletons at Sub-16ms Latency', body: 'Real-time landmark estimation separates index-finger pointing, thumb-index pinching, and two-finger scroll postures cleanly across varied lighting.' },
-      { tag: 'GRAPHICS', title: 'Canvas Vector Radar & Hardware-Accelerated Panning', body: 'High-DPI HTML5 Canvas pipelines allow razor-sharp vector maps and smooth 3.5x zoom transformations on both desktop and mobile devices.' },
-      { tag: 'INTERACTION', title: 'Why Exponential Smoothing Makes Air Cursors Feel Effortless', body: 'Applying frame-rate-independent lerp damping eliminates micro-tremors from raw camera coordinates while preserving snappy responsiveness.' }
-    ];
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const viewport = document.getElementById('viewport');
 
-    const feedList = document.getElementById('feedList');
-    feedStories.forEach((st, idx) => {
-      const card = document.createElement('article');
-      card.className = 'spatial-card rounded-2xl p-4 sm:p-5';
-      card.innerHTML = `
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="font-mono-os text-[10px] tracking-[0.16em] text-cyan-300">${st.tag}</span>
-          <span class="font-mono-os text-[10px] text-slate-500">0${idx + 1}</span>
-        </div>
-        <h3 class="text-sm sm:text-base font-semibold text-white mb-1.5">${st.title}</h3>
-        <p class="feed-body text-xs text-slate-300/80 leading-relaxed line-clamp-2">${st.body}</p>
-        <div class="mt-3.5 pt-3 border-t border-white/10 flex items-center gap-2">
-          <button type="button" class="like-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-xs text-slate-300 transition">♡ Like</button>
-          <button type="button" class="save-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-amber-500/20 text-xs text-slate-300 transition">☆ Save</button>
-          <button type="button" class="expand-btn ml-auto px-3 py-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 text-xs text-cyan-200 transition">Expand ▾</button>
-        </div>
-      `;
+    const hudLevel = document.getElementById('hudLevel');
+    const hudTier = document.getElementById('hudTier');
+    const hudBest = document.getElementById('hudBest');
+    const hudDeaths = document.getElementById('hudDeaths');
+    const skipBtn = document.getElementById('skipBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const titleMuteBtn = document.getElementById('titleMuteBtn');
+    const worldBanner = document.getElementById('worldBanner');
+    const touchControls = document.getElementById('touchControls');
+    const titleOverlay = document.getElementById('titleOverlay');
+    const confirmOverlay = document.getElementById('confirmOverlay');
 
-      const likeBtn = card.querySelector('.like-btn');
-      likeBtn.addEventListener('click', () => {
-        playUiSound('click');
-        const liked = likeBtn.classList.toggle('text-rose-300');
-        likeBtn.classList.toggle('bg-rose-500/20', liked);
-        likeBtn.textContent = liked ? '♥ Liked' : '♡ Like';
-      });
+    let currentLevelNum = saveData.level;
+    let level = buildLevel(currentLevelNum);
+    let gameStarted = false;
+    let levelDeaths = 0;
 
-      const saveBtn = card.querySelector('.save-btn');
-      saveBtn.addEventListener('click', () => {
-        playUiSound('click');
-        const saved = saveBtn.classList.toggle('text-amber-300');
-        saveBtn.classList.toggle('bg-amber-500/20', saved);
-        saveBtn.textContent = saved ? '★ Saved' : '☆ Save';
-      });
-
-      const expandBtn = card.querySelector('.expand-btn');
-      const bodyEl = card.querySelector('.feed-body');
-      expandBtn.addEventListener('click', () => {
-        playUiSound('click');
-        const expanded = !bodyEl.classList.toggle('line-clamp-2');
-        expandBtn.textContent = expanded ? 'Collapse ▴' : 'Expand ▾';
-      });
-
-      feedList.appendChild(card);
-    });
-
-    // =========================================================================
-    // 7. MEDIAPIPE HANDS + LIVE MIRRORED FACE/HAND VIDEO + AIR CURSOR ENGINE
-    // =========================================================================
-    const webcamVideo = document.getElementById('webcamVideo');
-    const skeletonCanvas = document.getElementById('skeletonCanvas');
-    const skelCtx = skeletonCanvas.getContext('2d');
-    const allowCameraBtn = document.getElementById('allowCameraBtn');
-    const stopCamBtn = document.getElementById('stopCamBtn');
-    const camPromptOverlay = document.getElementById('camPromptOverlay');
-    const camLiveBadge = document.getElementById('camLiveBadge');
-    const camErrorMsg = document.getElementById('camErrorMsg');
-    const camLed = document.getElementById('camLed');
-    const topModeBadge = document.getElementById('topModeBadge');
-    const gestureBadge = document.getElementById('gestureBadge');
-
-    const airCursor = document.getElementById('airCursor');
-    const airCursorTag = document.getElementById('airCursorTag');
-
-    let mpHands = null;
-    let mpCamera = null;
-    let mediaStream = null;
-
-    // Air Cursor & Gesture State
-    const hand = {
-      x: window.innerWidth / 2,
-      y: window.innerHeight / 2,
-      targetX: window.innerWidth / 2,
-      targetY: window.innerHeight / 2,
-      visible: false,
-      isPinching: false,
-      wasPinching: false,
-      dragTarget: null,
-      lastDragX: 0,
-      lastDragY: 0,
-      lastScrollY: null,
-      hoveredEl: null
+    const player = {
+      x: 74, y: 370,
+      vx: 0, vy: 0,
+      w: PW, h: PH,
+      grounded: false, wasGrounded: false,
+      coyoteTimer: 0, jumpBuffer: 0,
+      facing: 1,
+      gravityDir: 1,
+      invertControls: false,
+      scaleX: 1, scaleY: 1,
+      runCycle: 0,
+      alive: true, respawnTimer: 0
     };
 
-    const HAND_CONNECTIONS = [
-      [0,1],[1,2],[2,3],[3,4],
-      [0,5],[5,6],[6,7],[7,8],
-      [5,9],[9,10],[10,11],[11,12],
-      [9,13],[13,14],[14,15],[15,16],
-      [13,17],[17,18],[18,19],[19,20],[0,17]
-    ];
+    const wipe = { active: false, phase: 'close', r: 0, nextLevel: 2 };
+    let pixels = [];
+    let popups = [];
+    let shakeTime = 0, shakeMag = 0;
+    let flashAlpha = 0;
+    let bannerTimeout = null;
 
-    function setGestureUI(text) {
-      gestureBadge.textContent = text;
+    const input = { left: false, right: false, jumpHeld: false };
+
+    // =========================================================================
+    // 5. LEVEL LOADING, DEATH & IRIS WIPE
+    // =========================================================================
+    function showWorldBanner(pal) {
+      worldBanner.textContent = `WORLD ${pal.worldNumber} // ${pal.name}`;
+      worldBanner.style.borderColor = pal.bg;
+      worldBanner.classList.add('show');
+      clearTimeout(bannerTimeout);
+      bannerTimeout = setTimeout(() => worldBanner.classList.remove('show'), 2000);
     }
 
-    function drawSkeletonOnVideo(multiLandmarks) {
-      const cw = skeletonCanvas.width;
-      const ch = skeletonCanvas.height;
-      skelCtx.clearRect(0, 0, cw, ch);
-      if (!multiLandmarks || !multiLandmarks.length) return;
+    function loadLevel(lvlNum, isNewLevel = false) {
+      currentLevelNum = lvlNum;
+      if (isNewLevel) levelDeaths = 0;
 
-      multiLandmarks.forEach((lm, hIdx) => {
-        skelCtx.strokeStyle = hIdx === 0 ? '#22d3ee' : '#a78bfa';
-        skelCtx.lineWidth = 2;
-        skelCtx.shadowBlur = 8;
-        skelCtx.shadowColor = skelCtx.strokeStyle;
+      saveData.level = currentLevelNum;
+      if (currentLevelNum > saveData.best) saveData.best = currentLevelNum;
+      persistSave();
 
-        HAND_CONNECTIONS.forEach(([a, b]) => {
-          skelCtx.beginPath();
-          skelCtx.moveTo((1 - lm[a].x) * cw, lm[a].y * ch);
-          skelCtx.lineTo((1 - lm[b].x) * cw, lm[b].y * ch);
-          skelCtx.stroke();
+      level = buildLevel(currentLevelNum);
+      const pal = level.pal;
+      const tier = getTierInfo(currentLevelNum);
+
+      viewport.style.backgroundColor = pal.letterbox;
+      hudLevel.textContent = `LEVEL ${currentLevelNum}`;
+      hudLevel.style.backgroundColor = pal.bg;
+      hudTier.textContent = tier.label;
+      hudTier.className = `tier-badge mono ${tier.cls}`;
+      hudBest.textContent = String(saveData.best);
+      hudDeaths.textContent = String(saveData.deaths);
+      skipBtn.classList.toggle('visible', levelDeaths >= 15);
+
+      if (isNewLevel && currentLevelNum > 1 && (currentLevelNum - 1) % 5 === 0) {
+        showWorldBanner(pal);
+      }
+
+      player.x = level.spawn.x;
+      player.y = level.spawn.y;
+      player.vx = 0; player.vy = 0;
+      player.grounded = false; player.wasGrounded = false;
+      player.coyoteTimer = 0; player.jumpBuffer = 0;
+      player.facing = 1;
+      player.gravityDir = 1;
+      player.invertControls = false;
+      player.scaleX = 1; player.scaleY = 1;
+      player.runCycle = 0;
+      player.alive = true;
+      player.respawnTimer = 0;
+      pixels = [];
+      popups = [];
+      flashAlpha = 0;
+    }
+
+    function addPopup(x, y, text) {
+      popups.push({ x, y, text, life: 0.85 });
+    }
+
+    function killPlayer() {
+      if (!player.alive || wipe.active) return;
+      player.alive = false;
+      player.respawnTimer = RESPAWN_DELAY;
+      levelDeaths++;
+      saveData.deaths++;
+      persistSave();
+
+      hudDeaths.textContent = String(saveData.deaths);
+      skipBtn.classList.toggle('visible', levelDeaths >= 15);
+
+      SFX.death();
+      shakeTime = 0.20;
+      shakeMag = 9;
+
+      // Crisp 16-pixel shatter burst
+      const cx = player.x + player.w / 2;
+      const cy = player.y + player.h / 2;
+      for (let i = 0; i < 16; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const s = 95 + Math.random() * 270;
+        pixels.push({
+          x: cx, y: cy,
+          vx: Math.cos(a) * s,
+          vy: Math.sin(a) * s - 100 * player.gravityDir,
+          size: 5 + Math.random() * 4,
+          life: 0.42
         });
+      }
+    }
 
-        skelCtx.fillStyle = '#ffffff';
-        for (let i = 0; i < lm.length; i++) {
-          skelCtx.beginPath();
-          skelCtx.arc((1 - lm[i].x) * cw, lm[i].y * ch, i === 8 || i === 4 ? 3.5 : 2.2, 0, Math.PI * 2);
-          skelCtx.fill();
+    function triggerDoorClear() {
+      if (wipe.active) return;
+      SFX.win();
+      wipe.active = true;
+      wipe.phase = 'close';
+      wipe.r = Math.hypot(VW, VH) * 0.62;
+      wipe.nextLevel = currentLevelNum + 1;
+    }
+
+    // =========================================================================
+    // 6. FIXED-TIMESTEP PHYSICS & ALL 11 TRAP MECHANICS
+    // =========================================================================
+    function rectsOverlap(a, b) {
+      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+
+    function update(dt) {
+      if (!gameStarted || confirmOverlay.classList.contains('open')) return;
+
+      if (wipe.active) {
+        const maxR = Math.hypot(VW, VH) * 0.62;
+        if (wipe.phase === 'close') {
+          wipe.r = Math.max(0, wipe.r - 2300 * dt);
+          if (wipe.r <= 0) { loadLevel(wipe.nextLevel, true); wipe.phase = 'open'; }
+        } else {
+          wipe.r += 2300 * dt;
+          if (wipe.r >= maxR) wipe.active = false;
+        }
+        return;
+      }
+
+      if (shakeTime > 0) shakeTime = Math.max(0, shakeTime - dt);
+      if (flashAlpha > 0) flashAlpha = Math.max(0, flashAlpha - dt * 3.5);
+
+      for (let i = pixels.length - 1; i >= 0; i--) {
+        const p = pixels[i];
+        p.vy += 1100 * player.gravityDir * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.life -= dt;
+        if (p.life <= 0) pixels.splice(i, 1);
+      }
+      for (let i = popups.length - 1; i >= 0; i--) {
+        popups[i].y -= 34 * dt;
+        popups[i].life -= dt;
+        if (popups[i].life <= 0) popups.splice(i, 1);
+      }
+
+      if (!player.alive) {
+        player.respawnTimer -= dt;
+        if (player.respawnTimer <= 0) loadLevel(currentLevelNum, false);
+        return;
+      }
+
+      // ---- 1. ZERO-SLIP MOVEMENT (WITH REVERSE CONTROLS SUPPORT) ----
+      let dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
+      if (player.invertControls) dir = -dir;
+
+      if (dir !== 0) {
+        player.facing = dir;
+        player.vx = dir * RUN_SPEED;
+      } else {
+        player.vx = 0;
+      }
+      if (player.grounded && dir !== 0) player.runCycle += dt * 18;
+      else player.runCycle = 0;
+
+      // ---- 2. COYOTE TIME (85ms), JUMP BUFFER (100ms) & VARIABLE JUMP ----
+      if (player.grounded) player.coyoteTimer = COYOTE_TIME;
+      else player.coyoteTimer = Math.max(0, player.coyoteTimer - dt);
+
+      if (player.jumpBuffer > 0) player.jumpBuffer = Math.max(0, player.jumpBuffer - dt);
+
+      if (player.jumpBuffer > 0 && player.coyoteTimer > 0) {
+        player.vy = JUMP_VEL * player.gravityDir;
+        player.grounded = false;
+        player.coyoteTimer = 0;
+        player.jumpBuffer = 0;
+        player.scaleX = 0.80;
+        player.scaleY = 1.22;
+        SFX.jump();
+      }
+
+      if (!input.jumpHeld) {
+        if (player.gravityDir === 1 && player.vy < -200) player.vy *= 0.60;
+        else if (player.gravityDir === -1 && player.vy > 200) player.vy *= 0.60;
+      }
+
+      player.vy += GRAVITY * player.gravityDir * dt;
+      if (player.gravityDir === 1 && player.vy > MAX_FALL) player.vy = MAX_FALL;
+      if (player.gravityDir === -1 && player.vy < -MAX_FALL) player.vy = -MAX_FALL;
+
+      // ---- 3. UPDATE ALL 11 TRAP TYPES ----
+      const pxC = player.x + player.w / 2;
+
+      // Gravity & Invert Zones
+      level.zones.forEach(z => {
+        if (!z.triggered && rectsOverlap(player, z)) {
+          z.triggered = true;
+          SFX.warp();
+          flashAlpha = 0.65;
+          shakeTime = 0.14; shakeMag = 5;
+          if (z.type === 'gravity') {
+            player.gravityDir = z.targetDir;
+            player.vy = 100 * player.gravityDir;
+          } else if (z.type === 'invert') {
+            player.invertControls = !player.invertControls;
+            addPopup(pxC, player.y - 18, '◀⇄▶');
+          }
         }
       });
 
-      // Glowing 2-Hand Zoom Beam
-      if (multiLandmarks.length === 2) {
-        const p1 = multiLandmarks[0][9];
-        const p2 = multiLandmarks[1][9];
-        const x1 = (1 - p1.x) * cw, y1 = p1.y * ch;
-        const x2 = (1 - p2.x) * cw, y2 = p2.y * ch;
-        skelCtx.strokeStyle = '#34d399';
-        skelCtx.lineWidth = 2.6;
-        skelCtx.shadowBlur = 12;
-        skelCtx.shadowColor = '#34d399';
-        skelCtx.beginPath();
-        skelCtx.moveTo(x1, y1);
-        skelCtx.lineTo(x2, y2);
-        skelCtx.stroke();
-      }
-      skelCtx.shadowBlur = 0;
-    }
-
-    function getActiveScrollContainer() {
-      if (osState.activeApp === 'gallery' && !isPhotoViewerOpen()) return document.getElementById('galleryScroll');
-      if (osState.activeApp === 'feed') return document.getElementById('feedScroll');
-      return null;
-    }
-
-    function onHandResults(results) {
-      if (!osState.cameraActive) return;
-      const hands = results.multiHandLandmarks || [];
-      drawSkeletonOnVideo(hands);
-
-      if (hands.length === 0) {
-        hand.visible = false;
-        hand.isPinching = false;
-        hand.wasPinching = false;
-        hand.dragTarget = null;
-        hand.lastScrollY = null;
-        airCursor.classList.remove('visible', 'pinching', 'scrolling');
-        setGestureUI('✊ IDLE // SHOW HAND');
-        return;
-      }
-
-      // 2-HAND ZOOM IN / ZOOM OUT
-      if (hands.length === 2) {
-        hand.visible = false;
-        hand.isPinching = false;
-        hand.lastScrollY = null;
-        airCursor.classList.remove('visible');
-
-        const p1 = hands[0][9];
-        const p2 = hands[1][9];
-        const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-        const mappedZoom = Math.max(0.8, Math.min(3.5, 0.8 + ((dist - 0.16) / 0.52) * 2.7));
-        setZoomAbsolute(mappedZoom);
-        setGestureUI('👐 2-HAND ZOOM');
-        return;
-      }
-
-      // 1-HAND CONTROLS (MOVE, PINCH CLICK/DRAG, PEACE-SIGN SCROLL)
-      const lm = hands[0];
-      hand.visible = true;
-      airCursor.classList.add('visible');
-
-      // Mirrored Index Finger Tip (landmark 8)
-      hand.targetX = (1 - lm[8].x) * window.innerWidth;
-      hand.targetY = lm[8].y * window.innerHeight;
-
-      const dist = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
-      const pinchDist = dist(4, 8);
-      const indexOpen = dist(8, 0) > dist(6, 0) * 1.1;
-      const middleOpen = dist(12, 0) > dist(10, 0) * 1.1;
-      const ringOpen = dist(16, 0) > dist(14, 0) * 1.1;
-      const pinkyOpen = dist(20, 0) > dist(18, 0) * 1.1;
-
-      const isPeaceScroll = indexOpen && middleOpen && !ringOpen && !pinkyOpen && pinchDist > 0.065;
-      const isPinch = pinchDist < 0.055;
-
-      if (isPeaceScroll) {
-        airCursor.classList.add('scrolling');
-        airCursor.classList.remove('pinching');
-        airCursorTag.classList.remove('hidden');
-        hand.isPinching = false;
-        hand.dragTarget = null;
-        setGestureUI('✌️ HAND SCROLL');
-
-        const scroller = getActiveScrollContainer();
-        if (scroller && hand.lastScrollY !== null) {
-          const dy = (lm[8].y - hand.lastScrollY) * window.innerHeight * 2.2;
-          scroller.scrollTop += dy;
+      // Platforms: dropFloor, expandPit, crumbleStone
+      level.platforms.forEach(p => {
+        if (p.dropTriggerX !== undefined && !p.dropping && pxC > p.dropTriggerX) {
+          p.dropping = true;
+          p.activated = true;
+          SFX.snap();
         }
-        hand.lastScrollY = lm[8].y;
-        return;
+        if (p.dropping) {
+          if (p.shake && p.shake > 0) p.shake -= dt;
+          else { p.vy += 2000 * dt; p.y += p.vy * dt; }
+        }
+        if (p.slideTriggerX !== undefined && !p.sliding && pxC > p.slideTriggerX) {
+          p.sliding = true; p.activated = true; SFX.snap();
+        }
+        if (p.sliding && p.x < p.targetX) {
+          p.x = Math.min(p.targetX, p.x + p.speed * dt);
+        }
+        if (p.slideLeftTriggerX !== undefined && !p.slidingLeft && pxC > p.slideLeftTriggerX) {
+          p.slidingLeft = true; p.activated = true; SFX.snap();
+        }
+        if (p.slidingLeft && p.x > p.targetX) {
+          p.x = Math.max(p.targetX, p.x - p.speed * dt);
+        }
+        if (p.crumbleStone && p.stepped && !p.dropping) {
+          p.timer -= dt;
+          if (p.timer <= 0) {
+            p.dropping = true; p.activated = true; SFX.snap();
+          }
+        }
+      });
+
+      // Fake Doors (vanish/unlock real door)
+      level.fakeDoors.forEach(fd => {
+        if (!fd.sprung && pxC > fd.triggerX) {
+          fd.sprung = true;
+          level.door.active = true;
+          SFX.spike();
+          shakeTime = 0.12; shakeMag = 5;
+        }
+      });
+
+      // Runaway Door
+      const door = level.door;
+      if (door.runawayX !== undefined && !door.fled && pxC > door.runawayX) {
+        door.fled = true;
+        SFX.snap();
+      }
+      if (door.fled) {
+        door.x += (door.targetX - door.x) * Math.min(1, dt * 14);
+        door.y += (door.targetY - door.y) * Math.min(1, dt * 14);
       }
 
-      hand.lastScrollY = null;
-      airCursor.classList.remove('scrolling');
-      airCursorTag.classList.add('hidden');
+      // Pop-Up Spikes
+      level.spikes.forEach(sp => {
+        if (sp.triggerX !== undefined && pxC > sp.triggerX) {
+          if (sp.progress === 0) SFX.spike();
+          sp.progress = Math.min(1, sp.progress + dt * (sp.speed || 16));
+        }
+      });
 
-      hand.isPinching = isPinch;
-      airCursor.classList.toggle('pinching', isPinch);
+      // Ceiling Crushers
+      level.crushers.forEach(cr => {
+        if (cr.state === 'idle' && pxC > cr.triggerX) {
+          cr.state = 'falling'; SFX.snap();
+        } else if (cr.state === 'falling') {
+          cr.y += (cr.fallSpeed || 840) * dt;
+          if (cr.y >= cr.floorY) {
+            cr.y = cr.floorY; cr.state = 'wait'; cr.timer = 0.36;
+            SFX.slam(); shakeTime = 0.15; shakeMag = 6;
+          }
+        } else if (cr.state === 'wait') {
+          cr.timer -= dt;
+          if (cr.timer <= 0) cr.state = 'rising';
+        } else if (cr.state === 'rising') {
+          cr.y -= 260 * dt;
+          if (cr.y <= cr.restY) { cr.y = cr.restY; cr.state = 'done'; }
+        }
+      });
 
-      if (isPinch) {
-        setGestureUI('👌 PINCH CLICK / DRAG');
-        if (!hand.wasPinching) {
-          // Pinch Start: Trigger click or start drag
-          const el = document.elementFromPoint(hand.x, hand.y);
-          hand.lastDragX = hand.x;
-          hand.lastDragY = hand.y;
-          if (el) {
-            if (el.tagName === 'INPUT' && el.type === 'range') {
-              hand.dragTarget = el;
-            } else if (el.closest('#mapContainer') && !el.closest('#poiInfoCard')) {
-              if (!checkMapPoiClick(hand.x, hand.y)) hand.dragTarget = 'map';
-            } else if (el.closest('#viewerStage')) {
-              hand.dragTarget = 'photo';
-            } else {
-              const clickable = el.closest('button, label, .spatial-card');
-              if (clickable) clickable.click();
-              else el.click();
+      // Patrol Saws
+      level.saws.forEach(s => {
+        s.rot += dt * 12;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        if (s.x < s.minX) { s.x = s.minX; s.vx = Math.abs(s.vx); }
+        if (s.x > s.maxX) { s.x = s.maxX; s.vx = -Math.abs(s.vx); }
+        if (s.y < s.minY) { s.y = s.minY; s.vy = Math.abs(s.vy); }
+        if (s.y > s.maxY) { s.y = s.maxY; s.vy = -Math.abs(s.vy); }
+      });
+
+      // Horizontal Spike Darts
+      level.darts.forEach(d => {
+        if (!d.fired && pxC > d.triggerX) {
+          d.fired = true;
+          SFX.dart();
+        }
+        if (d.fired) {
+          d.x += d.vx * dt;
+        }
+      });
+
+      // ---- 4. COLLISION RESOLUTION ----
+      player.x += player.vx * dt;
+      for (const plat of level.platforms) {
+        if (!plat.solid) continue;
+        if (rectsOverlap(player, plat)) {
+          if (player.vx > 0) player.x = plat.x - player.w;
+          else if (player.vx < 0) player.x = plat.x + plat.w;
+        }
+      }
+
+      player.wasGrounded = player.grounded;
+      player.grounded = false;
+      player.y += player.vy * dt;
+
+      for (const plat of level.platforms) {
+        if (!plat.solid) continue;
+        if (rectsOverlap(player, plat)) {
+          if (player.vy > 0) {
+            player.y = plat.y - player.h;
+            player.vy = 0;
+            if (player.gravityDir === 1) {
+              player.grounded = true;
+              if (plat.crumbleStone && !plat.stepped) plat.stepped = true;
+            }
+          } else if (player.vy < 0) {
+            player.y = plat.y + plat.h;
+            player.vy = 0;
+            if (player.gravityDir === -1) player.grounded = true;
+            if (plat.bonkBlock && !plat.revealed) {
+              plat.revealed = true;
+              SFX.bonk();
+              shakeTime = 0.14; shakeMag = 6;
+              addPopup(plat.x + plat.w / 2, plat.y - 10, 'BONK!');
             }
           }
-        } else if (hand.dragTarget) {
-          // Pinch Hold: Drag Map, Photo, or Slider
-          const dx = hand.x - hand.lastDragX;
-          const dy = hand.y - hand.lastDragY;
-          hand.lastDragX = hand.x;
-          hand.lastDragY = hand.y;
-
-          if (hand.dragTarget === 'map') {
-            osState.mapPanX += dx * 1.25;
-            osState.mapPanY += dy * 1.25;
-          } else if (hand.dragTarget === 'photo') {
-            osState.photoPanX += dx * 1.25;
-            osState.photoPanY += dy * 1.25;
-            applyPhotoTransform();
-          } else if (hand.dragTarget.tagName === 'INPUT') {
-            const rect = hand.dragTarget.getBoundingClientRect();
-            const ratio = Math.max(0, Math.min(1, (hand.x - rect.left) / rect.width));
-            const min = Number(hand.dragTarget.min), max = Number(hand.dragTarget.max);
-            hand.dragTarget.value = min + ratio * (max - min);
-            hand.dragTarget.dispatchEvent(new Event('input'));
-          }
         }
-      } else {
-        hand.dragTarget = null;
-        setGestureUI(indexOpen ? '👆 MOVE CURSOR' : '✊ IDLE');
       }
 
-      hand.wasPinching = isPinch;
-    }
+      if (player.grounded && !player.wasGrounded) {
+        player.scaleX = 1.22; player.scaleY = 0.80;
+      }
+      player.scaleX += (1 - player.scaleX) * Math.min(1, dt * 16);
+      player.scaleY += (1 - player.scaleY) * Math.min(1, dt * 16);
 
-    async function startCamera() {
-      allowCameraBtn.textContent = '⏳ Starting Camera...';
-      camErrorMsg.classList.add('hidden');
-      try {
-        if (typeof Hands === 'undefined' || typeof Camera === 'undefined') {
-          throw new Error('MediaPipe Hands is still loading. Please retry in a second.');
+      // ---- 5. HAZARDS & EXIT DOOR ----
+      if (player.y > VH + 40 || player.y < -60) {
+        killPlayer(); return;
+      }
+
+      for (const sp of level.spikes) {
+        if (sp.progress < 0.35) continue;
+        const h = sp.h * sp.progress;
+        const box = sp.dir === 'up'
+          ? { x: sp.x + 5, y: sp.y - h + 4, w: sp.w - 10, h: h - 4 }
+          : { x: sp.x + 5, y: sp.y, w: sp.w - 10, h: h - 4 };
+        if (rectsOverlap(player, box)) { killPlayer(); return; }
+      }
+
+      for (const cr of level.crushers) {
+        if (rectsOverlap(player, { x: cr.x + 3, y: cr.y + 3, w: cr.w - 6, h: cr.h - 3 })) {
+          killPlayer(); return;
         }
+      }
 
-        if (!mpHands) {
-          mpHands = new Hands({
-            locateFile: file => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
-          });
-          mpHands.setOptions({
-            maxNumHands: 2,
-            modelComplexity: 1,
-            minDetectionConfidence: 0.7,
-            minTrackingConfidence: 0.65
-          });
-          mpHands.onResults(onHandResults);
+      for (const s of level.saws) {
+        const dist = Math.hypot((player.x + player.w / 2) - s.x, (player.y + player.h / 2) - s.y);
+        if (dist < s.r + 10) { killPlayer(); return; }
+      }
+
+      for (const d of level.darts) {
+        if (d.fired && rectsOverlap(player, { x: d.x + 3, y: d.y + 2, w: d.w - 6, h: d.h - 4 })) {
+          killPlayer(); return;
         }
+      }
 
-        mediaStream = await navigator.mediaDevices.getUserMedia({
-          video: { width: 640, height: 480, facingMode: 'user' }
-        });
-        webcamVideo.srcObject = mediaStream;
-        await webcamVideo.play();
-
-        skeletonCanvas.width = 320;
-        skeletonCanvas.height = 240;
-
-        mpCamera = new Camera(webcamVideo, {
-          onFrame: async () => {
-            if (osState.cameraActive && mpHands) {
-              await mpHands.send({ image: webcamVideo });
-            }
-          },
-          width: 640,
-          height: 480
-        });
-
-        osState.cameraActive = true;
-        mpCamera.start();
-
-        camPromptOverlay.classList.add('hidden');
-        camLiveBadge.classList.remove('hidden');
-        stopCamBtn.classList.remove('hidden');
-        camLed.className = 'cam-pulse w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
-        topModeBadge.textContent = 'HAND GESTURE LIVE';
-        topModeBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/45 font-mono-os text-[10px] tracking-[0.12em] text-emerald-300 uppercase';
-        setGestureUI('👆 SHOW HAND TO CONTROL');
-        playUiSound('switch');
-      } catch (err) {
-        osState.cameraActive = false;
-        allowCameraBtn.textContent = '📷 Allow Camera & Hand Control';
-        camErrorMsg.textContent = 'Camera permission denied or unavailable. You can still use full Mouse/Touch controls.';
-        camErrorMsg.classList.remove('hidden');
+      if (door.active && rectsOverlap(player, door)) {
+        triggerDoorClear();
       }
     }
-
-    function stopCamera() {
-      osState.cameraActive = false;
-      if (mpCamera) { try { mpCamera.stop(); } catch (e) {} }
-      if (mediaStream) {
-        mediaStream.getTracks().forEach(t => t.stop());
-        mediaStream = null;
-      }
-      webcamVideo.srcObject = null;
-      skelCtx.clearRect(0, 0, skeletonCanvas.width, skeletonCanvas.height);
-
-      airCursor.classList.remove('visible', 'pinching', 'scrolling');
-      camPromptOverlay.classList.remove('hidden');
-      allowCameraBtn.textContent = '📷 Allow Camera & Hand Control';
-      camLiveBadge.classList.add('hidden');
-      stopCamBtn.classList.add('hidden');
-      camLed.className = 'w-2 h-2 rounded-full bg-slate-500';
-      topModeBadge.textContent = 'MOUSE / TOUCH';
-      topModeBadge.className = 'px-2.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/35 font-mono-os text-[10px] tracking-[0.12em] text-cyan-300 uppercase';
-      setGestureUI('✊ IDLE // MOUSE READY');
-    }
-
-    allowCameraBtn.addEventListener('click', startCamera);
-    stopCamBtn.addEventListener('click', stopCamera);
 
     // =========================================================================
-    // 8. MAIN 60FPS ANIMATION LOOP (AIR CURSOR LERP, HOVER & CANVAS APPS)
+    // 7. PURE FLAT 2D VECTOR RENDERER
     // =========================================================================
-    function mainLoop(now) {
-      requestAnimationFrame(mainLoop);
-      const t = now * 0.001;
-
-      if (hand.visible) {
-        hand.x += (hand.targetX - hand.x) * 0.28;
-        hand.y += (hand.targetY - hand.y) * 0.28;
-        airCursor.style.transform = `translate3d(${hand.x}px, ${hand.y}px, 0)`;
-
-        // Highlight hovered interactive UI elements
-        const el = document.elementFromPoint(hand.x, hand.y);
-        const target = el ? el.closest('button, label, .spatial-card, input[type="range"]') : null;
-        if (hand.hoveredEl !== target) {
-          if (hand.hoveredEl) hand.hoveredEl.classList.remove('air-hover');
-          hand.hoveredEl = target;
-          if (hand.hoveredEl) {
-            hand.hoveredEl.classList.add('air-hover');
-            playUiSound('hover');
-          }
-        }
-      } else if (hand.hoveredEl) {
-        hand.hoveredEl.classList.remove('air-hover');
-        hand.hoveredEl = null;
-      }
-
-      drawHoloMap(t);
-      drawSynthVisualizer(t);
+    function drawDoor(d) {
+      ctx.fillStyle = '#0D0B0A';
+      ctx.fillRect(d.x, d.y, d.w, d.h);
+      ctx.strokeStyle = '#FFF4D6';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(d.x + 1.5, d.y + 1.5, d.w - 3, d.h - 1.5);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(d.x + d.w - 9, d.y + d.h * 0.52, 3, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    window.addEventListener('resize', () => {
-      resizeMapCanvas();
-      resizeSynthCanvas();
+    function render() {
+      const pal = level.pal;
+      ctx.save();
+
+      if (shakeTime > 0) {
+        ctx.translate((Math.random() - 0.5) * shakeMag, (Math.random() - 0.5) * shakeMag);
+      }
+
+      // 1. Flat Background
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, VW, VH);
+
+      // 2. Doors (Real + Unsprung Fake Doors)
+      if (level.door.active) drawDoor(level.door);
+      level.fakeDoors.forEach(fd => { if (!fd.sprung) drawDoor(fd); });
+
+      // 3. Sharp Black Triangular Spikes
+      level.spikes.forEach(sp => {
+        if (sp.progress <= 0.02) return;
+        const h = sp.h * sp.progress;
+        const teeth = Math.max(2, Math.round(sp.w / 17));
+        const tw = sp.w / teeth;
+        ctx.fillStyle = '#0D0B0A';
+        for (let i = 0; i < teeth; i++) {
+          const tx = sp.x + i * tw;
+          ctx.beginPath();
+          if (sp.dir === 'up') {
+            ctx.moveTo(tx, sp.y); ctx.lineTo(tx + tw / 2, sp.y - h); ctx.lineTo(tx + tw, sp.y);
+          } else {
+            ctx.moveTo(tx, sp.y); ctx.lineTo(tx + tw / 2, sp.y + h); ctx.lineTo(tx + tw, sp.y);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+      });
+
+      // 4. Flat Terrain Blocks + Revealed Bonk Blocks
+      level.platforms.forEach(p => {
+        if (p.bonkBlock && !p.revealed) return;
+        const jitter = ((p.crumbleStone && p.stepped && !p.dropping) || (p.dropping && p.shake > 0))
+          ? (Math.random() - 0.5) * 4 : 0;
+        const px = p.x + jitter;
+
+        ctx.fillStyle = pal.wall;
+        ctx.fillRect(px, p.y, p.w, p.h);
+
+        if (p.bonkBlock && p.revealed) {
+          ctx.strokeStyle = '#0D0B0A';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(px + 1, p.y + 1, p.w - 2, p.h - 2);
+        } else if (p.activated || (p.crumbleStone && p.stepped)) {
+          ctx.strokeStyle = pal.seam;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(px + 0.5, p.y + 0.5, p.w - 1, p.h - 1);
+        }
+      });
+
+      // 5. Ceiling Crushers
+      level.crushers.forEach(cr => {
+        ctx.fillStyle = pal.wall;
+        ctx.fillRect(cr.x, cr.y, cr.w, cr.h);
+        if (cr.state !== 'idle') {
+          ctx.strokeStyle = pal.seam;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(cr.x + 0.5, cr.y + 0.5, cr.w - 1, cr.h - 1);
+        }
+      });
+
+      // 6. Patrol Saws (Spinning Spiky Blades)
+      level.saws.forEach(s => {
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.rot);
+        ctx.fillStyle = '#0D0B0A';
+        const teeth = 8;
+        ctx.beginPath();
+        for (let i = 0; i < teeth * 2; i++) {
+          const r = i % 2 === 0 ? s.r + 3 : s.r - 4;
+          const a = (i / (teeth * 2)) * Math.PI * 2;
+          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = pal.bg;
+        ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      // 7. Horizontal Spike Darts
+      level.darts.forEach(d => {
+        if (!d.fired) return;
+        ctx.fillStyle = '#0D0B0A';
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y + d.h / 2);
+        ctx.lineTo(d.x + d.w, d.y);
+        ctx.lineTo(d.x + d.w - 6, d.y + d.h / 2);
+        ctx.lineTo(d.x + d.w, d.y + d.h);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      // 8. Minimalist Solid-Black Runner Character with Expressive Eyes
+      if (player.alive) {
+        ctx.save();
+        const cx = player.x + player.w / 2;
+        const anchorY = player.gravityDir === 1 ? player.y + player.h : player.y;
+        ctx.translate(cx, anchorY);
+        ctx.scale(player.scaleX, player.scaleY * player.gravityDir);
+
+        ctx.fillStyle = '#0D0B0A';
+        ctx.fillRect(-7, -30, 14, 13); // Head
+        ctx.fillRect(-5, -17, 10, 10); // Torso
+        const swing = Math.sin(player.runCycle) * 5;
+        ctx.fillRect(-5 + swing, -7, 4, 7);
+        ctx.fillRect(1 - swing, -7, 4, 7);
+
+        // Expressive White Eyes looking in movement direction
+        const eyeX = player.facing * 2.5;
+        ctx.fillStyle = '#FFF4D6';
+        ctx.fillRect(-4 + eyeX, -26, 2.8, 3.5);
+        ctx.fillRect(1.5 + eyeX, -26, 2.8, 3.5);
+        ctx.restore();
+
+        // Reverse Controls Indicator above player
+        if (player.invertControls) {
+          ctx.fillStyle = '#0D0B0A';
+          ctx.font = '900 12px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('◀⇄▶', cx, player.y - 10);
+        }
+      }
+
+      // 9. 16-Pixel Shatter Particles & Popups
+      ctx.fillStyle = '#0D0B0A';
+      pixels.forEach(p => {
+        ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+      });
+
+      ctx.font = '900 15px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      popups.forEach(pop => {
+        ctx.globalAlpha = Math.max(0, pop.life);
+        ctx.fillStyle = '#0D0B0A';
+        ctx.fillText(pop.text, pop.x, pop.y);
+      });
+      ctx.globalAlpha = 1;
+
+      // 10. Gravity/Invert Zone Visual Flash
+      if (flashAlpha > 0) {
+        ctx.fillStyle = `rgba(255, 244, 214, ${flashAlpha * 0.5})`;
+        ctx.fillRect(0, 0, VW, VH);
+      }
+
+      ctx.restore();
+
+      // 11. Circular Iris-Wipe Transition
+      if (wipe.active) {
+        ctx.save();
+        ctx.fillStyle = pal.letterbox;
+        ctx.beginPath();
+        ctx.rect(0, 0, VW, VH);
+        ctx.arc(VW / 2, VH / 2, Math.max(0, wipe.r), 0, Math.PI * 2, true);
+        ctx.fill('evenodd');
+        ctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // 8. RESPONSIVE SCALING, INPUTS & UI EVENTS
+    // =========================================================================
+    function resizeCanvas() {
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const aspect = VW / VH;
+      let dw = vw, dh = vw / aspect;
+      if (dh > vh) { dh = vh; dw = vh * aspect; }
+      canvas.style.width = `${Math.floor(dw)}px`;
+      canvas.style.height = `${Math.floor(dh)}px`;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(VW * dpr);
+      canvas.height = Math.floor(VH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('keydown', e => {
+      if (!gameStarted && (e.code === 'Space' || e.key === 'Enter')) {
+        document.getElementById('playBtn').click();
+        return;
+      }
+      if (!gameStarted || confirmOverlay.classList.contains('open')) return;
+      const k = e.key.toLowerCase();
+      if (k === 'a' || e.key === 'ArrowLeft') input.left = true;
+      if (k === 'd' || e.key === 'ArrowRight') input.right = true;
+      if (k === 'w' || e.key === 'ArrowUp' || e.code === 'Space') {
+        e.preventDefault();
+        if (!input.jumpHeld) player.jumpBuffer = JUMP_BUFFER_TIME;
+        input.jumpHeld = true;
+      }
+      if (k === 'r') loadLevel(currentLevelNum, false);
     });
 
+    window.addEventListener('keyup', e => {
+      const k = e.key.toLowerCase();
+      if (k === 'a' || e.key === 'ArrowLeft') input.left = false;
+      if (k === 'd' || e.key === 'ArrowRight') input.right = false;
+      if (k === 'w' || e.key === 'ArrowUp' || e.code === 'Space') input.jumpHeld = false;
+    });
+
+    function bindTouch(id, onDown, onUp) {
+      const el = document.getElementById(id);
+      const down = e => { e.preventDefault(); el.classList.add('pressed'); onDown(); };
+      const up = e => { e.preventDefault(); el.classList.remove('pressed'); onUp(); };
+      el.addEventListener('touchstart', down, { passive: false });
+      el.addEventListener('touchend', up, { passive: false });
+      el.addEventListener('touchcancel', up, { passive: false });
+      el.addEventListener('mousedown', down);
+      el.addEventListener('mouseup', up);
+      el.addEventListener('mouseleave', up);
+    }
+    bindTouch('tLeft', () => { input.left = true; }, () => { input.left = false; });
+    bindTouch('tRight', () => { input.right = true; }, () => { input.right = false; });
+    bindTouch('tJump', () => { player.jumpBuffer = JUMP_BUFFER_TIME; input.jumpHeld = true; }, () => { input.jumpHeld = false; });
+
+    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
+      touchControls.classList.add('active');
+    }
+
+    function toggleMute() {
+      SFX.muted = !SFX.muted;
+      muteBtn.textContent = SFX.muted ? '🔇' : '🔊';
+      titleMuteBtn.textContent = SFX.muted ? '🔇 SOUND: OFF' : '🔊 SOUND: ON';
+    }
+
+    muteBtn.addEventListener('click', toggleMute);
+    titleMuteBtn.addEventListener('click', toggleMute);
+    document.getElementById('padBtn').addEventListener('click', () => touchControls.classList.toggle('active'));
+    document.getElementById('restartBtn').addEventListener('click', () => loadLevel(currentLevelNum, false));
+    skipBtn.addEventListener('click', () => triggerDoorClear());
+
+    document.getElementById('playBtn').addEventListener('click', () => {
+      SFX.init();
+      SFX.jump();
+      titleOverlay.classList.remove('open');
+      gameStarted = true;
+      loadLevel(currentLevelNum, false);
+    });
+
+    const openConfirm = () => confirmOverlay.classList.add('open');
+    document.getElementById('newRunBtn').addEventListener('click', openConfirm);
+    document.getElementById('titleResetBtn').addEventListener('click', openConfirm);
+    document.getElementById('confirmCancelBtn').addEventListener('click', () => confirmOverlay.classList.remove('open'));
+    document.getElementById('confirmOkBtn').addEventListener('click', () => {
+      confirmOverlay.classList.remove('open');
+      titleOverlay.classList.remove('open');
+      saveData.level = 1;
+      saveData.deaths = 0;
+      persistSave();
+      gameStarted = true;
+      loadLevel(1, true);
+    });
+
+    // =========================================================================
+    // 9. FIXED-TIMESTEP 60FPS MAIN LOOP
+    // =========================================================================
+    let lastTime = performance.now();
+    let accum = 0;
+    const STEP = 1 / 60;
+
+    function loop(now) {
+      requestAnimationFrame(loop);
+      const frameDt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      accum += frameDt;
+      while (accum >= STEP) {
+        update(STEP);
+        accum -= STEP;
+      }
+      render();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
     window.onload = function () {
-      resizeMapCanvas();
-      resizeSynthCanvas();
-      updateZoomReadouts();
-      requestAnimationFrame(mainLoop);
+      resizeCanvas();
+      document.getElementById('playBtn').textContent = saveData.level > 1
+        ? `▶ RESUME LEVEL ${saveData.level}`
+        : '▶ PLAY LEVEL 1';
+      loadLevel(saveData.level, false);
+      requestAnimationFrame(loop);
     };
   </script>
 </body>
