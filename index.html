@@ -1,898 +1,1550 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0a0a1a" />
-<meta name="description" content="PinChat — private, text-only, PIN-based chat with 30-day auto-delete." />
-<title>PinChat — Private 6-Digit PIN Chat</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#0a0a1a;--pink:#ff6b9d;--purple:#c471ed;--cyan:#12c2e9;
-  --gold:#ffd166;--green:#06ffa5;--red:#ff4d6d;
-  --text:#fff;--muted:#b8b8d1;--muted2:#d8d8ec;
-  --spring:cubic-bezier(.175,.885,.32,1.275);
-}
-html{scroll-behavior:smooth}
-body{background:#0a0a1a;color:#fff;min-height:100vh;overflow-x:hidden;position:relative;
-  font-family:'Poppins',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AURA // SPATIAL GESTURE OS</title>
 
-.bg-animation{position:fixed;inset:0;z-index:-1;overflow:hidden;
-  background:radial-gradient(circle at 20% 30%,#1a1a4e,#0a0a1a 70%)}
-.bg-animation span{position:absolute;display:block;width:20px;height:20px;
-  background:linear-gradient(45deg,#ff6b9d,#c471ed,#12c2e9);border-radius:50%;
-  opacity:.15;animation:float 20s linear infinite;will-change:transform}
-@keyframes float{0%{transform:translateY(100vh) rotate(0)}100%{transform:translateY(-100vh) rotate(360deg)}}
-@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes shine{to{background-position:200% center}}
-@keyframes goldGlow{0%,100%{box-shadow:0 0 24px rgba(255,209,102,.18)}50%{box-shadow:0 0 42px rgba(255,209,102,.42)}}
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-.screen{padding:40px 20px;animation:fadeIn .6s ease both}
-.hidden{display:none!important}
-.wrap{max-width:1100px;margin:0 auto}
-.wrap-sm{max-width:800px;margin:0 auto}
-.wrap-lg{max-width:1200px;margin:0 auto}
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-.glass{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
-  border-radius:24px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  transition:all .4s var(--spring)}
-.glass.hoverable:hover{transform:translateY(-10px) scale(1.03);
-  box-shadow:0 15px 40px rgba(196,113,237,.35);border-color:#c471ed;
-  background:rgba(196,113,237,.15)}
+  <!-- MediaPipe Hands & Camera Utils -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
 
-.hero-title{font-size:4rem;font-weight:800;line-height:1.1;
-  background:linear-gradient(90deg,#ff6b9d,#c471ed,#12c2e9);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-size:200% auto;animation:shine 3s linear infinite;letter-spacing:-1px}
-.section-title{font-size:2.5rem;font-weight:700;
-  background:linear-gradient(90deg,#ff6b9d,#12c2e9);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-size:200% auto;animation:shine 4s linear infinite;line-height:1.2}
-.subtitle{font-size:1.3rem;color:#b8b8d1;letter-spacing:1px;line-height:1.7}
-.card-title{font-size:1.8rem;font-weight:700;color:#fff}
-.gold{color:#ffd166}
+  <style>
+    :root {
+      --bg-obsidian: #05070d;
+      --glass-bg: rgba(12, 16, 28, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+    }
 
-.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:50px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  color:#d8d8ec;font-size:.85rem;font-weight:600;letter-spacing:1px}
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:14px 40px;border:none;border-radius:50px;
-  background:linear-gradient(90deg,#ff6b9d,#c471ed,#12c2e9);background-size:200% auto;
-  color:#fff;font-family:inherit;font-weight:700;font-size:1rem;letter-spacing:.4px;
-  cursor:pointer;box-shadow:0 10px 30px rgba(196,113,237,.4);
-  transition:.4s var(--spring);will-change:transform}
-.btn-primary:hover{background-position:right center;transform:scale(1.05);
-  box-shadow:0 15px 42px rgba(196,113,237,.55)}
-.btn-primary:active{transform:scale(.98)}
-.btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.btn-primary.sm{padding:12px 22px;font-size:.88rem}
-.btn-primary.full{width:100%}
-.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;
-  border-radius:12px;padding:12px 24px;font-family:inherit;font-weight:600;font-size:.95rem;
-  cursor:pointer;transition:.35s var(--spring)}
-.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-3px);
-  border-color:rgba(196,113,237,.7);box-shadow:0 12px 30px rgba(196,113,237,.28)}
-.btn-ghost.sm{padding:9px 16px;font-size:.82rem;border-radius:10px}
-.btn-ghost.full{width:100%;margin-top:12px}
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-obsidian);
+      color: #f1f5f9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+    }
 
-.field{display:block;margin-bottom:18px}
-.field>span{display:block;font-size:.82rem;font-weight:600;letter-spacing:1px;
-  color:#b8b8d1;margin-bottom:8px;text-transform:uppercase}
-.field input,.add-box input,.composer input{width:100%;padding:14px 18px;border-radius:14px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;
-  font-family:inherit;font-size:1rem;outline:none;transition:all .35s var(--spring)}
-.field input::placeholder,.add-box input::placeholder,.composer input::placeholder{color:#7a7a99}
-.field input:focus,.add-box input:focus,.composer input:focus{
-  border-color:#c471ed;background:rgba(196,113,237,.12);
-  box-shadow:0 0 0 4px rgba(196,113,237,.15)}
+    .font-mono-os {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-.form-msg{min-height:22px;font-size:.88rem;font-weight:600;color:#ff4d6d;margin-bottom:14px}
-.form-msg.ok{color:#06ffa5}
+    /* Animated Subtle Radial Aurora Background */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 55% at 18% 15%, rgba(34, 211, 238, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 50% at 82% 80%, rgba(167, 139, 250, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 45% 40% at 50% 50%, rgba(15, 23, 42, 0.5) 0%, transparent 70%),
+        #05070d;
+      animation: auroraPulse 14s ease-in-out infinite alternate;
+    }
 
-.hero{text-align:center;padding:30px 0 10px}
-.hero-title{margin:22px 0 18px}
-.hero .subtitle{max-width:640px;margin:0 auto}
-.hero-actions{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+    @keyframes auroraPulse {
+      0% { filter: hue-rotate(0deg) brightness(1); }
+      100% { filter: hue-rotate(14deg) brightness(1.08); }
+    }
 
-.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:25px;margin-top:30px}
-.feature{padding:30px 26px;border-radius:26px}
-.feature .icon{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
-  font-size:1.5rem;background:linear-gradient(45deg,#ff6b9d,#c471ed,#12c2e9);
-  box-shadow:0 10px 26px rgba(196,113,237,.4);margin-bottom:18px}
-.feature h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
-.feature p{font-size:.95rem;color:#b8b8d1;line-height:1.7}
+    /* Spatial Glassmorphism */
+    .spatial-glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
 
-.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:25px;margin-top:30px}
-.step{padding:28px 26px;border-radius:26px;position:relative;overflow:hidden}
-.step .num{font-size:2.4rem;font-weight:800;line-height:1;
-  background:linear-gradient(90deg,#ff6b9d,#c471ed,#12c2e9);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:14px}
-.step h4{font-size:1.1rem;font-weight:700;margin-bottom:8px}
-.step p{font-size:.92rem;color:#b8b8d1;line-height:1.7}
-.section-head{text-align:center;margin-bottom:10px}
-.section-head .subtitle{margin-top:12px;font-size:1.05rem}
+    .spatial-card {
+      background: rgba(18, 24, 40, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
 
-.card-form{padding:40px 34px;border-radius:30px}
-.card-form .card-title{margin-bottom:8px}
-.card-form .card-sub{color:#b8b8d1;font-size:.95rem;line-height:1.6;margin-bottom:26px}
+    .spatial-card:hover,
+    .spatial-card.air-hover {
+      border-color: rgba(34, 211, 238, 0.55);
+      background: rgba(24, 34, 56, 0.78);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.16);
+    }
 
-.cred-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:26px 0}
-.cred{padding:24px;border-radius:22px;background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);text-align:center;transition:all .4s var(--spring)}
-.cred:hover{transform:translateY(-8px) scale(1.03);
-  box-shadow:0 15px 40px rgba(196,113,237,.35);border-color:#c471ed;
-  background:rgba(196,113,237,.15)}
-.cred-label{font-size:.75rem;letter-spacing:1.6px;text-transform:uppercase;
-  color:#b8b8d1;font-weight:600;margin-bottom:14px}
-.cred-value{font-size:2rem;font-weight:800;letter-spacing:.22em;
-  background:linear-gradient(90deg,#ff6b9d,#c471ed,#12c2e9);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  background-size:200% auto;animation:shine 3s linear infinite;word-break:break-all}
-.cred-value.pass{letter-spacing:.06em;font-size:1.55rem}
+    .air-hover {
+      outline: 1.5px solid rgba(34, 211, 238, 0.75) !important;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35) !important;
+    }
 
-.warning{display:flex;gap:16px;align-items:flex-start;padding:20px 24px;border-radius:20px;
-  background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.45);color:#ffd166;
-  font-size:.98rem;line-height:1.7;font-weight:600;animation:goldGlow 3s ease-in-out infinite}
-.warning .warn-icon{font-size:1.5rem;line-height:1}
-.warning b{font-weight:800}
-.warning .sub{display:block;margin-top:8px;font-weight:400;color:#d8d8ec;font-size:.9rem}
+    /* Custom Scrollbars */
+    .spatial-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .spatial-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 999px;
+    }
+    .spatial-scroll::-webkit-scrollbar-thumb {
+      background: rgba(34, 211, 238, 0.28);
+      border-radius: 999px;
+    }
 
-.note{margin-top:18px;padding:16px 20px;border-radius:16px;
-  background:rgba(18,194,233,.08);border:1px solid rgba(18,194,233,.28);
-  color:#d8d8ec;font-size:.88rem;line-height:1.65}
+    /* Mirrored Live Webcam Video (Full Brightness, Face + Hands Clear) */
+    #webcamVideo {
+      transform: scaleX(-1);
+      object-fit: cover;
+    }
 
-.chat-shell{display:grid;grid-template-columns:330px 1fr;gap:22px;min-height:70vh}
-.side{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:26px;max-height:78vh}
-.side-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.me{display:flex;align-items:center;gap:12px;min-width:0}
-.me-name{font-weight:700;font-size:.98rem;white-space:nowrap;overflow:hidden;
-  text-overflow:ellipsis;max-width:130px}
-.me-pin{font-size:.75rem;color:#b8b8d1;letter-spacing:1px}
-.me-pin span{color:#ffd166;font-weight:700;letter-spacing:2px}
-.avatar{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;
-  font-weight:800;font-size:1rem;color:#fff;
-  background:linear-gradient(45deg,#ff6b9d,#c471ed,#12c2e9);
-  box-shadow:0 8px 22px rgba(196,113,237,.4)}
-.avatar.sm{width:38px;height:38px;flex:0 0 38px;font-size:.85rem}
-.add-box{display:flex;gap:10px}
-.add-box input{padding:12px 14px;font-size:.9rem;letter-spacing:1px}
-.add-msg{font-size:.8rem;font-weight:600;min-height:16px;color:#ff4d6d}
-.add-msg.ok{color:#06ffa5}
-.contacts{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
-.contact{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:16px;
-  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:#fff;
-  font-family:inherit;text-align:left;cursor:pointer;transition:all .35s var(--spring)}
-.contact:hover{background:rgba(196,113,237,.15);border-color:#c471ed;
-  transform:translateY(-3px);box-shadow:0 10px 26px rgba(196,113,237,.3)}
-.contact.active{background:rgba(196,113,237,.22);border-color:#c471ed;
-  box-shadow:0 10px 30px rgba(196,113,237,.35)}
-.contact-info{min-width:0;flex:1}
-.contact-name{font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.contact-prev{font-size:.75rem;color:#b8b8d1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.contact-pin{font-size:.68rem;letter-spacing:1.2px;color:#ffd166;font-weight:700}
+    /* Floating Holographic Air Cursor */
+    #airCursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate3d(-100px, -100px, 0);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
 
-.chat-main{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;
-  max-height:78vh;padding:0}
-.chat-head{display:flex;align-items:center;gap:14px;padding:18px 22px;
-  border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
-.c-name{font-weight:700;font-size:1rem}
-.c-pin{font-size:.74rem;color:#b8b8d1;letter-spacing:1.2px}
-.c-pin span{color:#ffd166;font-weight:700}
-.thread{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
-.bubble{max-width:75%;padding:12px 16px;border-radius:18px;font-size:.95rem;line-height:1.55;
-  animation:fadeIn .35s ease both;word-break:break-word}
-.bubble.them{align-self:flex-start;background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.1);border-bottom-left-radius:6px;color:#d8d8ec}
-.bubble.me{align-self:flex-end;background:linear-gradient(90deg,#ff6b9d,#c471ed,#12c2e9);
-  color:#fff;border-bottom-right-radius:6px;box-shadow:0 10px 26px rgba(196,113,237,.32)}
-.bubble-time{font-size:.62rem;opacity:.72;margin-top:6px;text-align:right}
-.composer{display:flex;gap:10px;padding:16px 18px;
-  border-top:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
-.composer input{flex:1}
-.composer .btn-primary{padding:14px 28px}
-.composer input:disabled{opacity:.45;cursor:not-allowed}
-.chat-note{padding:10px 18px 14px;font-size:.74rem;letter-spacing:.5px;
-  color:#b8b8d1;text-align:center}
-.empty,.empty-sm{margin:auto;text-align:center;color:#b8b8d1;font-size:.92rem;
-  line-height:1.7;padding:30px 18px}
+    #airCursor.visible {
+      opacity: 1;
+    }
 
-.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,24px);z-index:50;
-  padding:14px 26px;border-radius:50px;background:rgba(255,255,255,.08);
-  border:1px solid rgba(196,113,237,.6);backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);color:#fff;font-size:.9rem;font-weight:600;
-  box-shadow:0 15px 40px rgba(196,113,237,.4);opacity:0;pointer-events:none;
-  transition:all .45s var(--spring)}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+    .air-cursor-ring {
+      width: 36px;
+      height: 36px;
+      margin-left: -18px;
+      margin-top: -18px;
+      border-radius: 9999px;
+      border: 2px solid rgba(34, 211, 238, 0.9);
+      background: rgba(34, 211, 238, 0.1);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.65), inset 0 0 10px rgba(34, 211, 238, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+    }
 
-.contacts::-webkit-scrollbar,.thread::-webkit-scrollbar{width:6px}
-.contacts::-webkit-scrollbar-thumb,.thread::-webkit-scrollbar-thumb{
-  background:linear-gradient(180deg,#ff6b9d,#c471ed,#12c2e9);border-radius:50px}
-.contacts::-webkit-scrollbar-track,.thread::-webkit-scrollbar-track{background:transparent}
+    #airCursor.pinching .air-cursor-ring {
+      transform: scale(0.62);
+      border-color: #fbbf24;
+      background: rgba(251, 191, 36, 0.38);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.95);
+    }
 
-.footer{text-align:center;padding:40px 20px 60px;color:#b8b8d1;font-size:.82rem;line-height:1.8}
+    #airCursor.scrolling .air-cursor-ring {
+      transform: scale(1.15);
+      border-color: #a78bfa;
+      background: rgba(167, 139, 250, 0.22);
+      box-shadow: 0 0 22px rgba(167, 139, 250, 0.85);
+    }
 
-@media (max-width:768px){
-  .hero-title{font-size:2.5rem}
-  .section-title{font-size:1.9rem}
-  .subtitle{font-size:1.05rem}
-  .screen{padding:30px 16px}
-  .chat-shell{grid-template-columns:1fr;gap:16px}
-  .side{max-height:46vh}
-  .chat-main{max-height:62vh}
-  .hero-actions{flex-direction:column;align-items:stretch}
-  .hero-actions .btn-primary,.hero-actions .btn-ghost{width:100%}
-  .card-form{padding:28px 22px}
-  .cred-value{font-size:1.6rem}
-  .cred-value.pass{font-size:1.2rem}
-  .composer .btn-primary{padding:14px 18px}
-}
-</style>
+    .air-cursor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px #ffffff;
+    }
+
+    /* Active Dock App Button */
+    .dock-app-btn {
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dock-app-btn.active {
+      background: rgba(34, 211, 238, 0.18);
+      border-color: rgba(34, 211, 238, 0.6);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.24);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].aura-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+    input[type="range"].aura-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      cursor: pointer;
+    }
+
+    /* Camera Live Pulsing Dot */
+    .cam-pulse {
+      animation: camPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes camPulse {
+      0%, 100% { opacity: 0.6; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Side Panel Collapse */
+    #cameraPanel.collapsed {
+      display: none;
+    }
+  </style>
 </head>
-<body>
+<body class="h-[100dvh] w-screen overflow-hidden flex flex-col">
 
-<div class="bg-animation" aria-hidden="true">
-  <span style="left:10%;width:20px;height:20px;animation-duration:22s;animation-delay:-4s"></span>
-  <span style="left:30%;width:40px;height:40px;animation-duration:18s;animation-delay:-9s"></span>
-  <span style="left:50%;width:50px;height:50px;animation-duration:28s;animation-delay:-14s"></span>
-  <span style="left:70%;width:20px;height:20px;animation-duration:25s;animation-delay:-6s"></span>
-  <span style="left:90%;width:40px;height:40px;animation-duration:20s;animation-delay:-16s"></span>
-</div>
+  <!-- Animated Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true"></div>
 
-<div class="toast" id="toast"></div>
-
-<!-- LANDING -->
-<section id="screen-landing" class="screen">
-  <div class="wrap">
-    <div class="hero">
-      <div class="chip">🔒 Private • Text-Only • PIN Based</div>
-      <h1 class="hero-title">PinChat</h1>
-      <p class="subtitle">
-        Har account ko milta hai ek automatic <span class="gold">6-digit PIN</span>.<br />
-        Sirf text messages. No photos, no audio, no calls.
-      </p>
-      <div class="hero-actions">
-        <button class="btn-primary" id="go-signup">Create Account</button>
-        <button class="btn-ghost" id="go-login">Login with PIN</button>
-      </div>
+  <!-- Holographic Air Cursor (Controlled by Hand Index Finger) -->
+  <div id="airCursor" aria-hidden="true">
+    <div class="air-cursor-ring">
+      <div class="air-cursor-dot"></div>
     </div>
-
-    <div style="margin-top:70px" class="section-head">
-      <h2 class="section-title">Privacy First</h2>
-      <p class="subtitle">Aapka account, aapka PIN, aapki privacy.</p>
-    </div>
-
-    <div class="feature-grid">
-      <div class="glass hoverable feature"><div class="icon">🔑</div>
-        <h3>Auto 6-Digit PIN</h3>
-        <p>Account banate hi ek unique 6-digit PIN automatically generate hota hai.</p></div>
-      <div class="glass hoverable feature"><div class="icon">💬</div>
-        <h3>Text-Only Chat</h3>
-        <p>Sirf messages. Photo, video, audio, document ya voice call — kuch bhi send nahi hota.</p></div>
-      <div class="glass hoverable feature"><div class="icon">⏳</div>
-        <h3>30-Day Auto Delete</h3>
-        <p>1 month tak login na karein to account aur messages permanently delete ho jaate hain.</p></div>
-      <div class="glass hoverable feature"><div class="icon">🛡️</div>
-        <h3>4-Layer Hashing</h3>
-        <p>Passwords 4-layer slow hash (salt + pepper + PBKDF2) ke saath Firestore me jaate hain.</p></div>
-    </div>
-
-    <div style="margin-top:70px" class="section-head">
-      <h2 class="section-title">How it works</h2>
-      <p class="subtitle">Teen simple steps.</p>
-    </div>
-    <div class="steps">
-      <div class="glass hoverable step"><div class="num">01</div>
-        <h4>Create Account</h4><p>Naam aur password daalein. PIN system khud generate karega.</p></div>
-      <div class="glass hoverable step"><div class="num">02</div>
-        <h4>Save Your PIN</h4><p>PIN aur password turant note kar lein — recover nahi hote.</p></div>
-      <div class="glass hoverable step"><div class="num">03</div>
-        <h4>Chat by PIN</h4><p>Dost ka 6-digit PIN add karein aur private text chat shuru karein.</p></div>
+    <div id="airCursorTag" class="hidden absolute top-6 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-violet-500/90 text-[9px] font-mono-os text-white whitespace-nowrap shadow-lg">
+      SCROLL
     </div>
   </div>
-</section>
 
-<!-- SIGNUP — NO EMAIL -->
-<section id="screen-signup" class="screen hidden">
-  <div class="wrap-sm">
-    <form id="signup-form" class="glass card-form" novalidate>
-      <h2 class="card-title">Create your private account</h2>
-      <p class="card-sub">Sirf naam aur password chahiye — <span class="gold">6-digit PIN hum automatically bana denge</span>.</p>
-      <label class="field"><span>Naam</span>
-        <input id="su-name" type="text" maxlength="24" placeholder="Aapka naam" autocomplete="name" required /></label>
-      <label class="field"><span>Password</span>
-        <input id="su-pass" type="password" placeholder="Min 8 characters" autocomplete="new-password" required /></label>
-      <label class="field"><span>Confirm Password</span>
-        <input id="su-pass2" type="password" placeholder="Dobara likhein" autocomplete="new-password" required /></label>
-      <div class="form-msg" id="su-msg"></div>
-      <button class="btn-primary full" type="submit" id="su-submit">Generate PIN &amp; Create Account</button>
-      <button class="btn-ghost full" type="button" id="su-back">← Back to Home</button>
-    </form>
-  </div>
-</section>
+  <!-- =========================================================================
+       MAIN OS SHELL: LEFT WORKSPACE (~72%) + RIGHT LIVE CAMERA PANEL (~28%)
+  ========================================================================= -->
+  <div class="relative z-10 flex-1 min-h-0 flex flex-col lg:flex-row gap-3 p-2.5 sm:p-3.5">
 
-<!-- CREATED -->
-<section id="screen-created" class="screen hidden">
-  <div class="wrap-sm">
-    <div class="glass card-form" style="text-align:center">
-      <div class="chip" style="margin-bottom:20px">✅ Account Created</div>
-      <h2 class="card-title">Aapka account ready hai</h2>
-      <p class="card-sub">Neeche aapka <span class="gold">PIN</span> aur <span class="gold">Password</span> hai. Ise abhi save kar lein.</p>
-      <div class="cred-grid">
-        <div class="cred"><div class="cred-label">Your 6-Digit PIN</div>
-          <div class="cred-value" id="cr-pin">000000</div></div>
-        <div class="cred"><div class="cred-label">Your Password</div>
-          <div class="cred-value pass" id="cr-pass">••••••</div></div>
-      </div>
-      <div class="warning" style="text-align:left">
-        <div class="warn-icon">⚠️</div>
-        <div><b>Not forget password!</b> — Ye PIN aur password kahin safe note kar lein.
-          <span class="sub">Bhool jaane par account recover karne ka koi option nahi hai. Ye credentials sirf ek hi baar poore dikhaye jaate hain.</span>
+    <!-- =======================================================================
+         LEFT / CENTER: MAIN SPATIAL WORKSPACE
+    ======================================================================= -->
+    <section class="flex-1 min-w-0 min-h-0 flex flex-col gap-3">
+
+      <!-- TOP STATUS BAR -->
+      <header class="spatial-glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shrink-0 flex-wrap">
+        <div class="flex items-center gap-2.5">
+          <div class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]"></div>
+          <span class="font-mono-os text-xs sm:text-sm font-semibold tracking-[0.14em] text-white">
+            AURA // SPATIAL OS
+          </span>
+          <span class="hidden sm:inline-block h-3.5 w-[1px] bg-white/15"></span>
+          <span id="liveClock" class="hidden sm:inline-block font-mono-os text-xs text-slate-400">12:00 PM</span>
         </div>
-      </div>
-      <div class="note" style="text-align:left">
-        ⏳ <b>Auto-delete rule:</b> Agar aap 30 din (1 month) tak account me login nahi karte,
-        to aapka account aur saare messages automatically delete ho jayenge.
-      </div>
-      <button class="btn-primary full" id="cr-continue" style="margin-top:24px">Continue to Chat →</button>
-      <button class="btn-ghost full" id="cr-copy">📋 Copy PIN &amp; Password</button>
-    </div>
-  </div>
-</section>
 
-<!-- LOGIN -->
-<section id="screen-login" class="screen hidden">
-  <div class="wrap-sm">
-    <form id="login-form" class="glass card-form" novalidate>
-      <h2 class="card-title">Login with PIN</h2>
-      <p class="card-sub">Apna 6-digit PIN aur password daalein.</p>
-      <label class="field"><span>6-Digit PIN</span>
-        <input id="li-pin" type="text" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="off" required /></label>
-      <label class="field"><span>Password</span>
-        <input id="li-pass" type="password" placeholder="Aapka password" autocomplete="current-password" required /></label>
-      <div class="form-msg" id="li-msg"></div>
-      <button class="btn-primary full" type="submit" id="li-submit">Login</button>
-      <button class="btn-ghost full" type="button" id="li-back">← Back to Home</button>
-    </form>
-  </div>
-</section>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="topModeBadge" class="px-2.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/35 font-mono-os text-[10px] tracking-[0.12em] text-cyan-300 uppercase">
+            MOUSE / TOUCH
+          </span>
 
-<!-- CHAT -->
-<section id="screen-chat" class="screen hidden">
-  <div class="wrap-lg">
-    <div class="chat-shell">
-      <aside class="glass side">
-        <div class="side-top">
-          <div class="me">
-            <div class="avatar" id="me-avatar">A</div>
+          <span id="topZoomBadge" class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 font-mono-os text-[10px] tracking-[0.1em] text-slate-200">
+            ZOOM: 100%
+          </span>
+
+          <button id="audioFxBtn" type="button"
+            class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 font-mono-os text-[10px] tracking-[0.1em] text-slate-300 transition">
+            🔊 SFX: ON
+          </button>
+
+          <button id="toggleCamPanelBtn" type="button"
+            class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 font-mono-os text-[10px] tracking-[0.1em] text-cyan-300 transition">
+            📷 PANEL
+          </button>
+        </div>
+      </header>
+
+      <!-- ACTIVE APP VIEWPORT -->
+      <main id="appViewport" class="relative flex-1 min-h-0 spatial-glass rounded-3xl overflow-hidden flex flex-col">
+
+        <!-- ===================================================================
+             APP 1: 📸 SPATIAL GALLERY
+        =================================================================== -->
+        <div id="app-gallery" class="app-view flex-1 min-h-0 flex flex-col">
+          <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3 shrink-0">
             <div>
-              <div class="me-name" id="me-name">User</div>
-              <div class="me-pin">PIN: <span id="me-pin">000000</span></div>
+              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">📸 Spatial Gallery</h2>
+              <p class="text-[11px] text-slate-400">Peace sign ✌️ to scroll • Pinch 👌 any photo to inspect &amp; 2-hand zoom 👐</p>
+            </div>
+            <label for="galleryUploadInput"
+              class="cursor-pointer px-3.5 py-2 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/40 text-cyan-200 text-xs font-medium transition whitespace-nowrap">
+              + Upload Photo
+            </label>
+            <input id="galleryUploadInput" type="file" accept="image/*" multiple class="hidden" />
+          </div>
+
+          <div id="galleryScroll" class="spatial-scroll flex-1 overflow-y-auto p-4 sm:p-5">
+            <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
+          </div>
+
+          <!-- Interactive Photo Zoom & Pan Lightbox -->
+          <div id="photoViewerModal" class="hidden absolute inset-0 z-30 bg-[#04060c]/92 backdrop-blur-xl flex flex-col">
+            <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span id="viewerTitle" class="text-xs sm:text-sm font-semibold text-white truncate">Artwork</span>
+                <span id="viewerZoomPill" class="font-mono-os text-[10px] px-2 py-0.5 rounded-full bg-cyan-400/15 border border-cyan-400/35 text-cyan-300">
+                  100%
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="viewerZoomOutBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold">−</button>
+                <button id="viewerZoomInBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold">+</button>
+                <button id="viewerResetBtn" type="button" class="px-2.5 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-mono-os">RESET</button>
+                <button id="closeViewerBtn" type="button" class="px-3 h-8 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 text-xs font-semibold">✕ Close</button>
+              </div>
+            </div>
+            <div id="viewerStage" class="relative flex-1 overflow-hidden flex items-center justify-center cursor-grab active:cursor-grabbing">
+              <img id="viewerImg" src="" alt="Inspect" class="max-w-[82%] max-h-[82%] rounded-xl shadow-2xl border border-white/15 pointer-events-none select-none transition-transform duration-75" />
+              <div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 border border-white/10 font-mono-os text-[10px] text-slate-300">
+                PINCH-DRAG TO PAN • 2-HANDS OR SCROLL TO ZOOM
+              </div>
             </div>
           </div>
-          <button class="btn-ghost sm" id="btn-logout">Logout</button>
         </div>
-        <div class="add-box">
-          <input id="add-pin" type="text" inputmode="numeric" maxlength="6" placeholder="Friend ka PIN" />
-          <button class="btn-primary sm" id="btn-add">Add</button>
-        </div>
-        <div class="add-msg" id="add-msg"></div>
-        <div class="contacts" id="contacts"></div>
-      </aside>
 
-      <section class="glass chat-main">
-        <div class="chat-head">
-          <div class="avatar sm" id="c-avatar">?</div>
-          <div>
-            <div class="c-name" id="c-name">Select a chat</div>
-            <div class="c-pin" id="c-pin">PIN based private chat</div>
+        <!-- ===================================================================
+             APP 2: 🗺️ HOLO-MAP
+        =================================================================== -->
+        <div id="app-map" class="app-view hidden flex-1 min-h-0 flex flex-col">
+          <div class="px-5 py-3 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">🗺️ Holo-Map // Neo-Sector Radar</h2>
+              <p class="text-[11px] text-slate-400">Pinch-drag 👌 to pan • 2-hand zoom 👐 (0.8x–3.5x) • Click glowing POIs</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="mapZoomOutBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">−</button>
+              <button id="mapZoomInBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold">+</button>
+              <button id="mapResetBtn" type="button" class="px-2.5 h-8 rounded-lg bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/35 text-cyan-200 text-[11px] font-mono-os">CENTER</button>
+            </div>
+          </div>
+
+          <div id="mapContainer" class="relative flex-1 min-h-0 overflow-hidden cursor-grab active:cursor-grabbing">
+            <canvas id="mapCanvas" class="w-full h-full block"></canvas>
+
+            <!-- Selected POI Telemetry Card -->
+            <div id="poiInfoCard" class="hidden absolute bottom-4 left-4 z-10 spatial-glass rounded-2xl p-3.5 max-w-xs border-cyan-400/40">
+              <div class="flex items-center justify-between gap-3 mb-1">
+                <span id="poiSectorTag" class="font-mono-os text-[10px] tracking-[0.14em] text-cyan-300 uppercase">SECTOR 01</span>
+                <button id="closePoiBtn" type="button" class="text-slate-400 hover:text-white text-xs">✕</button>
+              </div>
+              <h3 id="poiTitle" class="text-sm font-semibold text-white">Quantum Tower</h3>
+              <p id="poiDesc" class="text-xs text-slate-300/85 mt-1 leading-relaxed"></p>
+            </div>
           </div>
         </div>
-        <div class="thread" id="thread">
-          <div class="empty">🔐 Koi chat select karein<br />ya left side me friend ka 6-digit PIN add karein.</div>
+
+        <!-- ===================================================================
+             APP 3: 🎵 AIR-WAVE SYNTH
+        =================================================================== -->
+        <div id="app-synth" class="app-view hidden flex-1 min-h-0 flex flex-col">
+          <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between shrink-0">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">🎵 Air-Wave Synth Deck</h2>
+              <p class="text-[11px] text-slate-400">Procedural Web Audio Lo-Fi / Ambient engine • Pinch-click tracks &amp; drag sliders</p>
+            </div>
+            <span id="synthStateBadge" class="font-mono-os text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 uppercase">
+              STANDBY
+            </span>
+          </div>
+
+          <div class="spatial-scroll flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col gap-5 max-w-3xl mx-auto w-full">
+            <!-- Live Frequency Visualizer -->
+            <div class="relative h-40 sm:h-48 rounded-2xl bg-[#04060c] border border-white/10 overflow-hidden">
+              <canvas id="synthCanvas" class="w-full h-full block"></canvas>
+              <div class="pointer-events-none absolute top-3 left-3.5 font-mono-os text-[10px] tracking-[0.14em] text-cyan-300/80 uppercase">
+                SPECTRUM ANALYZER // WEB AUDIO API
+              </div>
+            </div>
+
+            <!-- Play / Pause & 3 Synth Track Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <button id="synthPlayBtn" type="button"
+                class="py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 text-slate-950 font-semibold text-sm shadow-lg shadow-cyan-500/20 transition">
+                ▶ Play Deck
+              </button>
+              <button type="button" data-track="0" class="synth-track-btn py-3 px-3 rounded-xl spatial-card border-cyan-400/60 text-white text-xs font-medium">
+                01 // Midnight Drift
+              </button>
+              <button type="button" data-track="1" class="synth-track-btn py-3 px-3 rounded-xl spatial-card text-slate-300 text-xs font-medium">
+                02 // Neon Rain
+              </button>
+              <button type="button" data-track="2" class="synth-track-btn py-3 px-3 rounded-xl spatial-card text-slate-300 text-xs font-medium">
+                03 // Solar Pulse
+              </button>
+            </div>
+
+            <!-- Draggable Volume & Low-Pass Filter Sliders -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="spatial-card rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="font-mono-os text-[11px] text-slate-300 uppercase tracking-wider">Master Volume</span>
+                  <span id="volVal" class="font-mono-os text-xs text-cyan-300">65%</span>
+                </div>
+                <input id="synthVolSlider" type="range" min="0" max="100" value="65" class="aura-slider w-full" />
+              </div>
+
+              <div class="spatial-card rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="font-mono-os text-[11px] text-slate-300 uppercase tracking-wider">Warmth Filter</span>
+                  <span id="filterVal" class="font-mono-os text-xs text-violet-300">1200 Hz</span>
+                </div>
+                <input id="synthFilterSlider" type="range" min="220" max="4200" value="1200" class="aura-slider w-full" />
+              </div>
+            </div>
+          </div>
         </div>
-        <form class="composer" id="composer">
-          <input id="msg-input" type="text" maxlength="500" placeholder="Message likhein..." autocomplete="off" disabled />
-          <button class="btn-primary" type="submit" id="btn-send">Send</button>
-        </form>
-        <div class="chat-note">🔒 Text-only · No photos · No audio · No calls</div>
-      </section>
-    </div>
-  </div>
-</section>
 
-<div class="footer">
-  PinChat · Privacy-first text chat · 30-day inactivity auto-delete<br />
-  Passwords 4-layer hashed (SHA-256 → PBKDF2 → SHA-256 → PBKDF2 + salt).
-</div>
+        <!-- ===================================================================
+             APP 4: 📰 PULSE FEED (HAND-SCROLL SHOWCASE)
+        =================================================================== -->
+        <div id="app-feed" class="app-view hidden flex-1 min-h-0 flex flex-col">
+          <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between shrink-0">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold text-white tracking-wide">📰 Pulse Feed // Spatial Briefings</h2>
+              <p class="text-[11px] text-slate-400">Show Peace Sign ✌️ &amp; move hand up/down to scroll • Pinch 👌 to Like, Save, or Expand</p>
+            </div>
+            <span class="font-mono-os text-[10px] px-2.5 py-1 rounded-full bg-violet-500/15 border border-violet-400/35 text-violet-300">
+              6 STORIES
+            </span>
+          </div>
 
-<!-- ============================================================
-     FIREBASE + APP LOGIC
-     ============================================================ -->
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js';
-import {
-  getAuth, signInAnonymously, signOut, onAuthStateChanged
-} from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js';
-import {
-  getFirestore, doc, setDoc, getDoc, updateDoc,
-  collection, query, orderBy, onSnapshot, addDoc, serverTimestamp,
-  getDocs
-} from 'https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js';
+          <div id="feedScroll" class="spatial-scroll flex-1 overflow-y-auto p-4 sm:p-5">
+            <div id="feedList" class="max-w-2xl mx-auto space-y-3.5 pb-6"></div>
+          </div>
+        </div>
 
-/* ============================================================
-   ⬇️ APNA FIREBASE CONFIG YAHAN PASTE KAREIN ⬇️
-   ============================================================ */
-const firebaseConfig = {
-  apiKey:            "AIzaSyBc6yiuharPcJxmdHQVmLEP60oPDdrTi6Y",
-  authDomain:        "smartclonechat.firebaseapp.com",
-  projectId:         "smartclonechat",
-  storageBucket:     "smartclonechat.firebasestorage.app",
-  messagingSenderId: "225901194100",
-  appId:             "1:225901194100:web:71820a39ef446746341a21"
-};
-/* ============================================================ */
+      </main>
 
-const app  = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db   = getFirestore(app);
+      <!-- FLOATING BOTTOM SPATIAL APP DOCK -->
+      <nav class="spatial-glass rounded-2xl px-2.5 py-2 flex items-center justify-between gap-2 shrink-0 overflow-x-auto">
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-app="gallery" class="dock-app-btn active px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 whitespace-nowrap">
+            📸 Spatial Gallery
+          </button>
+          <button type="button" data-app="map" class="dock-app-btn px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
+            🗺️ Holo-Map
+          </button>
+          <button type="button" data-app="synth" class="dock-app-btn px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
+            🎵 Air-Wave Synth
+          </button>
+          <button type="button" data-app="feed" class="dock-app-btn px-3.5 py-2 rounded-xl border border-transparent text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap">
+            📰 Pulse Feed
+          </button>
+        </div>
 
-/* ============================================================
-   4-LAYER PASSWORD HASHING
-   ============================================================ */
-const PEPPER = "PinChat-v1-pepper-2025-change-me";
+        <!-- Backup Zoom +/- Controls -->
+        <div class="hidden sm:flex items-center gap-1 pl-2 border-l border-white/10">
+          <button id="dockZoomOut" type="button" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-sm font-bold" title="Zoom Out">−</button>
+          <button id="dockZoomIn" type="button" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 text-sm font-bold" title="Zoom In">+</button>
+        </div>
+      </nav>
+    </section>
 
-async function sha256(str) {
-  const buf = new TextEncoder().encode(str);
-  const h = await crypto.subtle.digest('SHA-256', buf);
-  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
-async function pbkdf2(password, salt, iterations = 100_000, len = 32) {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    'raw', enc.encode(password), { name: 'PBKDF2' }, false, ['deriveBits']
-  );
-  const bits = await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', salt: enc.encode(salt), iterations, hash: 'SHA-256' },
-    key, len * 8
-  );
-  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
-async function hashPassword4Layer(plainPassword, salt) {
-  const s1 = await sha256(plainPassword);                       // Layer 1
-  const s2 = await pbkdf2(s1, 'L2|' + salt, 100_000);           // Layer 2
-  const s3 = await sha256(s2 + '|L3|' + salt);                  // Layer 3
-  const s4 = await pbkdf2(s3, 'L4|' + salt + '|' + PEPPER, 200_000); // Layer 4
-  return {
-    hash: s4,
-    salt,
-    algo: 'sha256+pbkdf2(100k)+sha256+pbkdf2(200k)',
-    params: { iter1: 100000, iter2: 200000, len: 32, pepper: true },
-    v: 4
-  };
-}
-
-function newSalt() {
-  const b = new Uint8Array(16);
-  crypto.getRandomValues(b);
-  return [...b].map(x => x.toString(16).padStart(2, '0')).join('');
-}
-
-function safeEqual(a, b) {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
-/* ============================================================
-   HELPERS
-   ============================================================ */
-const $  = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = (s) => String(s).replace(/[&<>"']/g, c => (
-  { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]
-));
-const initial = (n) => (n || '?').trim().charAt(0).toUpperCase();
-const timeStr = (ts) => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-const pairKey = (a, b) => [a, b].sort().join('|');
-
-let toastTimer;
-function toast(msg) {
-  const el = $('#toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
-}
-
-function showScreen(id) {
-  $$('.screen').forEach(s => s.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-/* ============================================================
-   STATE
-   ============================================================ */
-const state = {
-  uid: null,
-  profile: null,
-  activeContact: null,
-  created: null,
-  unsubscribeMessages: null
-};
-
-/* ============================================================
-   PIN GENERATION
-   ============================================================ */
-async function generateUniquePin() {
-  for (let attempt = 0; attempt < 10; attempt++) {
-    const rnd = crypto.getRandomValues(new Uint32Array(1))[0];
-    const pin = String(100000 + (rnd % 900000));
-    try {
-      const snap = await getDoc(doc(db, 'users', pin));
-      if (!snap.exists()) return pin;
-    } catch (e) {
-      return pin;
-    }
-  }
-  throw new Error('PIN generate nahi ho paya, dobara try karein.');
-}
-
-/* ============================================================
-   SIGNUP — No email, anonymous auth
-   ============================================================ */
-async function handleSignup(e) {
-  e.preventDefault();
-  const msg = $('#su-msg');
-  msg.classList.remove('ok');
-  msg.textContent = '';
-
-  const name  = $('#su-name').value.trim();
-  const pass  = $('#su-pass').value;
-  const pass2 = $('#su-pass2').value;
-  const btn   = $('#su-submit');
-
-  if (name.length < 2) return (msg.textContent = 'Naam kam se kam 2 characters ka ho.');
-  if (name.length > 24) return (msg.textContent = 'Naam 24 characters se zyada nahi ho sakta.');
-  if (pass.length < 8) return (msg.textContent = 'Password kam se kam 8 characters ka ho.');
-  if (pass !== pass2)  return (msg.textContent = 'Dono password match nahi kar rahe.');
-
-  btn.disabled = true;
-  msg.textContent = 'Account ban raha hai… (hashing 4 layers)';
-
-  try {
-    // 1. Anonymous sign in
-    const cred = await signInAnonymously(auth);
-    const uid = cred.user.uid;
-
-    // 2. Generate unique PIN
-    const pin = await generateUniquePin();
-
-    // 3. 4-layer hash
-    const salt = newSalt();
-    const hashed = await hashPassword4Layer(pass, salt);
-
-    // 4. Save profile — ONLY hashes, no plain password
-    const now = serverTimestamp();
-    await setDoc(doc(db, 'users', pin), {
-      pin,
-      uid,
-      name,
-      hash:     hashed.hash,
-      salt:     hashed.salt,
-      algo:     hashed.algo,
-      params:   hashed.params,
-      v:        hashed.v,
-      contacts: [],
-      createdAt: now,
-      lastActive: now
-    });
-
-    // 5. Show credentials ONCE
-    state.created = { pin, password: pass, name, uid };
-    state.profile = { pin, uid, name, contacts: [] };
-    state.uid = uid;
-
-    $('#cr-pin').textContent  = pin;
-    $('#cr-pass').textContent = pass;
-    $('#signup-form').reset();
-
-    msg.classList.add('ok');
-    msg.textContent = '';
-    showScreen('screen-created');
-    toast('Account ban gaya! PIN note kar lein.');
-  } catch (err) {
-    console.error(err);
-    msg.textContent = 'Account nahi ban paya: ' + (err.message || err.code);
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-/* ============================================================
-   LOGIN — PIN + password verify
-   ============================================================ */
-async function handleLogin(e) {
-  e.preventDefault();
-  const msg = $('#li-msg');
-  msg.classList.remove('ok');
-  msg.textContent = '';
-
-  const pin  = $('#li-pin').value.trim();
-  const pass = $('#li-pass').value;
-  const btn  = $('#li-submit');
-
-  if (!/^\d{6}$/.test(pin)) return (msg.textContent = 'PIN exactly 6 digits ka hona chahiye.');
-  if (!pass)                return (msg.textContent = 'Password daalein.');
-
-  btn.disabled = true;
-  msg.textContent = 'Verify ho raha hai…';
-
-  try {
-    // 1. Find user by PIN
-    const snap = await getDoc(doc(db, 'users', pin));
-    if (!snap.exists()) {
-      msg.textContent = 'Is PIN ka account nahi mila.';
-      return;
-    }
-    const u = snap.data();
-
-    // 2. Recompute hash and compare
-    const recomputed = await hashPassword4Layer(pass, u.salt);
-    if (!safeEqual(recomputed.hash, u.hash)) {
-      msg.textContent = 'Password galat hai.';
-      return;
-    }
-
-    // 3. Anonymous sign in (if not already)
-    if (!auth.currentUser) {
-      await signInAnonymously(auth);
-    }
-    state.uid = auth.currentUser.uid;
-
-    // 4. Update lastActive
-    await updateDoc(doc(db, 'users', pin), { lastActive: serverTimestamp() });
-
-    state.profile = { ...u, pin };
-    msg.classList.add('ok');
-    msg.textContent = '';
-    $('#login-form').reset();
-    enterChat(state.profile);
-    toast('Login successful!');
-  } catch (err) {
-    console.error(err);
-    msg.textContent = 'Login fail: ' + (err.message || err.code);
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-/* ============================================================
-   CHAT
-   ============================================================ */
-function chatDocId(a, b) { return pairKey(a, b); }
-
-function enterChat(profile) {
-  state.profile = profile;
-  state.activeContact = profile.contacts?.[0] || null;
-
-  $('#me-name').textContent   = profile.name;
-  $('#me-avatar').textContent = initial(profile.name);
-  $('#me-pin').textContent    = profile.pin;
-
-  renderContacts();
-  renderThread();
-  showScreen('screen-chat');
-}
-
-function renderContacts() {
-  const u = state.profile;
-  if (!u) return;
-  const box = $('#contacts');
-  const contacts = (u.contacts || []);
-
-  if (!contacts.length) {
-    box.innerHTML = `<div class="empty-sm">Abhi koi chat nahi.<br />Upar friend ka 6-digit PIN daal kar add karein.</div>`;
-    return;
-  }
-
-  box.innerHTML = contacts.map(pin => `
-    <button class="contact${state.activeContact === pin ? ' active' : ''}" data-pin="${pin}">
-      <div class="avatar sm">${esc(initial('U' + pin))}</div>
-      <div class="contact-info">
-        <div class="contact-name">User ${pin.slice(-3)}</div>
-        <div class="contact-prev">Tap to open chat</div>
+    <!-- =======================================================================
+         RIGHT SIDE: DEDICATED LIVE CAMERA & GESTURE TELEMETRY PANEL (~28%)
+    ======================================================================= -->
+    <aside id="cameraPanel" class="w-full lg:w-[310px] xl:w-[340px] shrink-0 spatial-glass rounded-3xl p-3.5 flex flex-col gap-3">
+      <!-- Panel Header -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="camLed" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span id="camHeaderLabel" class="font-mono-os text-[11px] font-semibold tracking-[0.14em] text-slate-300 uppercase">
+            OPTICAL SENSOR
+          </span>
+        </div>
+        <button id="stopCamBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/35 font-mono-os text-[10px] text-rose-300 transition">
+          STOP CAM
+        </button>
       </div>
-      <div class="contact-pin">${pin}</div>
-    </button>
-  `).join('');
 
-  $$('.contact', box).forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.activeContact = btn.dataset.pin;
-      renderContacts();
-      renderThread();
-    });
-  });
-}
+      <!-- LIVE MIRRORED WEBCAM FEED (FACE & HANDS BRIGHT & CLEAR) + 21-LANDMARK SKELETON -->
+      <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#070b14] border border-white/15">
+        <video id="webcamVideo" class="w-full h-full block" playsinline muted autoplay></video>
+        <canvas id="skeletonCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
 
-function renderThread() {
-  const thread = $('#thread');
-  const input  = $('#msg-input');
-  const send   = $('#btn-send');
+        <!-- Live Indicator Badge -->
+        <div id="camLiveBadge" class="hidden absolute top-2.5 left-2.5 z-20 px-2.5 py-1 rounded-full bg-black/65 border border-emerald-400/50 backdrop-blur-md flex items-center gap-1.5">
+          <span class="cam-pulse w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span class="font-mono-os text-[10px] font-semibold tracking-[0.14em] text-emerald-300">CAM LIVE</span>
+        </div>
 
-  if (state.unsubscribeMessages) {
-    state.unsubscribeMessages();
-    state.unsubscribeMessages = null;
-  }
+        <!-- Pre-Activation Camera Allow Overlay -->
+        <div id="camPromptOverlay" class="absolute inset-0 z-20 bg-[#070b14]/90 flex flex-col items-center justify-center p-4 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 border border-cyan-400/35 flex items-center justify-center text-2xl mb-3">
+            📷
+          </div>
+          <p class="text-xs text-slate-300 mb-3.5 leading-relaxed">
+            Allow camera to see your face &amp; hands live with contactless gesture control.
+          </p>
+          <button id="allowCameraBtn" type="button"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-400 hover:from-cyan-300 hover:to-violet-300 text-slate-950 text-xs font-bold shadow-lg shadow-cyan-500/25 transition">
+            📷 Allow Camera &amp; Hand Control
+          </button>
+          <p id="camErrorMsg" class="hidden mt-2.5 text-[11px] text-amber-300 leading-snug"></p>
+        </div>
+      </div>
 
-  if (!state.activeContact) {
-    $('#c-name').textContent = 'Select a chat';
-    $('#c-pin').textContent  = 'PIN based private chat';
-    $('#c-avatar').textContent = '?';
-    thread.innerHTML = `<div class="empty">🔐 Koi chat select karein<br />ya friend ka PIN add karein.</div>`;
-    input.disabled = true;
-    send.disabled = true;
-    return;
-  }
+      <!-- REAL-TIME GESTURE TELEMETRY BOX -->
+      <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono-os text-[10px] tracking-[0.14em] text-slate-400 uppercase">ACTIVE GESTURE</span>
+          <span id="telemetryZoom" class="font-mono-os text-[11px] font-semibold text-cyan-300">ZOOM 100%</span>
+        </div>
 
-  $('#c-name').textContent = 'User ' + state.activeContact.slice(-3);
-  $('#c-pin').innerHTML = `PIN: <span>${state.activeContact}</span> · text only`;
-  $('#c-avatar').textContent = initial('U' + state.activeContact);
-  input.disabled = false;
-  send.disabled = false;
+        <div id="gestureBadge"
+          class="w-full py-2 px-3 rounded-xl bg-cyan-500/10 border border-cyan-400/30 font-mono-os text-xs font-semibold tracking-[0.1em] text-cyan-200 text-center">
+          ✊ IDLE // MOUSE READY
+        </div>
+      </div>
 
-  const chatId = chatDocId(state.profile.pin, state.activeContact);
-  const msgsRef = collection(db, 'chats', chatId, 'messages');
-  const q = query(msgsRef, orderBy('ts', 'asc'));
+      <!-- COMPACT VISUAL GESTURE GUIDE -->
+      <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3 flex-1 min-h-0 overflow-y-auto spatial-scroll">
+        <div class="font-mono-os text-[10px] tracking-[0.16em] text-slate-400 uppercase mb-2">GESTURE CONTROLS</div>
+        <div class="space-y-2 text-[11px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-cyan-300 font-medium">👆 Index Finger</span>
+            <span class="text-slate-400">Move Air Cursor</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-amber-300 font-medium">👌 Pinch (Thumb+Index)</span>
+            <span class="text-slate-400">Click &amp; Drag</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-violet-300 font-medium">✌️ Peace Sign + Move</span>
+            <span class="text-slate-400">Scroll Page</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-emerald-300 font-medium">👐 Two Hands Apart</span>
+            <span class="text-slate-400">Zoom In / Out</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
 
-  state.unsubscribeMessages = onSnapshot(q, (snap) => {
-    if (snap.empty) {
-      thread.innerHTML = `<div class="empty">👋 Say hi — pehla message bhejein.</div>`;
-      return;
-    }
-    thread.innerHTML = snap.docs.map(d => {
-      const m = d.data();
-      const mine = m.from === state.profile.pin;
-      const ts = m.ts?.toMillis?.() ?? Date.now();
-      return `
-        <div class="bubble ${mine ? 'me' : 'them'}">
-          <div>${esc(m.text)}</div>
-          <div class="bubble-time">${timeStr(ts)}</div>
-        </div>`;
-    }).join('');
-    thread.scrollTop = thread.scrollHeight;
-  }, (err) => {
-    console.warn('messages listener', err);
-    thread.innerHTML = `<div class="empty">Messages load nahi hue. Rules check karein.</div>`;
-  });
-}
-
-async function handleSend(e) {
-  e.preventDefault();
-  if (!state.activeContact) return;
-  const input = $('#msg-input');
-  const text = input.value.trim();
-  if (!text) return;
-
-  const chatId = chatDocId(state.profile.pin, state.activeContact);
-  try {
-    await addDoc(collection(db, 'chats', chatId, 'messages'), {
-      from: state.profile.pin,
-      text,
-      ts: serverTimestamp()
-    });
-    await updateDoc(doc(db, 'users', state.profile.pin), { lastActive: serverTimestamp() });
-    input.value = '';
-  } catch (err) {
-    console.error(err);
-    toast('Message bhejne me error: ' + err.message);
-  }
-}
-
-async function handleAddContact() {
-  const input = $('#add-pin');
-  const msg = $('#add-msg');
-  const pin = input.value.trim();
-  msg.classList.remove('ok');
-  msg.textContent = '';
-
-  if (!/^\d{6}$/.test(pin)) return (msg.textContent = '6-digit PIN daalein.');
-  if (pin === state.profile.pin) return (msg.textContent = 'Apna hi PIN add nahi kar sakte.');
-
-  try {
-    const snap = await getDoc(doc(db, 'users', pin));
-    if (!snap.exists()) return (msg.textContent = 'Is PIN ka koi account nahi mila.');
-
-    const contacts = state.profile.contacts || [];
-    if (contacts.includes(pin)) return (msg.textContent = 'Ye contact pehle se added hai.');
-
-    const updated = [...contacts, pin];
-    await updateDoc(doc(db, 'users', state.profile.pin), { contacts: updated });
-    state.profile.contacts = updated;
-    state.activeContact = pin;
-    input.value = '';
-    msg.classList.add('ok');
-    msg.textContent = 'Contact add ho gaya ✓';
-    renderContacts();
-    renderThread();
-  } catch (err) {
-    console.error(err);
-    msg.textContent = 'Contact add nahi hua: ' + err.message;
-  }
-}
-
-/* ============================================================
-   UI WIRING
-   ============================================================ */
-$('#go-signup').addEventListener('click', () => showScreen('screen-signup'));
-$('#go-login').addEventListener('click', () => showScreen('screen-login'));
-$('#su-back').addEventListener('click', () => showScreen('screen-landing'));
-$('#li-back').addEventListener('click', () => showScreen('screen-landing'));
-
-$('#signup-form').addEventListener('submit', handleSignup);
-$('#login-form').addEventListener('submit', handleLogin);
-$('#composer').addEventListener('submit', handleSend);
-
-$('#cr-continue').addEventListener('click', () => {
-  if (state.created) {
-    const profile = {
-      pin: state.created.pin,
-      uid: state.created.uid,
-      name: state.created.name,
-      contacts: []
+  <script>
+    // =========================================================================
+    // 1. OS STATE & WEB AUDIO MICRO-SOUNDS
+    // =========================================================================
+    const osState = {
+      activeApp: 'gallery', // 'gallery' | 'map' | 'synth' | 'feed'
+      sfxEnabled: true,
+      cameraActive: false,
+      workspaceZoom: 1.0,
+      photoZoom: 1.0,
+      photoPanX: 0,
+      photoPanY: 0,
+      mapZoom: 1.35,
+      mapPanX: 0,
+      mapPanY: 0
     };
-    state.created = null;
-    enterChat(profile);
-  } else {
-    showScreen('screen-login');
-  }
-});
 
-$('#cr-copy').addEventListener('click', () => {
-  const pin = $('#cr-pin').textContent;
-  const pass = $('#cr-pass').textContent;
-  navigator.clipboard?.writeText(`PinChat\nPIN: ${pin}\nPassword: ${pass}\n(30 din inactivity = auto delete)`)
-    .then(() => toast('Copy ho gaya ✓'))
-    .catch(() => toast('Copy nahi hua — manually note karein.'));
-});
+    let uiAudioCtx = null;
+    function getUiAudio() {
+      if (!uiAudioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) uiAudioCtx = new AC();
+      }
+      if (uiAudioCtx && uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
+      return uiAudioCtx;
+    }
 
-$('#btn-add').addEventListener('click', handleAddContact);
-$('#add-pin').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6));
-$('#li-pin').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6));
-$('#add-pin').addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); handleAddContact(); }
-});
+    function playUiSound(type) {
+      if (!osState.sfxEnabled) return;
+      try {
+        const ctx = getUiAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
 
-$('#btn-logout').addEventListener('click', async () => {
-  if (state.unsubscribeMessages) state.unsubscribeMessages();
-  try { await signOut(auth); } catch (e) {}
-  state.profile = null;
-  state.uid = null;
-  state.activeContact = null;
-  showScreen('screen-landing');
-  toast('Logout ho gaya.');
-});
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1320, now + 0.055);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.085);
+        } else if (type === 'switch') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.11);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.13);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.14);
+        } else if (type === 'hover') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          gain.gain.setValueAtTime(0.016, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.035);
+        }
+      } catch (e) {}
+    }
 
-/* ============================================================
-   AUTH STATE
-   ============================================================ */
-onAuthStateChanged(auth, (user) => {
-  if (!user) {
-    // Logged out — nothing to do (user will signup/login)
-  }
-});
-</script>
+    // Live Clock
+    function updateClock() {
+      const d = new Date();
+      document.getElementById('liveClock').textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // Top Bar Controls
+    const audioFxBtn = document.getElementById('audioFxBtn');
+    audioFxBtn.addEventListener('click', () => {
+      osState.sfxEnabled = !osState.sfxEnabled;
+      audioFxBtn.textContent = osState.sfxEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+      if (osState.sfxEnabled) playUiSound('click');
+    });
+
+    const cameraPanel = document.getElementById('cameraPanel');
+    document.getElementById('toggleCamPanelBtn').addEventListener('click', () => {
+      cameraPanel.classList.toggle('collapsed');
+      playUiSound('switch');
+      setTimeout(() => { resizeMapCanvas(); resizeSynthCanvas(); }, 60);
+    });
+
+    // =========================================================================
+    // 2. APP SWITCHER & UNIFIED ZOOM CONTROLLER
+    // =========================================================================
+    const dockBtns = document.querySelectorAll('.dock-app-btn');
+    const appViews = {
+      gallery: document.getElementById('app-gallery'),
+      map: document.getElementById('app-map'),
+      synth: document.getElementById('app-synth'),
+      feed: document.getElementById('app-feed')
+    };
+
+    function switchApp(appName) {
+      osState.activeApp = appName;
+      Object.entries(appViews).forEach(([k, el]) => {
+        el.classList.toggle('hidden', k !== appName);
+      });
+      dockBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.app === appName);
+      });
+      playUiSound('switch');
+      if (appName === 'map') setTimeout(resizeMapCanvas, 30);
+      if (appName === 'synth') setTimeout(resizeSynthCanvas, 30);
+      updateZoomReadouts();
+    }
+
+    dockBtns.forEach(btn => {
+      btn.addEventListener('click', () => switchApp(btn.dataset.app));
+    });
+
+    const topZoomBadge = document.getElementById('topZoomBadge');
+    const telemetryZoom = document.getElementById('telemetryZoom');
+    const viewerZoomPill = document.getElementById('viewerZoomPill');
+    const photoViewerModal = document.getElementById('photoViewerModal');
+    const viewerImg = document.getElementById('viewerImg');
+
+    function isPhotoViewerOpen() {
+      return !photoViewerModal.classList.contains('hidden');
+    }
+
+    function updateZoomReadouts() {
+      let z = osState.workspaceZoom;
+      if (osState.activeApp === 'gallery' && isPhotoViewerOpen()) {
+        z = osState.photoZoom;
+      } else if (osState.activeApp === 'map') {
+        z = osState.mapZoom;
+      }
+      const pct = Math.round(z * 100);
+      topZoomBadge.textContent = `ZOOM: ${pct}%`;
+      telemetryZoom.textContent = `ZOOM ${pct}%`;
+      viewerZoomPill.textContent = `${pct}%`;
+    }
+
+    function applyZoomDelta(delta) {
+      if (osState.activeApp === 'gallery' && isPhotoViewerOpen()) {
+        osState.photoZoom = Math.max(0.8, Math.min(3.5, osState.photoZoom + delta));
+        applyPhotoTransform();
+      } else if (osState.activeApp === 'map') {
+        osState.mapZoom = Math.max(0.8, Math.min(3.5, osState.mapZoom + delta));
+      } else {
+        osState.workspaceZoom = Math.max(0.85, Math.min(1.25, osState.workspaceZoom + delta * 0.25));
+        document.getElementById('appViewport').style.transform = `scale(${osState.workspaceZoom})`;
+      }
+      updateZoomReadouts();
+    }
+
+    function setZoomAbsolute(target) {
+      if (osState.activeApp === 'gallery' && isPhotoViewerOpen()) {
+        osState.photoZoom = Math.max(0.8, Math.min(3.5, target));
+        applyPhotoTransform();
+      } else if (osState.activeApp === 'map') {
+        osState.mapZoom = Math.max(0.8, Math.min(3.5, target));
+      } else {
+        osState.workspaceZoom = Math.max(0.88, Math.min(1.18, 0.88 + ((target - 0.8) / 2.7) * 0.3));
+        document.getElementById('appViewport').style.transform = `scale(${osState.workspaceZoom})`;
+      }
+      updateZoomReadouts();
+    }
+
+    document.getElementById('dockZoomIn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(0.25); });
+    document.getElementById('dockZoomOut').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(-0.25); });
+
+    // =========================================================================
+    // 3. APP 1: 📸 SPATIAL GALLERY (8 PROCEDURAL HIGH-ART THUMBNAILS + UPLOAD)
+    // =========================================================================
+    const galleryItems = [];
+    const galleryGrid = document.getElementById('galleryGrid');
+
+    function createProceduralArt(idx) {
+      const c = document.createElement('canvas');
+      c.width = 640;
+      c.height = 480;
+      const g = c.getContext('2d');
+
+      const configs = [
+        { c1: '#0f172a', c2: '#0e7490', acc: '#22d3ee', title: 'Cyber Horizon' },
+        { c1: '#1e1b4b', c2: '#6d28d9', acc: '#f472b6', title: 'Violet Nebula' },
+        { c1: '#171717', c2: '#b45309', acc: '#fbbf24', title: 'Solar Monolith' },
+        { c1: '#042f2e', c2: '#0f766e', acc: '#34d399', title: 'Emerald Prism' },
+        { c1: '#1f1024', c2: '#9d174d', acc: '#fb7185', title: 'Crimson Eclipse' },
+        { c1: '#0c192c', c2: '#1d4ed8', acc: '#60a5fa', title: 'Glacial Arch' },
+        { c1: '#1c1917', c2: '#57534e', acc: '#e7e5e4', title: 'Obsidian Study' },
+        { c1: '#090d1a', c2: '#312e81', acc: '#a78bfa', title: 'Quantum Wave' }
+      ];
+      const cfg = configs[idx % configs.length];
+
+      const bg = g.createLinearGradient(0, 0, 640, 480);
+      bg.addColorStop(0, cfg.c1);
+      bg.addColorStop(1, cfg.c2);
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 640, 480);
+
+      // Glowing centerpiece orb / geometry
+      const rad = g.createRadialGradient(320, 230, 10, 320, 230, 220);
+      rad.addColorStop(0, cfg.acc + 'cc');
+      rad.addColorStop(0.5, cfg.acc + '33');
+      rad.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = rad;
+      g.fillRect(0, 0, 640, 480);
+
+      g.strokeStyle = 'rgba(255,255,255,0.28)';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.arc(320, 230, 85 + (idx % 3) * 22, 0, Math.PI * 2);
+      g.stroke();
+
+      g.fillStyle = 'rgba(255,255,255,0.14)';
+      g.fillRect(140, 360, 360, 2);
+
+      return { src: c.toDataURL('image/jpeg', 0.9), title: cfg.title };
+    }
+
+    for (let i = 0; i < 8; i++) {
+      galleryItems.push(createProceduralArt(i));
+    }
+
+    function renderGallery() {
+      galleryGrid.innerHTML = '';
+      galleryItems.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'spatial-card rounded-2xl overflow-hidden text-left group focus:outline-none';
+        btn.innerHTML = `
+          <div class="aspect-[4/3] w-full overflow-hidden bg-slate-950">
+            <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 pointer-events-none" />
+          </div>
+          <div class="p-2.5 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-100 truncate">${item.title}</span>
+            <span class="font-mono-os text-[10px] text-cyan-300/80">#0${idx + 1}</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => openPhotoViewer(item));
+        galleryGrid.appendChild(btn);
+      });
+    }
+    renderGallery();
+
+    document.getElementById('galleryUploadInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          galleryItems.unshift({
+            src: ev.target.result,
+            title: file.name.replace(/\.[^/.]+$/, '').slice(0, 22)
+          });
+          renderGallery();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    });
+
+    function openPhotoViewer(item) {
+      playUiSound('click');
+      osState.photoZoom = 1.0;
+      osState.photoPanX = 0;
+      osState.photoPanY = 0;
+      document.getElementById('viewerTitle').textContent = item.title;
+      viewerImg.src = item.src;
+      photoViewerModal.classList.remove('hidden');
+      applyPhotoTransform();
+      updateZoomReadouts();
+    }
+
+    function applyPhotoTransform() {
+      viewerImg.style.transform = `translate3d(${osState.photoPanX}px, ${osState.photoPanY}px, 0) scale(${osState.photoZoom})`;
+    }
+
+    document.getElementById('closeViewerBtn').addEventListener('click', () => {
+      playUiSound('click');
+      photoViewerModal.classList.add('hidden');
+      updateZoomReadouts();
+    });
+    document.getElementById('viewerZoomInBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(0.3); });
+    document.getElementById('viewerZoomOutBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(-0.3); });
+    document.getElementById('viewerResetBtn').addEventListener('click', () => {
+      playUiSound('click');
+      osState.photoZoom = 1.0; osState.photoPanX = 0; osState.photoPanY = 0;
+      applyPhotoTransform(); updateZoomReadouts();
+    });
+
+    // Mouse pan & wheel zoom inside Photo Viewer
+    const viewerStage = document.getElementById('viewerStage');
+    let viewerDragging = false, vLastX = 0, vLastY = 0;
+    viewerStage.addEventListener('mousedown', e => { viewerDragging = true; vLastX = e.clientX; vLastY = e.clientY; });
+    window.addEventListener('mousemove', e => {
+      if (!viewerDragging) return;
+      osState.photoPanX += e.clientX - vLastX;
+      osState.photoPanY += e.clientY - vLastY;
+      vLastX = e.clientX; vLastY = e.clientY;
+      applyPhotoTransform();
+    });
+    window.addEventListener('mouseup', () => { viewerDragging = false; });
+    viewerStage.addEventListener('wheel', e => {
+      e.preventDefault();
+      applyZoomDelta(e.deltaY < 0 ? 0.15 : -0.15);
+    }, { passive: false });
+
+    // =========================================================================
+    // 4. APP 2: 🗺️ HOLO-MAP (INTERACTIVE VECTOR RADAR / CITY MAP)
+    // =========================================================================
+    const mapContainer = document.getElementById('mapContainer');
+    const mapCanvas = document.getElementById('mapCanvas');
+    const mapCtx = mapCanvas.getContext('2d');
+    const poiInfoCard = document.getElementById('poiInfoCard');
+
+    const mapPois = [
+      { x: -130, y: -70, sector: 'SECTOR 01', name: 'Quantum Spire', desc: 'Central neural relay tower broadcasting low-latency spatial telemetry.' },
+      { x: 110, y: -95, sector: 'SECTOR 02', name: 'Aether Observatory', desc: 'Deep-space optical array and atmospheric aurora monitoring hub.' },
+      { x: 145, y: 85, sector: 'SECTOR 03', name: 'Synth Harbor', desc: 'Autonomous waterfront district powered by harmonic tidal grids.' },
+      { x: -115, y: 105, sector: 'SECTOR 04', name: 'Obsidian Labs', desc: 'Next-generation gesture interface and holographic optics foundry.' }
+    ];
+
+    function resizeMapCanvas() {
+      const rect = mapContainer.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      mapCanvas.width = Math.floor(rect.width * dpr);
+      mapCanvas.height = Math.floor(rect.height * dpr);
+      mapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawHoloMap(t) {
+      if (osState.activeApp !== 'map') return;
+      const w = mapContainer.clientWidth;
+      const h = mapContainer.clientHeight;
+      if (!w || !h) return;
+
+      mapCtx.clearRect(0, 0, w, h);
+      mapCtx.fillStyle = '#040812';
+      mapCtx.fillRect(0, 0, w, h);
+
+      mapCtx.save();
+      mapCtx.translate(w / 2 + osState.mapPanX, h / 2 + osState.mapPanY);
+      mapCtx.scale(osState.mapZoom, osState.mapZoom);
+
+      // Neon Grid Lines
+      mapCtx.strokeStyle = 'rgba(34, 211, 238, 0.08)';
+      mapCtx.lineWidth = 1 / osState.mapZoom;
+      for (let gx = -500; gx <= 500; gx += 40) {
+        mapCtx.beginPath(); mapCtx.moveTo(gx, -400); mapCtx.lineTo(gx, 400); mapCtx.stroke();
+      }
+      for (let gy = -400; gy <= 400; gy += 40) {
+        mapCtx.beginPath(); mapCtx.moveTo(-500, gy); mapCtx.lineTo(500, gy); mapCtx.stroke();
+      }
+
+      // Radar Concentric Rings
+      [80, 160, 240, 320].forEach(r => {
+        mapCtx.strokeStyle = 'rgba(34, 211, 238, 0.16)';
+        mapCtx.beginPath();
+        mapCtx.arc(0, 0, r, 0, Math.PI * 2);
+        mapCtx.stroke();
+      });
+
+      // Sweeping Radar Beam
+      const sweepAngle = (t * 0.7) % (Math.PI * 2);
+      mapCtx.fillStyle = 'rgba(34, 211, 238, 0.06)';
+      mapCtx.beginPath();
+      mapCtx.moveTo(0, 0);
+      mapCtx.arc(0, 0, 320, sweepAngle, sweepAngle + 0.45);
+      mapCtx.closePath();
+      mapCtx.fill();
+
+      // Glowing Neon Arterial Roads connecting POIs
+      mapCtx.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+      mapCtx.lineWidth = 2 / osState.mapZoom;
+      mapCtx.beginPath();
+      mapPois.forEach((p, idx) => {
+        const next = mapPois[(idx + 1) % mapPois.length];
+        mapCtx.moveTo(p.x, p.y);
+        mapCtx.lineTo(next.x, next.y);
+      });
+      mapCtx.stroke();
+
+      // Draw Clickable POIs
+      mapPois.forEach(p => {
+        const pulse = 7 + Math.sin(t * 4) * 2.5;
+        mapCtx.fillStyle = 'rgba(34, 211, 238, 0.22)';
+        mapCtx.beginPath(); mapCtx.arc(p.x, p.y, pulse * 1.6, 0, Math.PI * 2); mapCtx.fill();
+
+        mapCtx.fillStyle = '#22d3ee';
+        mapCtx.beginPath(); mapCtx.arc(p.x, p.y, 5.5, 0, Math.PI * 2); mapCtx.fill();
+
+        mapCtx.fillStyle = '#f8fafc';
+        mapCtx.font = `600 ${Math.max(9, 11 / Math.sqrt(osState.mapZoom))}px "JetBrains Mono", monospace`;
+        mapCtx.fillText(p.name, p.x + 11, p.y + 4);
+      });
+
+      mapCtx.restore();
+    }
+
+    function checkMapPoiClick(clientX, clientY) {
+      const rect = mapCanvas.getBoundingClientRect();
+      const mx = (clientX - rect.left - rect.width / 2 - osState.mapPanX) / osState.mapZoom;
+      const my = (clientY - rect.top - rect.height / 2 - osState.mapPanY) / osState.mapZoom;
+
+      for (const p of mapPois) {
+        if (Math.hypot(mx - p.x, my - p.y) < 22) {
+          document.getElementById('poiSectorTag').textContent = p.sector;
+          document.getElementById('poiTitle').textContent = p.name;
+          document.getElementById('poiDesc').textContent = p.desc;
+          poiInfoCard.classList.remove('hidden');
+          playUiSound('click');
+          return true;
+        }
+      }
+      return false;
+    }
+
+    let mapDragging = false, mapMoved = false, mLastX = 0, mLastY = 0;
+    mapContainer.addEventListener('mousedown', e => {
+      if (e.target.closest('#poiInfoCard')) return;
+      mapDragging = true; mapMoved = false; mLastX = e.clientX; mLastY = e.clientY;
+    });
+    window.addEventListener('mousemove', e => {
+      if (!mapDragging) return;
+      const dx = e.clientX - mLastX, dy = e.clientY - mLastY;
+      if (Math.hypot(dx, dy) > 3) mapMoved = true;
+      osState.mapPanX += dx; osState.mapPanY += dy;
+      mLastX = e.clientX; mLastY = e.clientY;
+    });
+    window.addEventListener('mouseup', e => {
+      if (mapDragging && !mapMoved) checkMapPoiClick(e.clientX, e.clientY);
+      mapDragging = false;
+    });
+    mapContainer.addEventListener('wheel', e => {
+      e.preventDefault();
+      applyZoomDelta(e.deltaY < 0 ? 0.16 : -0.16);
+    }, { passive: false });
+
+    document.getElementById('closePoiBtn').addEventListener('click', () => poiInfoCard.classList.add('hidden'));
+    document.getElementById('mapZoomInBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(0.3); });
+    document.getElementById('mapZoomOutBtn').addEventListener('click', () => { playUiSound('click'); applyZoomDelta(-0.3); });
+    document.getElementById('mapResetBtn').addEventListener('click', () => {
+      playUiSound('click'); osState.mapZoom = 1.35; osState.mapPanX = 0; osState.mapPanY = 0; updateZoomReadouts();
+    });
+
+    // =========================================================================
+    // 5. APP 3: 🎵 AIR-WAVE SYNTH (PROCEDURAL WEB AUDIO DECK)
+    // =========================================================================
+    const synthCanvas = document.getElementById('synthCanvas');
+    const synthCtx = synthCanvas.getContext('2d');
+    const synthPlayBtn = document.getElementById('synthPlayBtn');
+    const synthStateBadge = document.getElementById('synthStateBadge');
+    const synthVolSlider = document.getElementById('synthVolSlider');
+    const synthFilterSlider = document.getElementById('synthFilterSlider');
+    const trackBtns = document.querySelectorAll('.synth-track-btn');
+
+    let synthPlaying = false;
+    let currentTrack = 0;
+    let synthStepTimer = null;
+    let synthMasterGain = null;
+    let synthFilterNode = null;
+    let synthAnalyser = null;
+    let synthFreqData = null;
+
+    const synthTracks = [
+      { tempo: 520, chords: [[220, 261.6, 329.6], [174.6, 220, 261.6], [196, 246.9, 293.7], [164.8, 220, 261.6]] },
+      { tempo: 420, chords: [[261.6, 329.6, 392], [293.7, 349.2, 440], [220, 261.6, 329.6], [196, 246.9, 392]] },
+      { tempo: 340, chords: [[146.8, 220, 293.7], [164.8, 246.9, 329.6], [174.6, 261.6, 349.2], [196, 293.7, 392]] }
+    ];
+    let chordIdx = 0;
+
+    function resizeSynthCanvas() {
+      const rect = synthCanvas.parentElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      synthCanvas.width = Math.floor(rect.width * dpr);
+      synthCanvas.height = Math.floor(rect.height * dpr);
+      synthCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function ensureSynthGraph() {
+      const ctx = getUiAudio();
+      if (!ctx || synthMasterGain) return;
+      synthMasterGain = ctx.createGain();
+      synthMasterGain.gain.value = (synthVolSlider.value / 100) * 0.25;
+
+      synthFilterNode = ctx.createBiquadFilter();
+      synthFilterNode.type = 'lowpass';
+      synthFilterNode.frequency.value = Number(synthFilterSlider.value);
+
+      synthAnalyser = ctx.createAnalyser();
+      synthAnalyser.fftSize = 64;
+      synthFreqData = new Uint8Array(synthAnalyser.frequencyBinCount);
+
+      synthFilterNode.connect(synthMasterGain);
+      synthMasterGain.connect(synthAnalyser);
+      synthAnalyser.connect(ctx.destination);
+    }
+
+    function triggerSynthStep() {
+      if (!synthPlaying) return;
+      const ctx = getUiAudio();
+      ensureSynthGraph();
+      if (!ctx || !synthFilterNode) return;
+
+      const track = synthTracks[currentTrack];
+      const notes = track.chords[chordIdx % track.chords.length];
+      chordIdx++;
+      const now = ctx.currentTime;
+
+      notes.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = i === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(f, now);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.28, now + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+        osc.connect(g);
+        g.connect(synthFilterNode);
+        osc.start(now);
+        osc.stop(now + 1.45);
+      });
+    }
+
+    function toggleSynth() {
+      synthPlaying = !synthPlaying;
+      synthPlayBtn.textContent = synthPlaying ? '⏸ Pause Deck' : '▶ Play Deck';
+      synthStateBadge.textContent = synthPlaying ? 'PLAYING' : 'STANDBY';
+      synthStateBadge.classList.toggle('text-emerald-300', synthPlaying);
+      clearInterval(synthStepTimer);
+      if (synthPlaying) {
+        triggerSynthStep();
+        synthStepTimer = setInterval(triggerSynthStep, synthTracks[currentTrack].tempo * 2);
+      }
+    }
+
+    synthPlayBtn.addEventListener('click', toggleSynth);
+    trackBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTrack = Number(btn.dataset.track);
+        trackBtns.forEach(b => b.classList.toggle('border-cyan-400/60', Number(b.dataset.track) === currentTrack));
+        playUiSound('click');
+        if (synthPlaying) {
+          clearInterval(synthStepTimer);
+          triggerSynthStep();
+          synthStepTimer = setInterval(triggerSynthStep, synthTracks[currentTrack].tempo * 2);
+        }
+      });
+    });
+
+    synthVolSlider.addEventListener('input', () => {
+      document.getElementById('volVal').textContent = `${synthVolSlider.value}%`;
+      if (synthMasterGain) synthMasterGain.gain.value = (synthVolSlider.value / 100) * 0.25;
+    });
+    synthFilterSlider.addEventListener('input', () => {
+      document.getElementById('filterVal').textContent = `${synthFilterSlider.value} Hz`;
+      if (synthFilterNode) synthFilterNode.frequency.value = Number(synthFilterSlider.value);
+    });
+
+    function drawSynthVisualizer(t) {
+      if (osState.activeApp !== 'synth') return;
+      const w = synthCanvas.parentElement.clientWidth;
+      const h = synthCanvas.parentElement.clientHeight;
+      if (!w || !h) return;
+
+      synthCtx.clearRect(0, 0, w, h);
+      const bars = 28;
+      const barW = (w - 40) / bars;
+
+      if (synthAnalyser && synthPlaying) {
+        synthAnalyser.getByteFrequencyData(synthFreqData);
+      }
+
+      for (let i = 0; i < bars; i++) {
+        let val = synthPlaying && synthFreqData
+          ? synthFreqData[i % synthFreqData.length] / 255
+          : (0.12 + 0.08 * Math.sin(t * 2.5 + i * 0.4));
+        const bh = Math.max(6, val * (h - 36));
+        const x = 20 + i * barW;
+        const y = h - bh - 12;
+
+        const grad = synthCtx.createLinearGradient(x, y, x, h);
+        grad.addColorStop(0, '#22d3ee');
+        grad.addColorStop(1, '#a78bfa');
+        synthCtx.fillStyle = grad;
+        synthCtx.fillRect(x + 2, y, barW - 5, bh);
+      }
+    }
+
+    // =========================================================================
+    // 6. APP 4: 📰 PULSE FEED (HAND-SCROLLING SHOWCASE)
+    // =========================================================================
+    const feedStories = [
+      { tag: 'SPATIAL COMPUTING', title: 'Zero-Touch Interfaces Replace Traditional Cursors', body: 'Optical hand-tracking models now run at 60fps directly inside web browsers, enabling natural pinch, scroll, and two-hand zoom gestures without wearables.' },
+      { tag: 'INDUSTRIAL DESIGN', title: 'Obsidian Glass & Micro-Telemetry Aesthetics', body: 'Dark-glass spatial desktops reduce eye fatigue while keeping high-contrast neon indicators crisp and immediately legible.' },
+      { tag: 'AUDIO ENGINEERING', title: 'Procedural Web Audio Synthesizers in Real Time', body: 'By generating harmonic oscillators and resonant low-pass filters directly in JavaScript, web apps deliver studio-grade ambience with zero external audio downloads.' },
+      { tag: 'COMPUTER VISION', title: '21-Landmark Hand Skeletons at Sub-16ms Latency', body: 'Real-time landmark estimation separates index-finger pointing, thumb-index pinching, and two-finger scroll postures cleanly across varied lighting.' },
+      { tag: 'GRAPHICS', title: 'Canvas Vector Radar & Hardware-Accelerated Panning', body: 'High-DPI HTML5 Canvas pipelines allow razor-sharp vector maps and smooth 3.5x zoom transformations on both desktop and mobile devices.' },
+      { tag: 'INTERACTION', title: 'Why Exponential Smoothing Makes Air Cursors Feel Effortless', body: 'Applying frame-rate-independent lerp damping eliminates micro-tremors from raw camera coordinates while preserving snappy responsiveness.' }
+    ];
+
+    const feedList = document.getElementById('feedList');
+    feedStories.forEach((st, idx) => {
+      const card = document.createElement('article');
+      card.className = 'spatial-card rounded-2xl p-4 sm:p-5';
+      card.innerHTML = `
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="font-mono-os text-[10px] tracking-[0.16em] text-cyan-300">${st.tag}</span>
+          <span class="font-mono-os text-[10px] text-slate-500">0${idx + 1}</span>
+        </div>
+        <h3 class="text-sm sm:text-base font-semibold text-white mb-1.5">${st.title}</h3>
+        <p class="feed-body text-xs text-slate-300/80 leading-relaxed line-clamp-2">${st.body}</p>
+        <div class="mt-3.5 pt-3 border-t border-white/10 flex items-center gap-2">
+          <button type="button" class="like-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-xs text-slate-300 transition">♡ Like</button>
+          <button type="button" class="save-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-amber-500/20 text-xs text-slate-300 transition">☆ Save</button>
+          <button type="button" class="expand-btn ml-auto px-3 py-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 text-xs text-cyan-200 transition">Expand ▾</button>
+        </div>
+      `;
+
+      const likeBtn = card.querySelector('.like-btn');
+      likeBtn.addEventListener('click', () => {
+        playUiSound('click');
+        const liked = likeBtn.classList.toggle('text-rose-300');
+        likeBtn.classList.toggle('bg-rose-500/20', liked);
+        likeBtn.textContent = liked ? '♥ Liked' : '♡ Like';
+      });
+
+      const saveBtn = card.querySelector('.save-btn');
+      saveBtn.addEventListener('click', () => {
+        playUiSound('click');
+        const saved = saveBtn.classList.toggle('text-amber-300');
+        saveBtn.classList.toggle('bg-amber-500/20', saved);
+        saveBtn.textContent = saved ? '★ Saved' : '☆ Save';
+      });
+
+      const expandBtn = card.querySelector('.expand-btn');
+      const bodyEl = card.querySelector('.feed-body');
+      expandBtn.addEventListener('click', () => {
+        playUiSound('click');
+        const expanded = !bodyEl.classList.toggle('line-clamp-2');
+        expandBtn.textContent = expanded ? 'Collapse ▴' : 'Expand ▾';
+      });
+
+      feedList.appendChild(card);
+    });
+
+    // =========================================================================
+    // 7. MEDIAPIPE HANDS + LIVE MIRRORED FACE/HAND VIDEO + AIR CURSOR ENGINE
+    // =========================================================================
+    const webcamVideo = document.getElementById('webcamVideo');
+    const skeletonCanvas = document.getElementById('skeletonCanvas');
+    const skelCtx = skeletonCanvas.getContext('2d');
+    const allowCameraBtn = document.getElementById('allowCameraBtn');
+    const stopCamBtn = document.getElementById('stopCamBtn');
+    const camPromptOverlay = document.getElementById('camPromptOverlay');
+    const camLiveBadge = document.getElementById('camLiveBadge');
+    const camErrorMsg = document.getElementById('camErrorMsg');
+    const camLed = document.getElementById('camLed');
+    const topModeBadge = document.getElementById('topModeBadge');
+    const gestureBadge = document.getElementById('gestureBadge');
+
+    const airCursor = document.getElementById('airCursor');
+    const airCursorTag = document.getElementById('airCursorTag');
+
+    let mpHands = null;
+    let mpCamera = null;
+    let mediaStream = null;
+
+    // Air Cursor & Gesture State
+    const hand = {
+      x: window.innerWidth / 2,
+      y: window.innerHeight / 2,
+      targetX: window.innerWidth / 2,
+      targetY: window.innerHeight / 2,
+      visible: false,
+      isPinching: false,
+      wasPinching: false,
+      dragTarget: null,
+      lastDragX: 0,
+      lastDragY: 0,
+      lastScrollY: null,
+      hoveredEl: null
+    };
+
+    const HAND_CONNECTIONS = [
+      [0,1],[1,2],[2,3],[3,4],
+      [0,5],[5,6],[6,7],[7,8],
+      [5,9],[9,10],[10,11],[11,12],
+      [9,13],[13,14],[14,15],[15,16],
+      [13,17],[17,18],[18,19],[19,20],[0,17]
+    ];
+
+    function setGestureUI(text) {
+      gestureBadge.textContent = text;
+    }
+
+    function drawSkeletonOnVideo(multiLandmarks) {
+      const cw = skeletonCanvas.width;
+      const ch = skeletonCanvas.height;
+      skelCtx.clearRect(0, 0, cw, ch);
+      if (!multiLandmarks || !multiLandmarks.length) return;
+
+      multiLandmarks.forEach((lm, hIdx) => {
+        skelCtx.strokeStyle = hIdx === 0 ? '#22d3ee' : '#a78bfa';
+        skelCtx.lineWidth = 2;
+        skelCtx.shadowBlur = 8;
+        skelCtx.shadowColor = skelCtx.strokeStyle;
+
+        HAND_CONNECTIONS.forEach(([a, b]) => {
+          skelCtx.beginPath();
+          skelCtx.moveTo((1 - lm[a].x) * cw, lm[a].y * ch);
+          skelCtx.lineTo((1 - lm[b].x) * cw, lm[b].y * ch);
+          skelCtx.stroke();
+        });
+
+        skelCtx.fillStyle = '#ffffff';
+        for (let i = 0; i < lm.length; i++) {
+          skelCtx.beginPath();
+          skelCtx.arc((1 - lm[i].x) * cw, lm[i].y * ch, i === 8 || i === 4 ? 3.5 : 2.2, 0, Math.PI * 2);
+          skelCtx.fill();
+        }
+      });
+
+      // Glowing 2-Hand Zoom Beam
+      if (multiLandmarks.length === 2) {
+        const p1 = multiLandmarks[0][9];
+        const p2 = multiLandmarks[1][9];
+        const x1 = (1 - p1.x) * cw, y1 = p1.y * ch;
+        const x2 = (1 - p2.x) * cw, y2 = p2.y * ch;
+        skelCtx.strokeStyle = '#34d399';
+        skelCtx.lineWidth = 2.6;
+        skelCtx.shadowBlur = 12;
+        skelCtx.shadowColor = '#34d399';
+        skelCtx.beginPath();
+        skelCtx.moveTo(x1, y1);
+        skelCtx.lineTo(x2, y2);
+        skelCtx.stroke();
+      }
+      skelCtx.shadowBlur = 0;
+    }
+
+    function getActiveScrollContainer() {
+      if (osState.activeApp === 'gallery' && !isPhotoViewerOpen()) return document.getElementById('galleryScroll');
+      if (osState.activeApp === 'feed') return document.getElementById('feedScroll');
+      return null;
+    }
+
+    function onHandResults(results) {
+      if (!osState.cameraActive) return;
+      const hands = results.multiHandLandmarks || [];
+      drawSkeletonOnVideo(hands);
+
+      if (hands.length === 0) {
+        hand.visible = false;
+        hand.isPinching = false;
+        hand.wasPinching = false;
+        hand.dragTarget = null;
+        hand.lastScrollY = null;
+        airCursor.classList.remove('visible', 'pinching', 'scrolling');
+        setGestureUI('✊ IDLE // SHOW HAND');
+        return;
+      }
+
+      // 2-HAND ZOOM IN / ZOOM OUT
+      if (hands.length === 2) {
+        hand.visible = false;
+        hand.isPinching = false;
+        hand.lastScrollY = null;
+        airCursor.classList.remove('visible');
+
+        const p1 = hands[0][9];
+        const p2 = hands[1][9];
+        const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+        const mappedZoom = Math.max(0.8, Math.min(3.5, 0.8 + ((dist - 0.16) / 0.52) * 2.7));
+        setZoomAbsolute(mappedZoom);
+        setGestureUI('👐 2-HAND ZOOM');
+        return;
+      }
+
+      // 1-HAND CONTROLS (MOVE, PINCH CLICK/DRAG, PEACE-SIGN SCROLL)
+      const lm = hands[0];
+      hand.visible = true;
+      airCursor.classList.add('visible');
+
+      // Mirrored Index Finger Tip (landmark 8)
+      hand.targetX = (1 - lm[8].x) * window.innerWidth;
+      hand.targetY = lm[8].y * window.innerHeight;
+
+      const dist = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
+      const pinchDist = dist(4, 8);
+      const indexOpen = dist(8, 0) > dist(6, 0) * 1.1;
+      const middleOpen = dist(12, 0) > dist(10, 0) * 1.1;
+      const ringOpen = dist(16, 0) > dist(14, 0) * 1.1;
+      const pinkyOpen = dist(20, 0) > dist(18, 0) * 1.1;
+
+      const isPeaceScroll = indexOpen && middleOpen && !ringOpen && !pinkyOpen && pinchDist > 0.065;
+      const isPinch = pinchDist < 0.055;
+
+      if (isPeaceScroll) {
+        airCursor.classList.add('scrolling');
+        airCursor.classList.remove('pinching');
+        airCursorTag.classList.remove('hidden');
+        hand.isPinching = false;
+        hand.dragTarget = null;
+        setGestureUI('✌️ HAND SCROLL');
+
+        const scroller = getActiveScrollContainer();
+        if (scroller && hand.lastScrollY !== null) {
+          const dy = (lm[8].y - hand.lastScrollY) * window.innerHeight * 2.2;
+          scroller.scrollTop += dy;
+        }
+        hand.lastScrollY = lm[8].y;
+        return;
+      }
+
+      hand.lastScrollY = null;
+      airCursor.classList.remove('scrolling');
+      airCursorTag.classList.add('hidden');
+
+      hand.isPinching = isPinch;
+      airCursor.classList.toggle('pinching', isPinch);
+
+      if (isPinch) {
+        setGestureUI('👌 PINCH CLICK / DRAG');
+        if (!hand.wasPinching) {
+          // Pinch Start: Trigger click or start drag
+          const el = document.elementFromPoint(hand.x, hand.y);
+          hand.lastDragX = hand.x;
+          hand.lastDragY = hand.y;
+          if (el) {
+            if (el.tagName === 'INPUT' && el.type === 'range') {
+              hand.dragTarget = el;
+            } else if (el.closest('#mapContainer') && !el.closest('#poiInfoCard')) {
+              if (!checkMapPoiClick(hand.x, hand.y)) hand.dragTarget = 'map';
+            } else if (el.closest('#viewerStage')) {
+              hand.dragTarget = 'photo';
+            } else {
+              const clickable = el.closest('button, label, .spatial-card');
+              if (clickable) clickable.click();
+              else el.click();
+            }
+          }
+        } else if (hand.dragTarget) {
+          // Pinch Hold: Drag Map, Photo, or Slider
+          const dx = hand.x - hand.lastDragX;
+          const dy = hand.y - hand.lastDragY;
+          hand.lastDragX = hand.x;
+          hand.lastDragY = hand.y;
+
+          if (hand.dragTarget === 'map') {
+            osState.mapPanX += dx * 1.25;
+            osState.mapPanY += dy * 1.25;
+          } else if (hand.dragTarget === 'photo') {
+            osState.photoPanX += dx * 1.25;
+            osState.photoPanY += dy * 1.25;
+            applyPhotoTransform();
+          } else if (hand.dragTarget.tagName === 'INPUT') {
+            const rect = hand.dragTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (hand.x - rect.left) / rect.width));
+            const min = Number(hand.dragTarget.min), max = Number(hand.dragTarget.max);
+            hand.dragTarget.value = min + ratio * (max - min);
+            hand.dragTarget.dispatchEvent(new Event('input'));
+          }
+        }
+      } else {
+        hand.dragTarget = null;
+        setGestureUI(indexOpen ? '👆 MOVE CURSOR' : '✊ IDLE');
+      }
+
+      hand.wasPinching = isPinch;
+    }
+
+    async function startCamera() {
+      allowCameraBtn.textContent = '⏳ Starting Camera...';
+      camErrorMsg.classList.add('hidden');
+      try {
+        if (typeof Hands === 'undefined' || typeof Camera === 'undefined') {
+          throw new Error('MediaPipe Hands is still loading. Please retry in a second.');
+        }
+
+        if (!mpHands) {
+          mpHands = new Hands({
+            locateFile: file => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+          });
+          mpHands.setOptions({
+            maxNumHands: 2,
+            modelComplexity: 1,
+            minDetectionConfidence: 0.7,
+            minTrackingConfidence: 0.65
+          });
+          mpHands.onResults(onHandResults);
+        }
+
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { width: 640, height: 480, facingMode: 'user' }
+        });
+        webcamVideo.srcObject = mediaStream;
+        await webcamVideo.play();
+
+        skeletonCanvas.width = 320;
+        skeletonCanvas.height = 240;
+
+        mpCamera = new Camera(webcamVideo, {
+          onFrame: async () => {
+            if (osState.cameraActive && mpHands) {
+              await mpHands.send({ image: webcamVideo });
+            }
+          },
+          width: 640,
+          height: 480
+        });
+
+        osState.cameraActive = true;
+        mpCamera.start();
+
+        camPromptOverlay.classList.add('hidden');
+        camLiveBadge.classList.remove('hidden');
+        stopCamBtn.classList.remove('hidden');
+        camLed.className = 'cam-pulse w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+        topModeBadge.textContent = 'HAND GESTURE LIVE';
+        topModeBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/45 font-mono-os text-[10px] tracking-[0.12em] text-emerald-300 uppercase';
+        setGestureUI('👆 SHOW HAND TO CONTROL');
+        playUiSound('switch');
+      } catch (err) {
+        osState.cameraActive = false;
+        allowCameraBtn.textContent = '📷 Allow Camera & Hand Control';
+        camErrorMsg.textContent = 'Camera permission denied or unavailable. You can still use full Mouse/Touch controls.';
+        camErrorMsg.classList.remove('hidden');
+      }
+    }
+
+    function stopCamera() {
+      osState.cameraActive = false;
+      if (mpCamera) { try { mpCamera.stop(); } catch (e) {} }
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+      }
+      webcamVideo.srcObject = null;
+      skelCtx.clearRect(0, 0, skeletonCanvas.width, skeletonCanvas.height);
+
+      airCursor.classList.remove('visible', 'pinching', 'scrolling');
+      camPromptOverlay.classList.remove('hidden');
+      allowCameraBtn.textContent = '📷 Allow Camera & Hand Control';
+      camLiveBadge.classList.add('hidden');
+      stopCamBtn.classList.add('hidden');
+      camLed.className = 'w-2 h-2 rounded-full bg-slate-500';
+      topModeBadge.textContent = 'MOUSE / TOUCH';
+      topModeBadge.className = 'px-2.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/35 font-mono-os text-[10px] tracking-[0.12em] text-cyan-300 uppercase';
+      setGestureUI('✊ IDLE // MOUSE READY');
+    }
+
+    allowCameraBtn.addEventListener('click', startCamera);
+    stopCamBtn.addEventListener('click', stopCamera);
+
+    // =========================================================================
+    // 8. MAIN 60FPS ANIMATION LOOP (AIR CURSOR LERP, HOVER & CANVAS APPS)
+    // =========================================================================
+    function mainLoop(now) {
+      requestAnimationFrame(mainLoop);
+      const t = now * 0.001;
+
+      if (hand.visible) {
+        hand.x += (hand.targetX - hand.x) * 0.28;
+        hand.y += (hand.targetY - hand.y) * 0.28;
+        airCursor.style.transform = `translate3d(${hand.x}px, ${hand.y}px, 0)`;
+
+        // Highlight hovered interactive UI elements
+        const el = document.elementFromPoint(hand.x, hand.y);
+        const target = el ? el.closest('button, label, .spatial-card, input[type="range"]') : null;
+        if (hand.hoveredEl !== target) {
+          if (hand.hoveredEl) hand.hoveredEl.classList.remove('air-hover');
+          hand.hoveredEl = target;
+          if (hand.hoveredEl) {
+            hand.hoveredEl.classList.add('air-hover');
+            playUiSound('hover');
+          }
+        }
+      } else if (hand.hoveredEl) {
+        hand.hoveredEl.classList.remove('air-hover');
+        hand.hoveredEl = null;
+      }
+
+      drawHoloMap(t);
+      drawSynthVisualizer(t);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeMapCanvas();
+      resizeSynthCanvas();
+    });
+
+    window.onload = function () {
+      resizeMapCanvas();
+      resizeSynthCanvas();
+      updateZoomReadouts();
+      requestAnimationFrame(mainLoop);
+    };
+  </script>
 </body>
 </html>
