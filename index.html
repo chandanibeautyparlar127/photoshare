@@ -61,7 +61,7 @@
     .hud-btn.close-btn { border-color: var(--sand); background: rgba(224,72,86,0.35); color: #ffffff; border-radius: 50%; width: 36px; height: 36px; font-size: 16px; }
     .hud-btn.skip-btn { display: none; border-color: var(--danger); background: rgba(224,72,86,0.3); color: #fecaca; }
     .hud-btn.skip-btn.visible { display: inline-flex; }
-    #toastBanner { position: fixed; top: 52px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 115; padding: 5px 14px; border-radius: 999px; background: rgba(18,9,7,0.9); border: 2px solid var(--sand); color: var(--cream); font-size: 11px; font-weight: 900; letter-spacing: 0.12em; pointer-events: none; opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease; white-space: nowrap; }
+    #toastBanner { position: fixed; top: 52px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 250; padding: 6px 16px; border-radius: 999px; background: rgba(18,9,7,0.92); border: 2px solid var(--sand); color: var(--cream); font-size: 11px; font-weight: 900; letter-spacing: 0.12em; pointer-events: none; opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease; white-space: nowrap; }
     #toastBanner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .touch-overlay { position: fixed; bottom: 16px; left: 16px; right: 16px; z-index: 112; display: flex; align-items: flex-end; justify-content: space-between; pointer-events: none; }
     .touch-dpad { display: flex; gap: 12px; pointer-events: auto; touch-action: none; }
@@ -84,6 +84,8 @@
   </style>
 </head>
 <body>
+  <div id="toastBanner" class="mono">+1 CHECKPOINT</div>
+
   <section id="homeScreen">
     <div class="home-card">
       <div class="home-top-bar">
@@ -140,7 +142,6 @@
         <button id="closeGameBtn" class="hud-btn close-btn mono" type="button">✕</button>
       </div>
     </header>
-    <div id="toastBanner" class="mono">+1 CHECKPOINT</div>
     <canvas id="gameCanvas" width="960" height="540"></canvas>
     <div class="touch-overlay">
       <div id="touchDpad" class="touch-dpad">
@@ -256,7 +257,7 @@
         if (s && typeof s.highestLevel === 'number') {
           account = {
             isGuest: !!s.isGuest, pin: s.pin || null, passwordHash: s.passwordHash || null,
-            highestLevel: Math.max(1, s.highestLevel), deaths: Math.max(0, s.deaths || 0),
+            highestLevel: Math.min(TOTAL_LEVELS, Math.max(1, s.highestLevel)), deaths: Math.max(0, s.deaths || 0),
             clearedLevels: Array.isArray(s.clearedLevels) ? s.clearedLevels : []
           };
         }
@@ -640,7 +641,7 @@
       return base;
     }
 
-        // ============================================================
+    // ============================================================
     // PART B — DOM REFS, GAME STATE, UPDATE, RENDER, AUTH, LOOP
     // ============================================================
 
@@ -699,7 +700,7 @@
       toastBanner.textContent = msg;
       toastBanner.classList.add('show');
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toastBanner.classList.remove('show'), 1400);
+      toastTimeout = setTimeout(() => toastBanner.classList.remove('show'), 1800);
     }
 
     function syncUI() {
@@ -818,7 +819,7 @@
     }
 
     function loadLevel(lvlNum, resetCheckpoint = true) {
-      currentLevelNum = lvlNum;
+      currentLevelNum = Math.min(TOTAL_LEVELS, Math.max(1, lvlNum));
       if (resetCheckpoint) levelDeaths = 0;
 
       level = buildLevel(currentLevelNum);
@@ -892,17 +893,13 @@
       if (wipe.active) return;
       SFX.win();
       if (!account.clearedLevels.includes(currentLevelNum)) account.clearedLevels.push(currentLevelNum);
-      if (currentLevelNum + 1 > account.highestLevel) account.highestLevel = Math.min(TOTAL_LEVELS + 1, currentLevelNum + 1);
+      if (currentLevelNum + 1 > account.highestLevel) account.highestLevel = Math.min(TOTAL_LEVELS, currentLevelNum + 1);
       syncPlayerToCloud();
       syncUI();
       wipe.active = true;
       wipe.phase = 'close';
       wipe.r = Math.hypot(VW, VH) * 0.65;
       wipe.nextLevel = currentLevelNum + 1;
-      if (wipe.nextLevel > TOTAL_LEVELS) {
-        setTimeout(() => { exitToHome(true); showToast('🏆 ALL LEVELS CLEARED!'); }, 800);
-        return;
-      }
     }
 
     async function enterGameAtLevel(lvlNum) {
@@ -940,7 +937,16 @@
         const maxR = Math.hypot(VW, VH) * 0.65;
         if (wipe.phase === 'close') {
           wipe.r = Math.max(0, wipe.r - 1900 * dt);
-          if (wipe.r <= 0) { loadLevel(wipe.nextLevel, true); wipe.phase = 'open'; }
+          if (wipe.r <= 0) {
+            if (wipe.nextLevel > TOTAL_LEVELS) {
+              wipe.active = false;
+              exitToHome(true);
+              showToast('🏆 ALL 50 LEVELS CLEARED!');
+              return;
+            }
+            loadLevel(wipe.nextLevel, true);
+            wipe.phase = 'open';
+          }
         } else {
           wipe.r += 1900 * dt;
           if (wipe.r >= maxR) wipe.active = false;
@@ -1920,6 +1926,7 @@
 
     btnJump.addEventListener('touchstart', e => { e.preventDefault(); SFX.init(); btnJump.classList.add('pressed'); player.jumpBuffer = JUMP_BUFFER_TIME; input.jumpHeld = true; }, { passive: false });
     btnJump.addEventListener('touchend', e => { e.preventDefault(); btnJump.classList.remove('pressed'); input.jumpHeld = false; }, { passive: false });
+    btnJump.addEventListener('touchcancel', () => { btnJump.classList.remove('pressed'); input.jumpHeld = false; });
     btnJump.addEventListener('mousedown', () => { SFX.init(); btnJump.classList.add('pressed'); player.jumpBuffer = JUMP_BUFFER_TIME; input.jumpHeld = true; });
 
     window.addEventListener('keydown', e => {
@@ -1956,7 +1963,8 @@
 
     function openAuthModal(showLoginTab = false) {
       regPin.value = randomSixDigitPin(); regPass.value = '';
-      regMsg.textContent = ''; loginMsg.textContent = '';
+      regMsg.className = 'auth-msg mono'; regMsg.textContent = '';
+      loginMsg.className = 'auth-msg mono'; loginMsg.textContent = '';
       tabNew.classList.toggle('active', !showLoginTab);
       tabLogin.classList.toggle('active', showLoginTab);
       paneNew.style.display = showLoginTab ? 'none' : 'block';
@@ -1971,6 +1979,7 @@
     openAuthBtn.addEventListener('click', () => openAuthModal(false));
 
     document.getElementById('createAccBtn').addEventListener('click', async () => {
+      regMsg.className = 'auth-msg mono';
       const pin = regPin.value.trim(); const pass = regPass.value.trim();
       if (!/^\d{6}$/.test(pin)) { regMsg.textContent = 'PIN must be exactly 6 digits.'; return; }
       if (pass.length < 4) { regMsg.textContent = 'Password must be at least 4 characters.'; return; }
@@ -1984,6 +1993,7 @@
     });
 
     document.getElementById('loginAccBtn').addEventListener('click', async () => {
+      loginMsg.className = 'auth-msg mono';
       const pin = loginPin.value.trim(); const pass = loginPass.value.trim();
       if (!/^\d{6}$/.test(pin)) { loginMsg.textContent = 'Enter a valid 6-digit PIN.'; return; }
       if (!pass) { loginMsg.textContent = 'Enter your password.'; return; }
@@ -1991,7 +2001,7 @@
       const remote = await fetchRemotePlayer(pin); const local = getLocalPlayers()[pin]; const found = remote || local;
       if (!found) { loginMsg.className = 'auth-msg mono'; loginMsg.textContent = 'PIN not found. Create a New 6-Digit PIN!'; return; }
       if (found.passwordHash !== hashPassword(pin, pass)) { loginMsg.className = 'auth-msg mono'; loginMsg.textContent = 'Incorrect password.'; return; }
-      account = { isGuest: false, pin: found.pin, passwordHash: found.passwordHash, highestLevel: Math.max(1, found.highestLevel || 1), deaths: Math.max(0, found.deaths || 0), clearedLevels: Array.isArray(found.clearedLevels) ? found.clearedLevels : [] };
+      account = { isGuest: false, pin: found.pin, passwordHash: found.passwordHash, highestLevel: Math.min(TOTAL_LEVELS, Math.max(1, found.highestLevel || 1)), deaths: Math.max(0, found.deaths || 0), clearedLevels: Array.isArray(found.clearedLevels) ? found.clearedLevels : [] };
       saveActiveSession(); syncUI(); authModal.classList.remove('open');
       enterGameAtLevel(account.highestLevel);
     });
@@ -2048,3 +2058,6 @@
       syncUI();
       requestAnimationFrame(loop);
     };
+  </script>
+</body>
+</html>
